@@ -4,7 +4,7 @@
 
 | フォルダ | 中身 |
 |---|---|
-| [trend-zukan](trend-zukan/) | トレンド図鑑。流行・ヒット・技術を毎朝Claudeが3件書き足す。年ごと・時代ごとに見られる。 |
+| [trend-zukan](trend-zukan/) | トレンド図鑑。2015年からの流行を、技術・アプリ・言葉・ヒット・エンタメ・暮らしで見る。毎朝Claudeが3件書き足す。 [開く](https://yuppi-0.github.io/my--tools/trend-zukan/) |
 
 ## 決まりごと
 

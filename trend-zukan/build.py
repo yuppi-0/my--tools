@@ -3,9 +3,9 @@
 import json, pathlib, datetime
 
 HERE = pathlib.Path(__file__).parent
-FW_NAME = {'news': '毎朝の話題', 'kotoba': '言葉', 'hit': '売れたもの',
-           'yosoku': '次に来そう', 'gijutsu': '技術'}
-KEYS = ['id', 'fw', 'date', 'ic', 'name', 'one', 'what', 'why', 'q']
+FW_NAME = {'news': '毎朝の話題', 'tech': '技術', 'app': 'アプリ', 'kotoba': '言葉', 'hit': 'ヒット',
+           'ent': 'エンタメ', 'life': '暮らし', 'yosoku': '次に来そう'}
+KEYS = ['id', 'fw', 'date', 'ic', 'name', 'one', 'what', 'why']  # q（問い）は任意
 
 items = []
 years = json.loads((HERE / 'data' / 'years.json').read_text(encoding='utf-8'))
@@ -35,6 +35,6 @@ lines = [f'# トレンド図鑑', '', f'最終更新：{latest}（{len(items)}�
          f'## {day} の新着' if day else '## 毎朝の新着（まだありません）', '']
 for d in today:
     lines += [f'### {d["ic"]} {d["name"]}', f'*{FW_NAME[d["fw"]]}*　{d["one"]}', '',
-              f'- **ざっくり**：{d["what"]}', f'- **なぜ話題？**：{d["why"]}', f'- **問い**：{d["q"]}', '']
+              f'- **ざっくり**：{d["what"]}', f'- **なぜ話題？**：{d["why"]}', f'- **問い**：{d.get("q", "")}', '']
 (HERE / 'README.md').write_text('\n'.join(lines), encoding='utf-8')
 print(f'OK {len(items)}件 最新 {latest}（{len(today)}件）')
