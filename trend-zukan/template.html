@@ -221,13 +221,12 @@ select.qsel:disabled,.search:disabled{opacity:.45}
     <h1>トレンド図鑑</h1>
     <div class="meta" id="meta"></div>
     <div class="filters">
-      <select class="qsel" id="yr" aria-label="年" title="どの年に書き足したものを見るか"></select>
-      <select class="qsel" id="fw" aria-label="分類" title="どの分類を見るか"></select>
-      <div class="seg" role="group" aria-label="表示">
-        <button class="seg-btn" data-show="all" title="すべて出す">すべて</button>
-        <button class="seg-btn" data-show="jidai" title="2016年からの10年を、1年ずつたどる">時代</button>
-        <button class="seg-btn" data-show="pick3" title="ランダムに3つだけ出す。押すたびに入れ替わる">今日の3つ</button>
+      <div class="seg" role="tablist" aria-label="表示">
+        <button class="seg-btn" role="tab" data-tab="news" title="毎朝書き足される話題を見る">毎朝の新着</button>
+        <button class="seg-btn" role="tab" data-tab="year" title="年を選んで、その年の流行を見る">年ごと</button>
       </div>
+      <select class="qsel" id="yr" aria-label="年" title="見る年を選ぶ"></select>
+      <select class="qsel" id="fw" aria-label="分類" title="分類で絞る"></select>
       <input class="search" id="q" type="search" placeholder="言葉で探す" aria-label="言葉で探す">
     </div>
     <div class="status"><span id="cond"></span><button class="linkbtn" id="reset" title="絞り込みを最初の状態に戻す">リセット</button></div>
@@ -235,13 +234,6 @@ select.qsel:disabled,.search:disabled{opacity:.45}
 </header>
 
 <main class="wrap">
-  <div class="callout">気になるものを開いて読む。<br>迷ったら<b>「今日の3つ」</b>で偶然の出会いを。<br><b>「時代」</b>で、この10年の移り変わりを見る。<br>最後の<b>「問い」</b>を自分に当てはめてみる。</div>
-
-  <details class="howto">
-    <summary>2026年の大きな流れ（4つ）</summary>
-    <div class="howto-body"><ol id="howto"></ol></div>
-  </details>
-
   <div class="cards" id="cards"></div>
 
   <section class="foot">
@@ -252,136 +244,99 @@ select.qsel:disabled,.search:disabled{opacity:.45}
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<style>
+/* ---------- この図鑑だけの見た目 ---------- */
+.sec.what{--dot:var(--accent)} .sec.why{--dot:var(--cat-1)} .sec.q{--dot:var(--cat-6)}
+.q-box{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:8px 12px;margin-top:4px}
+.sec p,.q-box,.group-h p,.sum p,.sum li{word-break:auto-phrase;text-wrap:pretty}
+.filters .seg{flex:none}
+.filters .qsel{flex:1;min-width:0}
+.filters .search{flex-basis:100%}
+.sum{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px}
+.sum-top{display:flex;align-items:center;gap:14px}
+.kanji{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;
+  font:700 28px/1 "Noto Serif JP",serif;background:color-mix(in srgb,var(--cat-4) 14%,var(--surface));color:var(--cat-4)}
+.sum-top .lbl{font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.sum-top h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-top .head-txt{min-width:0}
+.sum dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px}
+.sum dt{font-weight:700;white-space:nowrap}
+.sum dd{margin:0}
+.sum ol{margin:10px 0 0;padding-left:1.4em;font-size:13px}
+.sum li{margin:3px 0}
+.sum li b{white-space:nowrap}
+.sum .q-box{margin-top:10px;font-size:13px}
+.day-h{grid-column:1/-1;margin:18px 0 0;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.day-h h2{font-size:20px}
+.day-h span{font-size:12px;color:var(--ink-soft)}
+</style>
+
 <script>
 (function(){
 'use strict';
 
 /* ---------- 定数 ---------- */
-const VERSION = 'ver3';
+const VERSION = 'ver4';
 const UPDATED = '/*UPDATED*/';
-const NEW_DAYS = 7; // 「新着」の印を付ける日数
+const NEW_DAYS = 7;   // 「新着」の印を付ける日数
 const TOAST_MS = 3000; // お知らせの表示時間（付録1）
-const PICK_N = 3;      // 「今日の3つ」の数
+const WEEK = '日月火水木金土';
 
 // 分類。商品名・サービス名・人の愛称は、ルールEの「固有名詞を書かない」の例外。
 // トレンドは名前そのものが中身なので、名前を出さないと何のことか分からないため。
 const FW = [
-  {id:'news',   name:'毎朝の新着', c:'--cat-5', lead:'毎朝7時ごろ、その日の話題を書き足す。'},
-  {id:'kotoba', name:'今年の言葉', c:'--cat-4', lead:'2026年の流行語から。世の中の気分が分かる。'},
-  {id:'hit',    name:'今年売れたもの', c:'--cat-1', lead:'2026年のヒット商品から。本音はお金に出る。'},
-  {id:'yosoku', name:'来年来そうなもの', c:'--cat-2', lead:'2027年のヒット予測から。気楽に眺める。'},
-  {id:'gijutsu',name:'これからの技術', c:'--cat-7', lead:'2027年に注目の技術10個を、かみくだいて。'}
+  {id:'news',   name:'毎朝の話題', c:'--cat-5'},
+  {id:'kotoba', name:'言葉', c:'--cat-4', lead:'その年の流行語から。世の中の気分が分かる。'},
+  {id:'hit',    name:'売れたもの', c:'--cat-1', lead:'その年のヒット商品から。本音はお金に出る。'},
+  {id:'yosoku', name:'次に来そう', c:'--cat-2', lead:'翌年のヒット予測から。気楽に眺める。'},
+  {id:'gijutsu',name:'技術', c:'--cat-7', lead:'注目の技術を、かみくだいて。'}
 ];
 
-const HOWTO = [
-  '<b>AIが「話す」から「動く」へ。</b>指示すると自分で作業するAIが仕事に入り、便利さと事故の両方が話題に。',
-  '<b>小さくて、かわいい物を集める。</b>シール・チャーム・小型カメラ。大人が「推し」や趣味にお金を使う。',
-  '<b>暑さ・物価・健康。</b>40度の日、税率の議論、血糖や腸を気にする食品。暮らしの守りが関心事。',
-  '<b>「人間らしさ」の見直し。</b>AIが増えるほど、言葉にする力・声・本物の人であることに価値が付く。'
-];
-
-/* ---------- データ ----------
-  id・fw（分類）・ic・name・one（一言）
-  what（ざっくり言うと）・why（なぜ話題？）・q（視野を広げる問い） */
+/* ---------- データ（build.py が data/ から埋め込む） ----------
+  DATA ：id・fw・date・ic・name・one・what（ざっくり）・why（なぜ話題）・q（問い）
+  YEARS：y・ic・word（流行語大賞）・mean・kanji（今年の漢字）・tech・life・q・flow（大きな流れ。任意） */
 const DATA = /*ITEMS*/[];
-
-/* ---------- 時代（1年ずつ） ----------
-  y（年）・ic・word（流行語大賞）・mean（意味）・kanji（今年の漢字）・tech（技術）・life（暮らし）・q（問い） */
-const YEARS = [
-  {y:2016,ic:'⚡',word:'神ってる',mean:'プロ野球で、若手の連続サヨナラ弾を監督がほめた言葉。',kanji:'金',
-   tech:'家庭用のVRが登場。囲碁のAIがトップ棋士に勝った。',life:'位置情報ゲームで、街や公園に人があふれた。',q:'この年、あなたは何に夢中だった？'},
-  {y:2017,ic:'📸',word:'インスタ映え',mean:'写真共有アプリで見栄えのすること。',kanji:'北',
-   tech:'話しかけて使うスピーカーが日本に上陸。',life:'写真に映えるかで、店や食べ物を選ぶように。',q:'人に見せるための買い物、今もしている？'},
-  {y:2018,ic:'🥌',word:'そだねー',mean:'五輪カーリング女子の、試合中の明るい相づち。',kanji:'災',
-   tech:'スマホ決済の大型還元で、キャッシュレスが広まり始めた。',life:'豪雨や地震が相次ぎ、防災が身近な話題に。',q:'あなたの職場の「そだねー」は誰？'},
-  {y:2019,ic:'🏉',word:'ONE TEAM',mean:'ラグビー日本代表が掲げた、一つになるという合言葉。',kanji:'令',
-   tech:'次の通信規格5Gの準備が進んだ。',life:'元号が令和に。タピオカの行列が街の風景に。',q:'チームが一つになれた経験はある？'},
-  {y:2020,ic:'😷',word:'3密',mean:'密閉・密集・密接を避けよう、という感染対策の言葉。',kanji:'密',
-   tech:'ビデオ会議と在宅勤務が、一気に当たり前に。',life:'マスクと外出自粛。家で過ごす工夫が広がった。',q:'この年に変わって、そのまま残った習慣は？'},
-  {y:2021,ic:'⚾',word:'リアル二刀流',mean:'大リーグで投打の両方で活躍した日本人選手を表す言葉。',kanji:'金',
-   tech:'デジタルの持ち物（NFT）や仮想空間が話題に。',life:'観客のいない東京五輪。',q:'あなたが2つ同時に伸ばしたいことは？'},
-  {y:2022,ic:'🔥',word:'村神様',mean:'本塁打を量産した若い強打者を、神様にたとえた言葉。',kanji:'戦',
-   tech:'文章から絵を描くAIが登場。年末に対話するAIが公開された。',life:'円安と値上げが続き、家計の見直しが始まった。',q:'初めてAIを使ったのはいつ？何に使った？'},
-  {y:2023,ic:'🐯',word:'アレ（A.R.E.）',mean:'優勝をあえて「アレ」と呼んだ、プロ野球監督の言葉。',kanji:'税',
-   tech:'対話するAIが、仕事で使われ始めた。',life:'マスクが自由になり、旅行や外食が戻った。',q:'口に出さずに目指している「アレ」は？'},
-  {y:2024,ic:'📺',word:'ふてほど',mean:'昭和と令和の価値観の違いを描いたドラマの略称。',kanji:'金',
-   tech:'動画を作るAIが登場。AIが文章から映像まで作れるように。',life:'新しいNISAで投資を始める人が急増。新しいお札も登場。',q:'昔は普通で、今は変だと思うことは？'},
-  {y:2025,ic:'💼',word:'働いて×5',mean:'初の女性首相が就任時に語った「働いて働いて…まいります」。',kanji:'熊',
-   tech:'自分で作業まで進めるAI（エージェント）が広まった。',life:'大阪で万博。米の値上がり、クマの出没が相次いだ。',q:'働き方、どこまでが自分らしい？'},
-  {y:2026,ic:'⛸️',word:'りくりゅう',mean:'五輪フィギュアのペアで金を取った2人の愛称。',kanji:'嵐',
-   tech:'体を持って動くAI、話すとプログラムを作るAIが話題に。',life:'40度の酷暑日、物価高、推し活の小物。',q:'来年のあなたを、1つの言葉で表すと？'}
-];
-
-function yearHTML(d){
-  const open = S.open.has('y'+d.y);
-  return `<article class="card${open?' open':''}" data-id="y${d.y}">
-    <div class="card-top">
-      <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
-        <span class="icon" style="--c:var(--cat-6)" aria-hidden="true">${d.ic}</span>
-        <span class="head-txt"><span class="name">${d.y}年　${esc(d.word)}</span><span class="one">今年の漢字「${esc(d.kanji)}」</span></span>
-        <span class="chev" aria-hidden="true">▼</span>
-      </button>
-    </div>
-    <div class="card-body">
-      <div class="sec what"><h3>言葉</h3><p>${esc(d.mean)}</p></div>
-      <div class="sec why"><h3>技術</h3><p>${esc(d.tech)}</p></div>
-      <div class="sec take"><h3>暮らし</h3><p>${esc(d.life)}</p></div>
-      <div class="sec q"><h3>問い</h3><div class="q-box">${esc(d.q)}</div></div>
-    </div>
-  </article>`;
-}
+const YEARS = /*YEARS*/[];
 
 const TERMS = [
-  ['トレンド','多くの人の関心や行動が、同じ方向に動いている流れ。'],
-  ['AIエージェント','頼まれたことを、自分で手順を考えて操作までするAI。'],
+  ['毎朝の新着','毎朝7時ごろ、Claudeがその日の話題を3件選んで書き足したもの。'],
   ['今年の漢字','その年を表す漢字1字。毎年12月に、応募の多かった字が選ばれる。'],
+  ['流行語大賞','その年に話題になった言葉から、毎年12月に選ばれる賞。'],
   ['ヒット予測','専門誌が、来年売れそうな物を予想したもの。当たり外れがある。']
 ];
 const SOURCES = [
-  ['2026年 新語・流行語大賞（まとめ記事）','https://tinpanblog.com/?p=83194'],
-  ['2026年 ヒット商品ベスト30（まとめ記事）','https://tinpanblog.com/?p=82012'],
-  ['2027年 ヒット予測ベスト30（まとめ記事）','https://tinpanblog.com/?p=81999'],
+  ['新語・流行語大賞（まとめ記事）','https://tinpanblog.com/?p=83194'],
+  ['ヒット商品ベスト30（まとめ記事）','https://tinpanblog.com/?p=82012'],
+  ['ヒット予測ベスト30（まとめ記事）','https://tinpanblog.com/?p=81999'],
   ['新語・流行語大賞の歴代（まとめ）','https://www.nippon.com/ja/features/c03802/'],
-  ['2027年の注目技術トップ10（英語）','https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027']
+  ['注目技術トップ10（英語）','https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027']
 ];
 
 /* ---------- 状態 ---------- */
-const S = {yr:'', fw:'all', show:'all', q:'', open:new Set(), three:[]};
+const LATEST = DATA.reduce((m,d) => d.date > m ? d.date : m, '');
+const NEWS = DATA.filter(d => d.fw === 'news');
+const YRS = YEARS.map(y => y.y).sort((a,b) => b - a);
+const S = {tab: NEWS.length ? 'news' : 'year', yr: YRS[0], fw:'all', q:'', open:new Set()};
 
 /* ---------- 小道具 ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fwOf = id => FW.find(f => f.id === id);
+const isNew = d => (new Date(LATEST) - new Date(d.date)) / 864e5 < NEW_DAYS;
+const dayLabel = s => { const t = new Date(s + 'T00:00:00'); return `${t.getMonth()+1}/${t.getDate()}（${WEEK[t.getDay()]}）`; };
+const hit = (d, keys) => !S.q || keys.join(' ').toLowerCase().includes(S.q.toLowerCase());
+DATA.sort((a,b) => b.date.localeCompare(a.date));
 
-const LATEST = DATA.reduce((m,d) => d.date > m ? d.date : m, '');
-function isNew(d){ return (new Date(LATEST) - new Date(d.date)) / 864e5 < NEW_DAYS; }
-DATA.sort((a,b) => b.date.localeCompare(a.date)); // 新しい日付が上
-function shuffle3(){
-  const pool = DATA.filter(d => (S.fw === 'all' || d.fw === S.fw) && (S.yr === 'all' || d.date.slice(0,4) === S.yr)).map(d => d.id);
-  for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  S.three = pool.slice(0, PICK_N);
-  S.open = new Set(S.three);
-}
-
-/* ---------- 表示 ---------- */
-function matches(d){
-  if (S.show === 'pick3') return S.three.includes(d.id);
-  if (S.yr !== 'all' && d.date.slice(0,4) !== S.yr) return false;
-  if (S.fw !== 'all' && d.fw !== S.fw) return false;
-  if (S.q){
-    const hay = [d.name, d.one, d.what, d.why, d.q].join(' ');
-    if (!hay.toLowerCase().includes(S.q.toLowerCase())) return false;
-  }
-  return true;
-}
-
+/* ---------- カード ---------- */
 function cardHTML(d){
   const f = fwOf(d.fw), c = `var(${f.c})`, open = S.open.has(d.id);
+  const tags = (d.fw === 'news' ? '' : `<span class="tag" style="--c:${c}">${esc(f.name)}</span>`)
+    + (d.fw === 'news' && isNew(d) ? '<span class="tag" style="--c:var(--bad)">新着</span>' : '');
   return `<article class="card${open?' open':''}" data-id="${esc(d.id)}">
     <div class="card-top">
       <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
         <span class="icon" style="--c:${c}" aria-hidden="true">${d.ic}</span>
-        <span class="head-txt"><span class="name">${esc(d.name)}</span><span class="one">${esc(d.one)}</span><span class="tags"><span class="tag" style="--c:${c}">${esc(f.name)}</span>${isNew(d)?'<span class="tag" style="--c:var(--bad)">新着</span>':''}<span class="tag" style="--c:var(--ink-soft)">${esc(d.date.slice(5).replace('-','/'))}</span></span></span>
+        <span class="head-txt"><span class="name">${esc(d.name)}</span><span class="one">${esc(d.one)}</span>${tags ? `<span class="tags">${tags}</span>` : ''}</span>
         <span class="chev" aria-hidden="true">▼</span>
       </button>
     </div>
@@ -393,35 +348,68 @@ function cardHTML(d){
   </article>`;
 }
 
-function render(){
-  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === S.show)));
-  $('#yr').disabled = $('#fw').disabled = $('#q').disabled = S.show === 'jidai';
-  if (S.show === 'jidai'){
-    $('#cards').innerHTML = `<div class="group-h"><div class="row"><h2>この10年</h2><span class="cnt">${YEARS.length}年分</span></div><p>新しい年が上。言葉・技術・暮らしでたどる。</p></div>`
-      + YEARS.slice().reverse().map(yearHTML).join('');
-    $('#cond').textContent = `時代：${YEARS[0].y}〜${YEARS[YEARS.length-1].y}年`;
-    return;
-  }
-  const list = DATA.filter(matches);
-  let html = '';
-  FW.forEach(f => {
+/* ---------- 毎朝の新着 ---------- */
+function renderNews(){
+  const list = NEWS.filter(d => hit(d, [d.name, d.one, d.what, d.why, d.q]));
+  if (!list.length) return [NEWS.length ? '<div class="empty">当てはまる話題はありません</div>'
+    : '<div class="empty">毎朝7時ごろ、ここに3件ずつ増えていきます</div>', 0];
+  let html = '', day = '';
+  list.forEach(d => {
+    if (d.date !== day){
+      day = d.date;
+      const n = list.filter(x => x.date === day).length;
+      html += `<div class="day-h"><h2>${dayLabel(day)}</h2><span>${n}件</span></div>`;
+    }
+    html += cardHTML(d);
+  });
+  return [html, list.length];
+}
+
+/* ---------- 年ごと ---------- */
+function sumHTML(y){
+  const flow = (y.flow || []).map(t => { const i = t.indexOf('。') + 1; return `<li><b>${esc(t.slice(0,i))}</b>${esc(t.slice(i))}</li>`; }).join('');
+  return `<section class="sum">
+    <div class="sum-top">
+      <div class="kanji" title="今年の漢字">${esc(y.kanji)}</div>
+      <div class="head-txt"><div class="lbl">${y.y}年の流行語大賞</div><h2>${y.ic} ${esc(y.word)}</h2></div>
+    </div>
+    <dl>
+      <dt>言葉</dt><dd>${esc(y.mean)}</dd>
+      <dt>技術</dt><dd>${esc(y.tech)}</dd>
+      <dt>暮らし</dt><dd>${esc(y.life)}</dd>
+    </dl>
+    ${flow ? `<ol>${flow}</ol>` : ''}
+    <div class="q-box">${esc(y.q)}</div>
+  </section>`;
+}
+
+function renderYear(){
+  const y = YEARS.find(v => v.y === S.yr);
+  const list = DATA.filter(d => d.fw !== 'news' && +d.date.slice(0,4) === S.yr
+    && (S.fw === 'all' || d.fw === S.fw) && hit(d, [d.name, d.one, d.what, d.why, d.q]));
+  let html = y && S.fw === 'all' && !S.q ? sumHTML(y) : '';
+  FW.filter(f => f.id !== 'news').forEach(f => {
     const items = list.filter(d => d.fw === f.id);
     if (!items.length) return;
-    const total = DATA.filter(d => d.fw === f.id).length;
-    html += `<div class="group-h"><div class="row"><h2>${esc(f.name)}</h2><span class="cnt">${items.length}／${total}件</span></div><p>${esc(f.lead)}</p></div>`;
+    html += `<div class="group-h"><div class="row"><h2>${esc(f.name)}</h2><span class="cnt">${items.length}件</span></div><p>${esc(f.lead)}</p></div>`;
     html += items.map(cardHTML).join('');
   });
-  if (!list.length) html = '<div class="empty">当てはまるものはありません</div>';
-  $('#cards').innerHTML = html;
+  if (!list.length && (S.fw !== 'all' || S.q)) html += '<div class="empty">当てはまるものはありません</div>';
+  return [html, list.length];
+}
 
-  const parts = [S.yr === 'all' ? '全年' : `${S.yr}年`, S.fw === 'all' ? 'すべて' : fwOf(S.fw).name];
-  if (S.show === 'pick3') parts.push('今日の3つ（押すと入れ替え）');
-  else if (S.q) parts.push(`「${S.q}」`);
-  $('#cond').textContent = `${parts.join('・')}：${list.length}件`;
-  $('#fw').value = S.fw;
+/* ---------- 表示 ---------- */
+function render(){
+  const [html, n] = S.tab === 'news' ? renderNews() : renderYear();
+  $('#cards').innerHTML = html;
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === S.tab)));
+  $('#yr').hidden = $('#fw').hidden = S.tab === 'news';
+  $('#yr').value = S.yr; $('#fw').value = S.fw;
   $('#fw').classList.toggle('on', S.fw !== 'all');
-  $('#yr').value = S.yr;
-  if (S.show === 'pick3') $('#q').disabled = true;
+  const parts = S.tab === 'news' ? ['毎朝の新着'] : [`${S.yr}年`, S.fw === 'all' ? 'すべて' : fwOf(S.fw).name];
+  if (S.q) parts.push(`「${S.q}」`);
+  $('#cond').textContent = `${parts.join('・')}：${n}件`;
 }
 
 /* ---------- お知らせ ---------- */
@@ -435,20 +423,15 @@ function toast(msg){
 
 /* ---------- 操作 ---------- */
 function bind(){
-  $('#yr').addEventListener('change', e => { S.yr = e.target.value; render(); });
-  $('#fw').addEventListener('change', e => { S.fw = e.target.value; if (S.show === 'pick3') shuffle3(); render(); });
-  document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.show === 'pick3'){ shuffle3(); if (S.show === 'pick3') toast('3つを入れ替えました'); }
-    else S.open.clear();
-    S.show = b.dataset.show; render(); window.scrollTo({top:0});
-  }));
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.tab; S.open.clear(); render(); window.scrollTo({top:0}); }));
+  $('#yr').addEventListener('change', e => { S.yr = +e.target.value; S.open.clear(); render(); });
+  $('#fw').addEventListener('change', e => { S.fw = e.target.value; render(); });
   let composing = false;
   const q = $('#q');
   q.addEventListener('compositionstart', () => composing = true);
   q.addEventListener('compositionend', () => { composing = false; S.q = q.value.trim(); render(); });
   q.addEventListener('input', e => { if (composing || e.isComposing) return; S.q = q.value.trim(); render(); });
-  $('#reset').addEventListener('click', () => { S.yr = LATEST.slice(0,4); S.fw = 'all'; S.show = 'all'; S.q = ''; q.value = ''; S.open.clear(); render(); toast('絞り込みを戻しました'); });
-
+  $('#reset').addEventListener('click', () => { S.yr = YRS[0]; S.fw = 'all'; S.q = ''; q.value = ''; S.open.clear(); render(); toast('絞り込みを戻しました'); });
   $('#cards').addEventListener('click', e => {
     const card = e.target.closest('.card'); if (!card || !e.target.closest('.card-head')) return;
     const id = card.dataset.id;
@@ -465,12 +448,9 @@ function bind(){
 
 /* ---------- 起動 ---------- */
 function init(){
-  const yrs = [...new Set(DATA.map(d => d.date.slice(0,4)))].sort().reverse();
-  S.yr = yrs[0];
-  $('#yr').innerHTML = yrs.map(y => `<option value="${y}">${y}年</option>`).join('') + '<option value="all">全年</option>';
-  $('#meta').textContent = `${DATA.length}件・最終更新 ${LATEST.replace(/-/g,'/')}　出典：画面下`;
-  $('#fw').innerHTML = `<option value="all">分類：すべて</option>` + FW.map(f => `<option value="${f.id}">分類：${esc(f.name)}</option>`).join('');
-  $('#howto').innerHTML = HOWTO.map(h => `<li>${h}</li>`).join(''); // HOWTOは定数で、外からの値を含まない
+  $('#meta').textContent = `${YRS[YRS.length-1]}〜${YRS[0]}年・毎朝更新　出典：画面下`;
+  $('#yr').innerHTML = YRS.map(y => `<option value="${y}">${y}年</option>`).join('');
+  $('#fw').innerHTML = `<option value="all">すべて</option>` + FW.filter(f => f.id !== 'news').map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('');
   $('#terms').innerHTML = TERMS.map(([t,d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')
     + `<dt>出典</dt><dd><ul>${SOURCES.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></dd>`;
   $('#updated').textContent = `データ更新日：${UPDATED}　${VERSION}`;
