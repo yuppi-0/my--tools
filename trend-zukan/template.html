@@ -276,7 +276,7 @@ select.qsel:disabled,.search:disabled{opacity:.45}
 'use strict';
 
 /* ---------- 定数 ---------- */
-const VERSION = 'ver4';
+const VERSION = 'ver5';
 const UPDATED = '/*UPDATED*/';
 const NEW_DAYS = 7;   // 「新着」の印を付ける日数
 const TOAST_MS = 3000; // お知らせの表示時間（付録1）
@@ -286,10 +286,13 @@ const WEEK = '日月火水木金土';
 // トレンドは名前そのものが中身なので、名前を出さないと何のことか分からないため。
 const FW = [
   {id:'news',   name:'毎朝の話題', c:'--cat-5'},
-  {id:'kotoba', name:'言葉', c:'--cat-4', lead:'その年の流行語から。世の中の気分が分かる。'},
-  {id:'hit',    name:'売れたもの', c:'--cat-1', lead:'その年のヒット商品から。本音はお金に出る。'},
-  {id:'yosoku', name:'次に来そう', c:'--cat-2', lead:'翌年のヒット予測から。気楽に眺める。'},
-  {id:'gijutsu',name:'技術', c:'--cat-7', lead:'注目の技術を、かみくだいて。'}
+  {id:'tech',   name:'技術',       c:'--cat-7', lead:'新しい仕組みや道具。暮らしや仕事の前提を変える。'},
+  {id:'app',    name:'アプリ',     c:'--cat-3', lead:'流行ったアプリやサービス。毎日の習慣が変わる。'},
+  {id:'kotoba', name:'言葉',       c:'--cat-4', lead:'流行語から。世の中の気分が分かる。'},
+  {id:'hit',    name:'ヒット',     c:'--cat-1', lead:'売れた物・人気の物。本音はお金に出る。'},
+  {id:'ent',    name:'エンタメ',   c:'--cat-2', lead:'映画・音楽・スポーツなど、みんなが夢中になったもの。'},
+  {id:'life',   name:'暮らし',     c:'--cat-6', lead:'お金・天気・制度など、生活の変化。'},
+  {id:'yosoku', name:'次に来そう', c:'--cat-8', lead:'翌年のヒット予測から。気楽に眺める。'}
 ];
 
 /* ---------- データ（build.py が data/ から埋め込む） ----------
@@ -330,8 +333,8 @@ DATA.sort((a,b) => b.date.localeCompare(a.date));
 /* ---------- カード ---------- */
 function cardHTML(d){
   const f = fwOf(d.fw), c = `var(${f.c})`, open = S.open.has(d.id);
-  const tags = (d.fw === 'news' ? '' : `<span class="tag" style="--c:${c}">${esc(f.name)}</span>`)
-    + (d.fw === 'news' && isNew(d) ? '<span class="tag" style="--c:var(--bad)">新着</span>' : '');
+  // 年ごとは分類の見出しの下に並ぶので、分類の札は出さない
+  const tags = d.fw === 'news' && isNew(d) ? '<span class="tag" style="--c:var(--bad)">新着</span>' : '';
   return `<article class="card${open?' open':''}" data-id="${esc(d.id)}">
     <div class="card-top">
       <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
@@ -343,14 +346,14 @@ function cardHTML(d){
     <div class="card-body">
       <div class="sec what"><h3>ざっくり言うと</h3><p>${esc(d.what)}</p></div>
       <div class="sec why"><h3>なぜ話題？</h3><p>${esc(d.why)}</p></div>
-      <div class="sec q"><h3>問い</h3><div class="q-box">${esc(d.q)}</div></div>
+      ${d.q ? `<div class="sec q"><h3>問い</h3><div class="q-box">${esc(d.q)}</div></div>` : ''}
     </div>
   </article>`;
 }
 
 /* ---------- 毎朝の新着 ---------- */
 function renderNews(){
-  const list = NEWS.filter(d => hit(d, [d.name, d.one, d.what, d.why, d.q]));
+  const list = NEWS.filter(d => hit(d, [d.name, d.one, d.what, d.why, d.q || '']));
   if (!list.length) return [NEWS.length ? '<div class="empty">当てはまる話題はありません</div>'
     : '<div class="empty">毎朝7時ごろ、ここに3件ずつ増えていきます</div>', 0];
   let html = '', day = '';
@@ -386,7 +389,7 @@ function sumHTML(y){
 function renderYear(){
   const y = YEARS.find(v => v.y === S.yr);
   const list = DATA.filter(d => d.fw !== 'news' && +d.date.slice(0,4) === S.yr
-    && (S.fw === 'all' || d.fw === S.fw) && hit(d, [d.name, d.one, d.what, d.why, d.q]));
+    && (S.fw === 'all' || d.fw === S.fw) && hit(d, [d.name, d.one, d.what, d.why, d.q || '']));
   let html = y && S.fw === 'all' && !S.q ? sumHTML(y) : '';
   FW.filter(f => f.id !== 'news').forEach(f => {
     const items = list.filter(d => d.fw === f.id);
