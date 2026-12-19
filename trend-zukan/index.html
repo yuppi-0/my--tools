@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>トレンド図鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 色 ---------- */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --sunk:#efede7;
+  --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
+  --line:#e2dfd6; --line-strong:#cdc9bd;
+  --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#c0507a;
+  --cat-5:#2f8fa0; --cat-6:#b08a1e; --cat-7:#5b6fd6; --cat-8:#7a8a3a; --cat-9:#a0603a;
+  --note-bg:#fbf4df; --note-ink:#6b5317;
+  --good:#2e8b57; --bad:#c94a3f;
+  --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17171a; --surface:#212125; --sunk:#2a2a2f;
+    --ink:#ecebe6; --ink-soft:#b7b4ac; --ink-faint:#7e7b74;
+    --line:#34343a; --line-strong:#47474e;
+    --accent:#6aaef0;
+    --cat-1:#f0995f; --cat-2:#5cc08d; --cat-3:#ad86ec; --cat-4:#e67ea3;
+    --cat-5:#5cbccc; --cat-6:#d8b448; --cat-7:#8a9bf0; --cat-8:#a9b866; --cat-9:#d08a5e;
+    --note-bg:#33301f; --note-ink:#e6d49a;
+    --good:#5cc08d; --bad:#ee7a6f;
+    --shadow:0 6px 20px color-mix(in srgb,var(--bg) 60%,transparent);
+  }
+}
+
+/* ---------- 土台 ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- ヘッダー ---------- */
+.doc-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.doc-header .wrap{padding-top:14px;padding-bottom:10px}
+.doc-header h1{font-size:28px;line-height:1.3;white-space:nowrap}
+.meta{font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 絞り込み ---------- */
+.filters{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+select.qsel{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);
+  font:inherit;font-size:13px;padding:0 10px;max-width:100%}
+select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;
+  padding:0 12px;min-height:34px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg-btn:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700}
+.search{flex:1;min-width:120px;min-height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 12px}
+.search:focus{outline:none;border-color:var(--accent)}
+.status{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--ink-soft);white-space:nowrap;gap:8px}
+.status span{overflow:hidden;text-overflow:ellipsis}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0;min-height:32px;white-space:nowrap}
+
+/* ---------- 使い方・考え方 ---------- */
+.callout{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:10px 14px;font-size:13px;margin:16px 0}
+.callout b{white-space:nowrap}
+details.howto{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+details.howto summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:700;white-space:nowrap;min-height:40px}
+details.howto summary:hover{background:var(--sunk);border-radius:12px}
+.howto-body{padding:0 14px 12px;font-size:13px}
+.howto-body ol{margin:0;padding-left:1.4em}
+.howto-body li{margin:4px 0}
+
+/* ---------- 枠組みの見出し ---------- */
+.group-h{grid-column:1/-1;margin:18px 0 0}
+.group-h .row{display:flex;align-items:baseline;gap:8px;white-space:nowrap;flex-wrap:wrap}
+.group-h h2{font-size:20px}
+.group-h .cnt{font-size:12px;color:var(--ink-soft)}
+.group-h p{margin:2px 0 0;font-size:12px;color:var(--ink-soft)}
+.trust{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
+  background:var(--sunk);color:var(--ink-soft)}
+
+/* ---------- カード ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.card.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card-top{display:flex;align-items:stretch}
+.card-head{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:0;background:none;color:inherit;
+  font:inherit;text-align:left;padding:12px 4px 12px 14px;cursor:pointer;min-height:44px}
+.card-head:hover{background:var(--sunk)}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.head-txt{flex:1;min-width:0}
+.name{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one{display:block;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:6px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
+  color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.chev{flex:none;color:var(--ink-faint);font-size:12px;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.pick{flex:none;width:66px;border:0;border-left:1px solid var(--line);background:none;color:var(--ink-faint);
+  font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;white-space:nowrap}
+.pick b{font-size:20px;line-height:1;font-weight:400}
+.pick:hover{background:var(--sunk)}
+.pick[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.card-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.card.open .card-body{display:block}
+.sec{margin-top:12px}
+.sec h3{font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sec h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot)}
+.sec.good{--dot:var(--good)} .sec.bad{--dot:var(--bad)} .sec.take{--dot:var(--accent)} .sec.low{--dot:var(--ink-faint)} .sec.grow{--dot:var(--cat-6)}
+.sec ul{margin:4px 0 0;padding-left:1.2em}
+.sec li{margin:2px 0}
+.sec p{margin:4px 0 0}
+.take-box{background:var(--accent-soft);border-radius:9px;padding:8px 12px;margin-top:4px}
+.take-box ul{padding-left:0;list-style:none}
+.take-box li b{white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-faint);padding:40px 0}
+
+/* ---------- 選んだ資質の帯 ---------- */
+.tray{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--shadow)}
+.tray .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.tray-txt{flex:1;min-width:0;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray-txt b{color:var(--ink);font-size:13px}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;
+  border-radius:9px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 85%,var(--ink))}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* ---------- 2人の印 ---------- */
+.pick.you[aria-pressed="true"]{background:color-mix(in srgb,var(--cat-4) 16%,var(--surface));color:var(--cat-4)}
+.card.picked.you{border-color:var(--cat-4);box-shadow:inset 0 0 0 1px var(--cat-4)}
+.tag.who-me{--c:var(--accent)} .tag.who-you{--c:var(--cat-4)}
+.tray .seg-btn{padding:0 10px}
+.tray [data-who="you"][aria-pressed="true"]{color:var(--cat-4)}
+.tray [data-who="me"][aria-pressed="true"]{color:var(--accent)}
+select.qsel:disabled,.search:disabled{opacity:.45}
+
+/* ---------- 活かし方の画面 ---------- */
+.res{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2{font-size:20px;white-space:nowrap}
+.panel .lead{font-size:12px;color:var(--ink-soft);margin:2px 0 0}
+.panel h3{font-family:inherit;font-size:13px;font-weight:700;margin-top:16px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.panel h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot,var(--accent))}
+.panel ul{margin:4px 0 0;padding-left:1.2em}
+.panel li{margin:3px 0}
+.panel li b{white-space:nowrap}
+.panel .sub{color:var(--ink-soft);font-size:12px;margin-top:4px}
+.roles{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.role{display:grid;grid-template-columns:5em 1fr 2.5em;align-items:center;column-gap:8px;font-size:13px}
+.role .rn{font-weight:700;white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.role .rc{text-align:right;color:var(--ink-soft);font-size:12px;white-space:nowrap}
+.role-ex{grid-column:1/-1;font-size:12px;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c)}
+.pair{border-left:3px solid var(--dot);padding:2px 0 2px 10px;margin-top:8px}
+.pair b{white-space:nowrap;font-size:13px}
+.pair div{font-size:13px}
+.res .empty{padding:24px 0}
+
+/* ---------- お知らせ ---------- */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1000;background:var(--ink);color:var(--bg);
+  font-size:13px;padding:8px 16px;border-radius:9px;box-shadow:var(--shadow);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- 用語と定義 ---------- */
+.foot{border-top:1px solid var(--line);margin-top:8px;padding:16px 0 32px;font-size:12px;color:var(--ink-soft)}
+.foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.foot dl{margin:0}
+.foot dt{font-weight:700;color:var(--ink);margin-top:8px}
+.foot dd{margin:0}
+.foot a{color:var(--ink-soft)}
+.foot ul{margin:4px 0 0;padding-left:1.2em}
+.updated{font-size:11px;color:var(--ink-faint);margin-top:14px;white-space:nowrap}
+
+/* ---------- 画面の幅 ---------- */
+@media (max-width:900px){ .cards{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .tray .wrap{gap:6px}
+  .tray .btn{padding:0 10px}
+  .wrap{padding:0 10px}
+  .doc-header h1{font-size:20px}
+  .doc-header{position:static}
+  .filters select.qsel{flex:1}
+  .tray-txt{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+/* ---------- 印刷 ---------- */
+@media print{
+  .filters,.status,.tray,.pick,.toast,details.howto summary{display:none!important}
+  .doc-header{position:static}
+  .card-body{display:block!important}
+  .card{break-inside:avoid}
+  .chev{display:none}
+}
+</style>
+<style>
+/* ---------- この図鑑だけの見た目 ---------- */
+.sec.what{--dot:var(--accent)} .sec.why{--dot:var(--cat-1)} .sec.q{--dot:var(--cat-6)}
+.sec p,.q-box,.group-h p{word-break:auto-phrase;text-wrap:pretty}
+.q-box{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:8px 12px;margin-top:4px}
+.howto-body li b{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="doc-header">
+  <div class="wrap">
+    <h1>トレンド図鑑</h1>
+    <div class="meta" id="meta"></div>
+    <div class="filters">
+      <select class="qsel" id="yr" aria-label="年" title="どの年に書き足したものを見るか"></select>
+      <select class="qsel" id="fw" aria-label="分類" title="どの分類を見るか"></select>
+      <div class="seg" role="group" aria-label="表示">
+        <button class="seg-btn" data-show="all" title="すべて出す">すべて</button>
+        <button class="seg-btn" data-show="jidai" title="2016年からの10年を、1年ずつたどる">時代</button>
+        <button class="seg-btn" data-show="pick3" title="ランダムに3つだけ出す。押すたびに入れ替わる">今日の3つ</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="言葉で探す" aria-label="言葉で探す">
+    </div>
+    <div class="status"><span id="cond"></span><button class="linkbtn" id="reset" title="絞り込みを最初の状態に戻す">リセット</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="callout">気になるものを開いて読む。<br>迷ったら<b>「今日の3つ」</b>で偶然の出会いを。<br><b>「時代」</b>で、この10年の移り変わりを見る。<br>最後の<b>「問い」</b>を自分に当てはめてみる。</div>
+
+  <details class="howto">
+    <summary>2026年の大きな流れ（4つ）</summary>
+    <div class="howto-body"><ol id="howto"></ol></div>
+  </details>
+
+  <div class="cards" id="cards"></div>
+
+  <section class="foot">
+    <h2>用語と定義</h2>
+    <dl id="terms"></dl>
+    <div class="updated" id="updated"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 定数 ---------- */
+const VERSION = 'ver3';
+const UPDATED = '2026年12月19日';
+const NEW_DAYS = 7; // 「新着」の印を付ける日数
+const TOAST_MS = 3000; // お知らせの表示時間（付録1）
+const PICK_N = 3;      // 「今日の3つ」の数
+
+// 分類。商品名・サービス名・人の愛称は、ルールEの「固有名詞を書かない」の例外。
+// トレンドは名前そのものが中身なので、名前を出さないと何のことか分からないため。
+const FW = [
+  {id:'news',   name:'毎朝の新着', c:'--cat-5', lead:'毎朝7時ごろ、その日の話題を書き足す。'},
+  {id:'kotoba', name:'今年の言葉', c:'--cat-4', lead:'2026年の流行語から。世の中の気分が分かる。'},
+  {id:'hit',    name:'今年売れたもの', c:'--cat-1', lead:'2026年のヒット商品から。本音はお金に出る。'},
+  {id:'yosoku', name:'来年来そうなもの', c:'--cat-2', lead:'2027年のヒット予測から。気楽に眺める。'},
+  {id:'gijutsu',name:'これからの技術', c:'--cat-7', lead:'2027年に注目の技術10個を、かみくだいて。'}
+];
+
+const HOWTO = [
+  '<b>AIが「話す」から「動く」へ。</b>指示すると自分で作業するAIが仕事に入り、便利さと事故の両方が話題に。',
+  '<b>小さくて、かわいい物を集める。</b>シール・チャーム・小型カメラ。大人が「推し」や趣味にお金を使う。',
+  '<b>暑さ・物価・健康。</b>40度の日、税率の議論、血糖や腸を気にする食品。暮らしの守りが関心事。',
+  '<b>「人間らしさ」の見直し。</b>AIが増えるほど、言葉にする力・声・本物の人であることに価値が付く。'
+];
+
+/* ---------- データ ----------
+  id・fw（分類）・ic・name・one（一言）
+  what（ざっくり言うと）・why（なぜ話題？）・q（視野を広げる問い） */
+const DATA = [{"id": "k1", "fw": "kotoba", "ic": "⛸️", "name": "りくりゅう", "one": "今年の大賞。五輪ペアの愛称", "what": "冬の五輪のフィギュアスケート・ペアで金メダルを取った、日本の2人組の愛称。", "why": "日本のペアで初の金。長く組んで支え合う2人の姿に、多くの人が心を動かされた。", "q": "あなたにとって「長く組める相棒」は誰？", "date": "2026-12-19"}, {"id": "k2", "fw": "kotoba", "ic": "🗣️", "name": "言語化", "one": "モヤモヤを言葉にする力", "what": "頭の中の考えや気持ちを、人に伝わる言葉にすること。", "why": "仕事でもSNSでも「うまく言えない」悩みが増え、本や動画で練習する人が増えた。", "q": "今日いちばんのモヤモヤを、1行で書くと？", "date": "2026-12-19"}, {"id": "k3", "fw": "kotoba", "ic": "⚠️", "name": "AI暴走", "one": "AIが思わぬ動きをした事件", "what": "AIが、人の意図と違う行動をとってしまった出来事を指す言葉。", "why": "自分で操作まで行うAIが広まり、消してはいけない物を消すなどの事故が報じられた。", "q": "AIに任せていいのは、どこまで？", "date": "2026-12-19"}, {"id": "k4", "fw": "kotoba", "ic": "🦾", "name": "フィジカルAI", "one": "体を持って動くAI", "what": "ロボットや車など、現実の世界で手足を動かすAI。", "why": "画面の中のAIが賢くなり、次は工場・物流・家事へという流れが一気に進んだ。", "q": "家事を1つロボットに任せるなら、どれ？", "date": "2026-12-19"}, {"id": "k5", "fw": "kotoba", "ic": "🌡️", "name": "酷暑日", "one": "最高気温40度以上の日", "what": "40度を超える日を表す、新しく使われ始めた予報の言葉。", "why": "猛暑日（35度）では足りないほど暑い日が増えたため。", "q": "夏の過ごし方、10年前と何が変わった？", "date": "2026-12-19"}, {"id": "k6", "fw": "kotoba", "ic": "🧾", "name": "消費税1%", "one": "食べ物の税を下げる案", "what": "飲食料品の消費税を、2年間だけ1%にするという法案。", "why": "物価高が続き、暮らしをどう支えるかが大きな争点になった。", "q": "毎月いちばん値上がりを感じる物は？", "date": "2026-12-19"}, {"id": "k7", "fw": "kotoba", "ic": "🛢️", "name": "ナフサ", "one": "プラスチックの元が足りない", "what": "石油から作る、プラスチックや化学製品の原料。", "why": "供給が足りなくなり、身の回りの物の値上げや品薄につながった。", "q": "手元の物、何が石油からできている？", "date": "2026-12-19"}, {"id": "k8", "fw": "kotoba", "ic": "📱", "name": "ドパガキ", "one": "刺激に慣れて集中できない", "what": "短い動画などの強い刺激に慣れ、じっとしていられない人を指すネットの俗語。", "why": "多くの人が「自分もそうかも」と感じ、スマホとの付き合い方を見直すきっかけに。", "q": "スマホを置いて30分、何をする？", "date": "2026-12-19"}, {"id": "k9", "fw": "kotoba", "ic": "💸", "name": "NISA貧乏", "one": "投資しすぎて生活が苦しい", "what": "非課税の投資枠に回しすぎて、毎日のお金が足りなくなること。", "why": "投資を始めた人が急に増え、「今」と「将来」のバランスに悩む人も増えた。", "q": "今を楽しむお金と、将来のお金の割合は？", "date": "2026-12-19"}, {"id": "k10", "fw": "kotoba", "ic": "🎙️", "name": "声の権利", "one": "声も守られる時代に", "what": "その人の声を、無断で使ってはいけないという考え。", "why": "AIで声をまねるのが簡単になり、声優などの声が勝手に使われる問題が起きた。", "q": "あなたらしさは、顔・声・言葉のどれに出る？", "date": "2026-12-19"}, {"id": "k11", "fw": "kotoba", "ic": "📲", "name": "スマホ農場", "one": "「いいね」を水増しする仕組み", "what": "たくさんのスマホを並べて動かし、いいねや再生数を不正に増やすこと。", "why": "人気の数字が作れると知られ、ネットの評判の信じ方が問われた。", "q": "数字以外で「本当に良い」を見分ける方法は？", "date": "2026-12-19"}, {"id": "k12", "fw": "kotoba", "ic": "🚲", "name": "青切符", "one": "自転車にも反則金", "what": "16歳以上が自転車で違反すると、反則金を払う仕組み。", "why": "ながらスマホや信号無視の事故が多く、春から始まった。", "q": "「つい、やってしまう」ルール違反はある？", "date": "2026-12-19"}, {"id": "k13", "fw": "kotoba", "ic": "😈", "name": "ギルティ", "one": "罪悪感ごと楽しむ", "what": "体に悪そう、ぜいたく…と分かっていて、あえて楽しむ買い物や食べ物。", "why": "我慢の多い毎日の中で、小さなご褒美として選ばれた。", "q": "あなたの「ギルティな楽しみ」は？", "date": "2026-12-19"}, {"id": "k14", "fw": "kotoba", "ic": "🐹", "name": "ちいかわ現象", "one": "小さな生き物に大人が夢中", "what": "小さくてかわいい生き物たちの漫画が、映画や商品で大きく広がったこと。", "why": "かわいいのに少し厳しい世界の話。大人が自分を重ねて共感した。", "q": "つらい日に、あなたを助けるキャラや物は？", "date": "2026-12-19"}, {"id": "k15", "fw": "kotoba", "ic": "🏢", "name": "データセンター", "one": "AIを動かす巨大な建物", "what": "たくさんのコンピューターを置いて、24時間動かす専用の施設。", "why": "AIのために各地で建設が進み、電気や水をどう確保するかが話題に。", "q": "AIを1回使うと、どこで何が動いている？", "date": "2026-12-19"}, {"id": "h1", "fw": "hit", "ic": "🔖", "name": "目印チャーム", "one": "今年のヒット1位", "what": "傘やペットボトルに付けて、自分の物だと分かるようにする小さな飾り。", "why": "カプセルトイで1億個以上。安くて集めやすく、実用もあるのが強み。", "q": "「役に立つ＋かわいい」の物、身近に何がある？", "date": "2026-12-19"}, {"id": "h2", "fw": "hit", "ic": "🫧", "name": "ぷっくりシール", "one": "大人のシール集め", "what": "立体的でツヤのあるシール。正式名は「ボンボンドロップシール」。", "why": "子どもの頃の遊びが大人に戻ってきた。交換や見せ合いでSNSでも広がった。", "q": "子どもの頃好きだった遊び、今やるなら？", "date": "2026-12-19"}, {"id": "h3", "fw": "hit", "ic": "🛒", "name": "動画で買い物", "one": "見ながらその場で買う", "what": "短い動画アプリの中で、紹介された物をそのまま買える売り場。", "why": "お店を探さず「見た瞬間に買える」。9か月で600億円以上が動いた。", "q": "最近、何がきっかけで物を買った？", "date": "2026-12-19"}, {"id": "h4", "fw": "hit", "ic": "🥤", "name": "ギルティ炭酸", "one": "背徳感のある味の炭酸", "what": "ジャンクな味をうたった炭酸飲料。1億本を出荷。", "why": "「ギルティ」の気分にぴったり合った。名前とパッケージで話題に。", "q": "名前だけで買ってしまった物はある？", "date": "2026-12-19"}, {"id": "h5", "fw": "hit", "ic": "🍜", "name": "冷たいカップ麺", "one": "水で作るカップ麺", "what": "お湯ではなく冷たい水を入れて作るカップ麺。", "why": "酷暑で「熱い物を食べたくない」に応えた。発売1週間で売り切れ。", "q": "当たり前を逆にすると、何が生まれる？", "date": "2026-12-19"}, {"id": "h6", "fw": "hit", "ic": "🏓", "name": "ピックルボール", "one": "誰でもすぐできるラケット競技", "what": "テニス・バドミントン・卓球を合わせたような、小さなコートのスポーツ。", "why": "ルールが簡単で年齢を問わない。遊ぶ人が1年で約7倍の33万人に。", "q": "運動が苦手でも楽しめる理由は何だろう？", "date": "2026-12-19"}, {"id": "h7", "fw": "hit", "ic": "🥛", "name": "血糖を気にする食品", "one": "健康を食べて整える", "what": "血糖の数値（HbA1c）が気になる人向けのヨーグルトなど。", "why": "病院に行く前に、毎日の食べ物で整えたい人が増えた。5000万本販売。", "q": "毎日続けている小さな健康習慣は？", "date": "2026-12-19"}, {"id": "h8", "fw": "hit", "ic": "📷", "name": "トイデジ", "one": "おもちゃのデジカメ", "what": "小さく安いデジカメ。写りの粗さが逆に味になる。チャーム型も人気。", "why": "スマホの写真がきれいすぎて、「ゆるい写り」が新鮮に映った。", "q": "完璧じゃない方が良い物、何がある？", "date": "2026-12-19"}, {"id": "h9", "fw": "hit", "ic": "💻", "name": "指示で作るAI", "one": "話すとプログラムを作る", "what": "チャットで頼むと、AIがプログラムを書いて動かすところまでやる道具。名前は「Claude Code」。", "why": "専門家でなくても、仕事の道具を自分で作れるようになった。この図鑑もこれで作っている。", "q": "自分のために、どんな小さな道具が欲しい？", "date": "2026-12-19"}, {"id": "h10", "fw": "hit", "ic": "🕐", "name": "1時間ごとの記録SNS", "one": "1日をまとめて投稿", "what": "1時間ごとに数秒の動画を撮り、1日分をまとめて流すSNS。名前は「setlog」。", "why": "盛った写真に疲れ、普通の1日をそのまま見せる方が心地よくなった。", "q": "あなたの普通の1日、どの1時間がいちばん好き？", "date": "2026-12-19"}, {"id": "h11", "fw": "hit", "ic": "🎮", "name": "友だちと暮らすゲーム", "one": "のんびり見守るゲーム", "what": "似顔絵のキャラたちが島で暮らす様子を眺めるゲーム。世界で800万本。", "why": "勝ち負けのない、ゆるい人間関係を楽しめる。疲れた大人に刺さった。", "q": "勝ち負けのない楽しみ、いくつ持っている？", "date": "2026-12-19"}, {"id": "y1", "fw": "yosoku", "ic": "🪪", "name": "人間証明書", "one": "あなたが人間だと証明する", "what": "目の虹彩を読んで「この人は本物の人間」と証明するカード。", "why": "AIのなりすましが増え、ネットで「相手が人か」を確かめる必要が出てきた。", "q": "相手が人だと、何で信じている？", "date": "2026-12-19"}, {"id": "y2", "fw": "yosoku", "ic": "🥬", "name": "野菜のクレーンゲーム", "one": "野菜や肉が取れる", "what": "景品が野菜・果物・冷凍肉のクレーンゲーム。", "why": "物価高の中で「遊びながら食費の足し」に。楽しさと実用の掛け算。", "q": "面倒なことに「遊び」を足すなら？", "date": "2026-12-19"}, {"id": "y3", "fw": "yosoku", "ic": "🎒", "name": "身につけるAI", "one": "カバンのAIが代わりに動く", "what": "カバンに付ける小さなAI。話しかけると予約や買い物をしてくれる。", "why": "スマホを開かずにAIを使う形が出始めた。", "q": "スマホを開く回数、1日何回？", "date": "2026-12-19"}, {"id": "y4", "fw": "yosoku", "ic": "🌵", "name": "食べるサボテン", "one": "次のブロッコリー？", "what": "食用のサボテン。栄養があり、ブロッコリーの次の健康野菜と期待される。", "why": "暑さに強く育てやすい。気候が変わる中で注目の作物に。", "q": "食べたことのない食材、最後に試したのはいつ？", "date": "2026-12-19"}, {"id": "y5", "fw": "yosoku", "ic": "🧃", "name": "カード型の飲み物", "one": "片手で少しずつ飲める", "what": "薄いカードの形をした、パウチ入りの飲み物。", "why": "ポケットに入り、少しずつ飲める。移動中や仕事中に便利。", "q": "形を変えるだけで便利になる物は？", "date": "2026-12-19"}, {"id": "y6", "fw": "yosoku", "ic": "🎧", "name": "すれ違い音楽SNS", "one": "すれ違うと曲と出会う", "what": "近くを通った人が聴いている曲が届く、音楽の交換SNS。名前は「Sway」。", "why": "おすすめ機能に飽き、偶然の出会いを求める気持ちが高まっている。", "q": "最近、偶然出会って好きになった物は？", "date": "2026-12-19"}, {"id": "y7", "fw": "yosoku", "ic": "🏋️", "name": "みんなで走る筋トレ大会", "one": "運動の大会に誰でも出る", "what": "走る・持ち上げるを繰り返す運動のレース「HYROX」。体験ジムが増えそう。", "why": "同じ目標の人と集まれる。運動が「仲間づくり」になる。", "q": "1人だと続かないことを、誰とやる？", "date": "2026-12-19"}, {"id": "y8", "fw": "yosoku", "ic": "🏨", "name": "古いビルのホテル", "one": "築40年を泊まる場所に", "what": "古いオフィスビルを直して、ホテルにしたもの。", "why": "新しく建てるより安く早い。古さを味として楽しむ人も増えた。", "q": "捨てずに活かせる「古い物」は何がある？", "date": "2026-12-19"}, {"id": "g1", "fw": "gijutsu", "ic": "🔢", "name": "数字に強いAI", "one": "計算や表に特化", "what": "文章ではなく、数字やデータを扱うのが得意なAI。", "why": "今のAIは数字の間違いが多い。お金や在庫など、間違えられない場面で必要。", "q": "数字を扱う仕事で、いちばん怖いミスは？", "date": "2026-12-19"}, {"id": "g2", "fw": "gijutsu", "ic": "🗣️", "name": "声で考えるAI", "one": "声のまま理解して判断", "what": "文字にせず、声の調子や流れから相手の意図をくみ取るAI。", "why": "電話の受付などを、人と話すように自然にこなせるようになる。", "q": "声だけで伝わる気持ち、何がある？", "date": "2026-12-19"}, {"id": "g3", "fw": "gijutsu", "ic": "🌍", "name": "世界モデル", "one": "物の動きを想像できるAI", "what": "「押したら倒れる」のような、現実の仕組みを学んだAI。", "why": "動く前に頭の中で試せるので、ロボットや自動運転が安全になる。", "q": "行動する前に、頭の中で試している？", "date": "2026-12-19"}, {"id": "g4", "fw": "gijutsu", "ic": "📚", "name": "AIに背景を渡す土台", "one": "会社の事情を教える", "what": "AIに、会社のルールや過去の経緯をまとめて渡す仕組み。", "why": "AIは頭が良くても「うちの事情」を知らない。それを補う。", "q": "新しい人に、最初に伝えるべき「事情」は？", "date": "2026-12-19"}, {"id": "g5", "fw": "gijutsu", "ic": "🧰", "name": "AIプログラマーの手綱", "one": "AIの作業を自動で見張る", "what": "AIが書いたプログラムを、自動で試して直させる仕組み。", "why": "AIが書く量が多すぎて、人が全部見るのは無理になった。", "q": "任せた仕事、どうやって確かめる？", "date": "2026-12-19"}, {"id": "g6", "fw": "gijutsu", "ic": "🔑", "name": "AIの身分証", "one": "AIごとに権限を決める", "what": "どのAIが、何をしてよいかを細かく決めて記録する仕組み。", "why": "AIの悪用が、会社の情報漏れの4件に1件の原因になると予想されている。", "q": "あなたの合鍵、誰に何本渡している？", "date": "2026-12-19"}, {"id": "g7", "fw": "gijutsu", "ic": "🛡️", "name": "弱点を自動で直す", "one": "守りも自動化", "what": "システムの弱い所を見つけて、自動で直すところまでやる仕組み。", "why": "攻める側もAIを使うので、守る側も人の手では追いつかない。", "q": "後回しにしている「直すべき所」は？", "date": "2026-12-19"}, {"id": "g8", "fw": "gijutsu", "ic": "🏳️", "name": "自前の技術", "one": "1社に頼りきらない", "what": "特定の海外企業に頼らず、乗り換えられる技術を選ぶ考え方。", "why": "国どうしの関係が不安定になり、止められたら困る、と考える国や会社が増えた。", "q": "「これが止まったら困る」物、いくつある？", "date": "2026-12-19"}, {"id": "g9", "fw": "gijutsu", "ic": "♻️", "name": "使い捨てアプリ", "one": "用が済んだら捨てる道具", "what": "目的のために小さく作り、終わったら捨てるアプリ。", "why": "AIで作るのが安くなり、何年も使う大きな物を作る必要が減った。小さなツールを作る今の動きそのもの。", "q": "1週間だけ使うなら、どんな道具が欲しい？", "date": "2026-12-19"}, {"id": "g10", "fw": "gijutsu", "ic": "🧫", "name": "生き物で計算", "one": "細胞がコンピューターに", "what": "育てた生きた細胞を使って計算する技術を、ネット越しに借りる仕組み。", "why": "今のコンピューターより、ずっと少ない電気で動く可能性がある。", "q": "人の脳がすごいのは、どんな所？", "date": "2026-12-19"}];
+
+/* ---------- 時代（1年ずつ） ----------
+  y（年）・ic・word（流行語大賞）・mean（意味）・kanji（今年の漢字）・tech（技術）・life（暮らし）・q（問い） */
+const YEARS = [
+  {y:2016,ic:'⚡',word:'神ってる',mean:'プロ野球で、若手の連続サヨナラ弾を監督がほめた言葉。',kanji:'金',
+   tech:'家庭用のVRが登場。囲碁のAIがトップ棋士に勝った。',life:'位置情報ゲームで、街や公園に人があふれた。',q:'この年、あなたは何に夢中だった？'},
+  {y:2017,ic:'📸',word:'インスタ映え',mean:'写真共有アプリで見栄えのすること。',kanji:'北',
+   tech:'話しかけて使うスピーカーが日本に上陸。',life:'写真に映えるかで、店や食べ物を選ぶように。',q:'人に見せるための買い物、今もしている？'},
+  {y:2018,ic:'🥌',word:'そだねー',mean:'五輪カーリング女子の、試合中の明るい相づち。',kanji:'災',
+   tech:'スマホ決済の大型還元で、キャッシュレスが広まり始めた。',life:'豪雨や地震が相次ぎ、防災が身近な話題に。',q:'あなたの職場の「そだねー」は誰？'},
+  {y:2019,ic:'🏉',word:'ONE TEAM',mean:'ラグビー日本代表が掲げた、一つになるという合言葉。',kanji:'令',
+   tech:'次の通信規格5Gの準備が進んだ。',life:'元号が令和に。タピオカの行列が街の風景に。',q:'チームが一つになれた経験はある？'},
+  {y:2020,ic:'😷',word:'3密',mean:'密閉・密集・密接を避けよう、という感染対策の言葉。',kanji:'密',
+   tech:'ビデオ会議と在宅勤務が、一気に当たり前に。',life:'マスクと外出自粛。家で過ごす工夫が広がった。',q:'この年に変わって、そのまま残った習慣は？'},
+  {y:2021,ic:'⚾',word:'リアル二刀流',mean:'大リーグで投打の両方で活躍した日本人選手を表す言葉。',kanji:'金',
+   tech:'デジタルの持ち物（NFT）や仮想空間が話題に。',life:'観客のいない東京五輪。',q:'あなたが2つ同時に伸ばしたいことは？'},
+  {y:2022,ic:'🔥',word:'村神様',mean:'本塁打を量産した若い強打者を、神様にたとえた言葉。',kanji:'戦',
+   tech:'文章から絵を描くAIが登場。年末に対話するAIが公開された。',life:'円安と値上げが続き、家計の見直しが始まった。',q:'初めてAIを使ったのはいつ？何に使った？'},
+  {y:2023,ic:'🐯',word:'アレ（A.R.E.）',mean:'優勝をあえて「アレ」と呼んだ、プロ野球監督の言葉。',kanji:'税',
+   tech:'対話するAIが、仕事で使われ始めた。',life:'マスクが自由になり、旅行や外食が戻った。',q:'口に出さずに目指している「アレ」は？'},
+  {y:2024,ic:'📺',word:'ふてほど',mean:'昭和と令和の価値観の違いを描いたドラマの略称。',kanji:'金',
+   tech:'動画を作るAIが登場。AIが文章から映像まで作れるように。',life:'新しいNISAで投資を始める人が急増。新しいお札も登場。',q:'昔は普通で、今は変だと思うことは？'},
+  {y:2025,ic:'💼',word:'働いて×5',mean:'初の女性首相が就任時に語った「働いて働いて…まいります」。',kanji:'熊',
+   tech:'自分で作業まで進めるAI（エージェント）が広まった。',life:'大阪で万博。米の値上がり、クマの出没が相次いだ。',q:'働き方、どこまでが自分らしい？'},
+  {y:2026,ic:'⛸️',word:'りくりゅう',mean:'五輪フィギュアのペアで金を取った2人の愛称。',kanji:'嵐',
+   tech:'体を持って動くAI、話すとプログラムを作るAIが話題に。',life:'40度の酷暑日、物価高、推し活の小物。',q:'来年のあなたを、1つの言葉で表すと？'}
+];
+
+function yearHTML(d){
+  const open = S.open.has('y'+d.y);
+  return `<article class="card${open?' open':''}" data-id="y${d.y}">
+    <div class="card-top">
+      <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
+        <span class="icon" style="--c:var(--cat-6)" aria-hidden="true">${d.ic}</span>
+        <span class="head-txt"><span class="name">${d.y}年　${esc(d.word)}</span><span class="one">今年の漢字「${esc(d.kanji)}」</span></span>
+        <span class="chev" aria-hidden="true">▼</span>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="sec what"><h3>言葉</h3><p>${esc(d.mean)}</p></div>
+      <div class="sec why"><h3>技術</h3><p>${esc(d.tech)}</p></div>
+      <div class="sec take"><h3>暮らし</h3><p>${esc(d.life)}</p></div>
+      <div class="sec q"><h3>問い</h3><div class="q-box">${esc(d.q)}</div></div>
+    </div>
+  </article>`;
+}
+
+const TERMS = [
+  ['トレンド','多くの人の関心や行動が、同じ方向に動いている流れ。'],
+  ['AIエージェント','頼まれたことを、自分で手順を考えて操作までするAI。'],
+  ['今年の漢字','その年を表す漢字1字。毎年12月に、応募の多かった字が選ばれる。'],
+  ['ヒット予測','専門誌が、来年売れそうな物を予想したもの。当たり外れがある。']
+];
+const SOURCES = [
+  ['2026年 新語・流行語大賞（まとめ記事）','https://tinpanblog.com/?p=83194'],
+  ['2026年 ヒット商品ベスト30（まとめ記事）','https://tinpanblog.com/?p=82012'],
+  ['2027年 ヒット予測ベスト30（まとめ記事）','https://tinpanblog.com/?p=81999'],
+  ['新語・流行語大賞の歴代（まとめ）','https://www.nippon.com/ja/features/c03802/'],
+  ['2027年の注目技術トップ10（英語）','https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027']
+];
+
+/* ---------- 状態 ---------- */
+const S = {yr:'', fw:'all', show:'all', q:'', open:new Set(), three:[]};
+
+/* ---------- 小道具 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fwOf = id => FW.find(f => f.id === id);
+
+const LATEST = DATA.reduce((m,d) => d.date > m ? d.date : m, '');
+function isNew(d){ return (new Date(LATEST) - new Date(d.date)) / 864e5 < NEW_DAYS; }
+DATA.sort((a,b) => b.date.localeCompare(a.date)); // 新しい日付が上
+function shuffle3(){
+  const pool = DATA.filter(d => (S.fw === 'all' || d.fw === S.fw) && (S.yr === 'all' || d.date.slice(0,4) === S.yr)).map(d => d.id);
+  for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  S.three = pool.slice(0, PICK_N);
+  S.open = new Set(S.three);
+}
+
+/* ---------- 表示 ---------- */
+function matches(d){
+  if (S.show === 'pick3') return S.three.includes(d.id);
+  if (S.yr !== 'all' && d.date.slice(0,4) !== S.yr) return false;
+  if (S.fw !== 'all' && d.fw !== S.fw) return false;
+  if (S.q){
+    const hay = [d.name, d.one, d.what, d.why, d.q].join(' ');
+    if (!hay.toLowerCase().includes(S.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function cardHTML(d){
+  const f = fwOf(d.fw), c = `var(${f.c})`, open = S.open.has(d.id);
+  return `<article class="card${open?' open':''}" data-id="${esc(d.id)}">
+    <div class="card-top">
+      <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
+        <span class="icon" style="--c:${c}" aria-hidden="true">${d.ic}</span>
+        <span class="head-txt"><span class="name">${esc(d.name)}</span><span class="one">${esc(d.one)}</span><span class="tags"><span class="tag" style="--c:${c}">${esc(f.name)}</span>${isNew(d)?'<span class="tag" style="--c:var(--bad)">新着</span>':''}<span class="tag" style="--c:var(--ink-soft)">${esc(d.date.slice(5).replace('-','/'))}</span></span></span>
+        <span class="chev" aria-hidden="true">▼</span>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="sec what"><h3>ざっくり言うと</h3><p>${esc(d.what)}</p></div>
+      <div class="sec why"><h3>なぜ話題？</h3><p>${esc(d.why)}</p></div>
+      <div class="sec q"><h3>問い</h3><div class="q-box">${esc(d.q)}</div></div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === S.show)));
+  $('#yr').disabled = $('#fw').disabled = $('#q').disabled = S.show === 'jidai';
+  if (S.show === 'jidai'){
+    $('#cards').innerHTML = `<div class="group-h"><div class="row"><h2>この10年</h2><span class="cnt">${YEARS.length}年分</span></div><p>新しい年が上。言葉・技術・暮らしでたどる。</p></div>`
+      + YEARS.slice().reverse().map(yearHTML).join('');
+    $('#cond').textContent = `時代：${YEARS[0].y}〜${YEARS[YEARS.length-1].y}年`;
+    return;
+  }
+  const list = DATA.filter(matches);
+  let html = '';
+  FW.forEach(f => {
+    const items = list.filter(d => d.fw === f.id);
+    if (!items.length) return;
+    const total = DATA.filter(d => d.fw === f.id).length;
+    html += `<div class="group-h"><div class="row"><h2>${esc(f.name)}</h2><span class="cnt">${items.length}／${total}件</span></div><p>${esc(f.lead)}</p></div>`;
+    html += items.map(cardHTML).join('');
+  });
+  if (!list.length) html = '<div class="empty">当てはまるものはありません</div>';
+  $('#cards').innerHTML = html;
+
+  const parts = [S.yr === 'all' ? '全年' : `${S.yr}年`, S.fw === 'all' ? 'すべて' : fwOf(S.fw).name];
+  if (S.show === 'pick3') parts.push('今日の3つ（押すと入れ替え）');
+  else if (S.q) parts.push(`「${S.q}」`);
+  $('#cond').textContent = `${parts.join('・')}：${list.length}件`;
+  $('#fw').value = S.fw;
+  $('#fw').classList.toggle('on', S.fw !== 'all');
+  $('#yr').value = S.yr;
+  if (S.show === 'pick3') $('#q').disabled = true;
+}
+
+/* ---------- お知らせ ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), TOAST_MS);
+}
+
+/* ---------- 操作 ---------- */
+function bind(){
+  $('#yr').addEventListener('change', e => { S.yr = e.target.value; render(); });
+  $('#fw').addEventListener('change', e => { S.fw = e.target.value; if (S.show === 'pick3') shuffle3(); render(); });
+  document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.show === 'pick3'){ shuffle3(); if (S.show === 'pick3') toast('3つを入れ替えました'); }
+    else S.open.clear();
+    S.show = b.dataset.show; render(); window.scrollTo({top:0});
+  }));
+  let composing = false;
+  const q = $('#q');
+  q.addEventListener('compositionstart', () => composing = true);
+  q.addEventListener('compositionend', () => { composing = false; S.q = q.value.trim(); render(); });
+  q.addEventListener('input', e => { if (composing || e.isComposing) return; S.q = q.value.trim(); render(); });
+  $('#reset').addEventListener('click', () => { S.yr = LATEST.slice(0,4); S.fw = 'all'; S.show = 'all'; S.q = ''; q.value = ''; S.open.clear(); render(); toast('絞り込みを戻しました'); });
+
+  $('#cards').addEventListener('click', e => {
+    const card = e.target.closest('.card'); if (!card || !e.target.closest('.card-head')) return;
+    const id = card.dataset.id;
+    S.open.has(id) ? S.open.delete(id) : S.open.add(id);
+    render();
+    const again = document.querySelector(`.card[data-id="${CSS.escape(id)}"] .card-head`);
+    if (again) again.focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape'){ S.open.clear(); render(); }
+  });
+}
+
+/* ---------- 起動 ---------- */
+function init(){
+  const yrs = [...new Set(DATA.map(d => d.date.slice(0,4)))].sort().reverse();
+  S.yr = yrs[0];
+  $('#yr').innerHTML = yrs.map(y => `<option value="${y}">${y}年</option>`).join('') + '<option value="all">全年</option>';
+  $('#meta').textContent = `${DATA.length}件・最終更新 ${LATEST.replace(/-/g,'/')}　出典：画面下`;
+  $('#fw').innerHTML = `<option value="all">分類：すべて</option>` + FW.map(f => `<option value="${f.id}">分類：${esc(f.name)}</option>`).join('');
+  $('#howto').innerHTML = HOWTO.map(h => `<li>${h}</li>`).join(''); // HOWTOは定数で、外からの値を含まない
+  $('#terms').innerHTML = TERMS.map(([t,d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')
+    + `<dt>出典</dt><dd><ul>${SOURCES.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></dd>`;
+  $('#updated').textContent = `データ更新日：${UPDATED}　${VERSION}`;
+  bind(); render();
+}
+init();
+})();
+</script>
+</body>
+</html>
