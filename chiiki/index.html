@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>地域いいところ集</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#222;--sub:#667;--line:#e3e6ea;--accent:#2a8bd8;--sel:rgba(42,139,216,.16);--on:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+h1{font-size:20px;margin:0 0 4px}
+.lead{font-size:12px;color:var(--sub);margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.legend span{font-size:11px;padding:2px 8px;border-radius:9px;color:var(--on)}
+.map{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.t{aspect-ratio:1;border:0;border-radius:6px;color:var(--on);font-size:11px;font-weight:600;padding:0;cursor:pointer;line-height:1.1;transition:transform .12s}
+.t:active{transform:scale(.9)}
+.t.on{outline:3px solid var(--ink);outline-offset:-1px}
+.detail{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.empty{color:var(--sub);font-size:13px;text-align:center;padding:20px 0}
+.ph{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.ph b{font-size:20px}.ph small{font-size:12px;color:var(--sub)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chips button{flex:none;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+.tabs button{font-size:12px;border:0;background:var(--bg);border-radius:9px;padding:8px 0;cursor:pointer;color:var(--sub)}
+.tabs button.on{background:var(--accent);color:var(--on);font-weight:600}
+.list{display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+.it .e{font-size:20px}
+.it .n{flex:1;font-size:15px}
+.it .a{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.none{font-size:13px;color:var(--sub)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:10px}
+.nav{display:flex;gap:6px;margin-bottom:10px}
+.nav button{flex:1;white-space:nowrap;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 4px;cursor:pointer;color:var(--ink)}
+.hit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.hit .n{flex:1;font-size:15px}
+.hit .a{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media print{.q,.nav,.legend{display:none}body{background:#fff}.map{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>地域いいところ集</h1>
+<p class="lead">都道府県をタッチすると、いいところが出ます。</p>
+<input class="q" id="q" type="search" placeholder="さがす（例：ラーメン、温泉、城）" aria-label="項目を検索">
+<div class="legend" id="legend"></div>
+<div class="map" id="map"></div>
+<div class="detail" id="detail"><div class="empty">地図から都道府県を選んでください</div></div>
+</div>
+<script>
+// 地方：色と範囲（都道府県番号の境目）
+const REG=[["北海道・東北","#3c8dbc",7],["関東","#e07b39",14],["中部","#4caf7a",23],["近畿","#d65a8a",30],["中国","#8a6bd1",35],["四国","#c9a227",39],["九州・沖縄","#e05454",47]];
+const CAT=[["名産","🎁"],["名物","🍜"],["観光地","📍"],["街並み","🏘"]];
+// タイル地図の位置（列,行）
+const POS=[[12,0],[12,1],[12,2],[12,3],[11,2],[11,3],[11,4],[12,6],[12,5],[11,5],[11,6],[12,7],[11,7],[10,7],[10,4],[9,4],[8,4],[8,5],[10,6],[10,5],[9,5],[9,7],[9,6],[8,7],[8,6],[7,6],[6,7],[6,6],[7,7],[6,8],[5,6],[4,6],[5,7],[4,7],[3,7],[4,9],[4,8],[3,8],[3,9],[1,8],[0,8],[0,9],[1,9],[2,8],[2,9],[1,10],[0,11]];
+// 名前|地域|名産|名物|観光地|街並み（項目名/地域番号）
+const RAW=`北海道|道央,道南,道北,道東|夕張メロン/0,じゃがいも/3,ホタテ/3|ジンギスカン/0,函館塩ラーメン/1,豚丼/3|旭山動物園/2,函館山の夜景/1,知床/3|小樽運河/0,函館の元町/1,美瑛の丘/2
+青森県|津軽,南部,下北|りんご/0,にんにく/1,大間まぐろ/2|せんべい汁/1,煮干しラーメン/0,いちご煮/1|奥入瀬渓流/1,弘前城/0,恐山/2|弘前の洋館/0,黒石のこみせ通り/0,八戸の横丁/1
+岩手県|県央,県南,沿岸|南部鉄器/0,前沢牛/1,三陸わかめ/2|わんこそば/0,盛岡冷麺/0,瓶ドン/2|中尊寺/1,浄土ヶ浜/2,小岩井農場/0|盛岡の町家/0,遠野のふるさと村/1,金ケ崎の武家屋敷/1
+宮城県|仙台・松島,県北,県南,三陸|笹かまぼこ/0,ずんだ/0,牡蠣/3|牛たん/0,はらこ飯/2,気仙沼ホルモン/3|松島/0,蔵王の御釜/2,鳴子峡/1|定禅寺通り/0,村田の蔵の町並み/2,登米の明治村/1
+秋田県|県北,中央,県南|比内地鶏/0,稲庭うどん/2,いぶりがっこ/2|きりたんぽ/0,しょっつる鍋/1,横手やきそば/2|白神山地/0,田沢湖/1,なまはげ館/1|角館の武家屋敷/1,増田の内蔵/2,乳頭温泉郷/1
+山形県|村山,置賜,庄内,最上|さくらんぼ/0,米沢牛/1,だだちゃ豆/2|芋煮/0,冷たい肉そば/0,赤湯ラーメン/1|山寺/0,蔵王の樹氷/0,羽黒山/2|銀山温泉/0,酒田の山居倉庫/2,肘折温泉/3
+福島県|中通り,浜通り,会津|桃/0,会津塗/2,日本酒/2|喜多方ラーメン/2,円盤餃子/0,ソースカツ丼/2|鶴ヶ城/2,猪苗代湖/2,スパリゾートハワイアンズ/1|大内宿/2,喜多方の蔵/2,小名浜港/1
+茨城県|県北,県央,鹿行,県南,県西|納豆/1,メロン/2,干し芋/1|あんこう鍋/0,そぼろ納豆/1,スタミナラーメン/1|ひたち海浜公園/1,偕楽園/1,袋田の滝/0|真壁の町並み/4,土浦のまちかど蔵/3,潮来のあやめ園/2
+栃木県|県北,県央,県南|いちご/2,かんぴょう/1,益子焼/1|宇都宮餃子/1,佐野ラーメン/2,レモン牛乳/1|日光東照宮/0,那須高原/0,あしかがフラワーパーク/2|栃木の蔵の街/2,鬼怒川温泉/0,大谷石の町/1
+群馬県|中毛,西毛,北毛,東毛|こんにゃく/1,下仁田ねぎ/1,高崎だるま/1|焼きまんじゅう/0,水沢うどん/0,ソースカツ丼/3|草津温泉/2,富岡製糸場/1,尾瀬/2|伊香保の石段街/0,桐生の織物の町/3,四万温泉/2
+埼玉県|南部,西部,北部,秩父|草加せんべい/0,狭山茶/1,深谷ねぎ/2|武蔵野うどん/1,ゼリーフライ/2,豚みそ丼/3|長瀞/3,鉄道博物館/0,秩父神社/3|川越の蔵造り/1,岩槻の人形の町/0,行田の足袋蔵/2
+千葉県|千葉・湾岸,北総,房総|落花生/1,銚子のしょうゆ/1,びわ/2|なめろう/2,勝浦タンタンメン/2,竹岡ラーメン/2|東京ディズニーリゾート/0,成田山新勝寺/1,鋸山/2|佐原の町並み/1,幕張の海辺/0,大多喜の城下町/2
+東京都|都心,下町,多摩,島しょ|江戸切子/1,東京うど/2,くさや/3|もんじゃ焼き/1,深川めし/1,人形焼/1|東京スカイツリー/1,高尾山/2,小笠原諸島/3|谷中・根津/1,丸の内/0,柴又の参道/1
+神奈川県|横浜・川崎,湘南,県西,三浦|湘南しらす/1,小田原かまぼこ/2,三浦大根/3|家系ラーメン/0,シウマイ/0,サンマー麺/0|箱根/2,鎌倉の大仏/1,江の島/1|横浜中華街/0,鎌倉の小町通り/1,みなとみらい/0
+新潟県|下越,中越,上越,佐渡|日本酒/0,魚沼のコシヒカリ/1,燕三条の金物/1|タレかつ丼/0,笹団子/0,へぎそば/1|佐渡金山/3,越後湯沢/1,高田城/2|高田の雁木通り/2,宿根木の町並み/3,村上の町屋/0
+富山県|呉西,呉東|ます寿司/1,白えび/1,ホタルイカ/1|富山ブラック/1,氷見うどん/0,寒ブリ/0|立山黒部アルペンルート/1,黒部峡谷/1,雨晴海岸/0|五箇山の合掌造り/0,井波の木彫りの町/0,岩瀬の町並み/1
+石川県|加賀,金沢,能登|九谷焼/0,金箔/1,輪島塗/2|治部煮/1,金沢カレー/1,能登丼/2|兼六園/1,千里浜なぎさドライブウェイ/2,山中温泉/0|ひがし茶屋街/1,白米千枚田/2,山代温泉/0
+福井県|嶺北,嶺南|越前がに/0,鯖江のめがね/0,へしこ/1|ソースカツ丼/0,越前おろしそば/0,焼き鯖/1|東尋坊/0,恐竜博物館/0,三方五湖/1|一乗谷朝倉氏遺跡/0,熊川宿/1,永平寺/0
+山梨県|国中,郡内|ぶどう/0,桃/0,甲州印伝/0|ほうとう/0,吉田のうどん/1,信玄餅/0|富士五湖/1,昇仙峡/0,忍野八海/1|新倉山の五重塔/1,甲州夢小路/0,赤沢宿/0
+長野県|北信,東信,中信,南信|りんご/0,野沢菜/0,信州そば/2|おやき/0,山賊焼き/2,五平餅/3|上高地/2,善光寺/0,軽井沢/1|奈良井宿/2,妻籠宿/3,松本の城下町/2
+岐阜県|岐阜,中濃,東濃,飛騨|美濃和紙/1,関の刃物/1,飛騨牛/3|鶏ちゃん/3,栗きんとん/2,高山ラーメン/3|白川郷/3,下呂温泉/3,長良川の鵜飼/0|高山の古い町並み/3,郡上八幡/1,馬籠宿/2
+静岡県|伊豆,東部,中部,西部|わさび/0,お茶/2,うなぎ/3|富士宮やきそば/1,静岡おでん/2,浜松餃子/3|富士山/1,三保の松原/2,浜名湖/3|熱海の温泉街/0,修善寺温泉/0,掛川の城下町/3
+愛知県|尾張,西三河,東三河|瀬戸焼/0,名古屋コーチン/0,八丁味噌/1|ひつまぶし/0,味噌カツ/0,豊橋カレーうどん/2|名古屋城/0,香嵐渓/1,伊良湖岬/2|有松の町並み/0,犬山の城下町/0,足助の町並み/1
+三重県|北勢,中勢,伊勢志摩,伊賀,東紀州|松阪牛/1,伊勢えび/2,真珠/2|伊勢うどん/2,赤福/2,四日市とんてき/0|伊勢神宮/2,鈴鹿サーキット/0,熊野古道/4|おはらい町/2,関宿/0,伊賀上野の城下町/3
+滋賀県|湖南,湖東,湖北,湖西,甲賀|近江牛/1,鮒寿司/2,信楽焼/4|近江ちゃんぽん/1,赤こんにゃく/1,サラダパン/2|比叡山延暦寺/0,彦根城/1,白鬚神社/3|近江八幡の水郷/1,長浜の黒壁スクエア/2,信楽の窯元散策路/4
+京都府|京都市,丹後,中丹,南丹,山城|西陣織/0,京野菜/0,宇治茶/4|湯豆腐/0,にしんそば/0,八つ橋/0|清水寺/0,天橋立/1,平等院/4|祇園/0,伊根の舟屋/1,美山かやぶきの里/3
+大阪府|大阪市,北摂,河内,泉州|河内ワイン/2,堺の刃物/3,泉州水なす/3|たこ焼き/0,お好み焼き/0,串カツ/0|大阪城/0,万博記念公園/1,仁徳天皇陵古墳/3|道頓堀/0,新世界/0,富田林寺内町/2
+兵庫県|神戸,阪神,播磨,但馬,丹波,淡路|灘の酒/0,但馬牛/3,淡路島の玉ねぎ/5|そばめし/0,明石焼き/2,出石そば/3|姫路城/2,城崎温泉/3,甲子園球場/1|北野異人館/0,丹波篠山の城下町/4,竹田城跡/3
+奈良県|奈良市,中部,南部|奈良漬/0,三輪そうめん/1,吉野葛/2|茶粥/0,天理ラーメン/1,柿の葉寿司/2|東大寺/0,法隆寺/1,吉野山/2|ならまち/0,今井町/1,谷瀬の吊り橋/2
+和歌山県|紀北,紀中,紀南|柿/0,みかん/1,梅干し/1|和歌山ラーメン/0,湯浅しょうゆ/1,めはり寿司/2|高野山/0,熊野那智大社/2,アドベンチャーワールド/2|湯浅の町並み/1,白浜温泉/2,雑賀崎/0
+鳥取県|東部,中部,西部|松葉がに/0,らっきょう/0,二十世紀梨/1|とうふちくわ/0,牛骨ラーメン/1,大山おこわ/2|鳥取砂丘/0,三朝温泉/1,大山/2|倉吉の白壁土蔵群/1,水木しげるロード/2,若桜の蔵通り/0
+島根県|出雲,石見,隠岐|しじみ/0,石州和紙/1,岩がき/2|出雲そば/0,源氏巻/1,隠岐そば/2|出雲大社/0,石見銀山/1,隠岐の島/2|松江の堀川/0,津和野の殿町/1,大森の町並み/1
+岡山県|岡山,倉敷・備中,美作|白桃/0,マスカット/0,備前焼/0|デミカツ丼/0,笠岡ラーメン/1,津山ホルモンうどん/2|後楽園/0,鷲羽山/1,蒜山高原/2|倉敷美観地区/1,吹屋の町並み/1,津山の城東/2
+広島県|西部,東部|牡蠣/0,熊野筆/0,瀬戸田レモン/1|お好み焼き/0,呉の海自カレー/0,尾道ラーメン/1|厳島神社/0,原爆ドーム/0,しまなみ海道/1|尾道の坂道/1,鞆の浦/1,竹原の町並み/0
+山口県|東部,中部,西部,北部|ふぐ/2,夏みかん/3,萩焼/3|岩国寿司/0,瓦そば/2,ばりそば/2|錦帯橋/0,秋吉台/1,角島大橋/2|萩の城下町/3,柳井の白壁の町/0,下関の唐戸/2
+徳島県|東部,南部,西部|すだち/0,藍染/0,鳴門金時/0|徳島ラーメン/0,フィッシュカツ/0,そば米雑炊/2|鳴門の渦潮/0,祖谷のかずら橋/2,大歩危/2|脇町のうだつの町並み/2,阿波おどり会館/0,日和佐の町/1
+香川県|高松,東部,西部,島|和三盆/1,丸亀うちわ/2,オリーブ/3|讃岐うどん/0,骨付鳥/2,あん餅雑煮/0|栗林公園/0,金刀比羅宮/2,直島/3|父母ヶ浜/2,小豆島の醤の郷/3,引田の町並み/1
+愛媛県|東予,中予,南予|今治タオル/0,みかん/2,真珠/2|焼豚玉子飯/0,鯛めし/2,じゃこ天/2|しまなみ海道/0,道後温泉/1,松山城/1|大洲の町並み/2,宇和の卯之町/2,下灘駅/1
+高知県|東部,中部,西部|柚子/0,土佐和紙/1,文旦/1|かつおのたたき/1,鍋焼きラーメン/1,清水サバ/2|室戸岬/0,桂浜/1,四万十川/2|ひろめ市場/1,吉良川の町並み/0,赤岡の絵金の町/0
+福岡県|福岡,北九州,筑後,筑豊|明太子/0,あまおう/2,八女茶/2|博多ラーメン/0,もつ鍋/0,焼きカレー/1|太宰府天満宮/0,柳川の川下り/2,皿倉山の夜景/1|中洲の屋台/0,門司港レトロ/1,筑後吉井の白壁/2
+佐賀県|中部,北部,西部|佐賀牛/0,呼子のイカ/1,有田焼/2|シシリアンライス/0,小城羊羹/0,竹崎かに/2|吉野ヶ里遺跡/0,唐津城/1,嬉野温泉/2|有田の内山/2,肥前浜宿/2,唐津の旧高取邸/1
+長崎県|長崎,佐世保,島原,五島|カステラ/0,島原そうめん/2,五島うどん/3|ちゃんぽん/0,佐世保バーガー/1,具雑煮/2|軍艦島/0,ハウステンボス/1,雲仙地獄/2|グラバー園/0,島原の武家屋敷/2,五島の教会群/3
+熊本県|熊本,阿蘇,県北,天草,県南|馬刺し/0,スイカ/0,いぐさ/4|熊本ラーメン/0,太平燕/0,人吉の鮎/4|熊本城/0,阿蘇の草千里/1,黒川温泉/1|﨑津集落/3,山鹿の豊前街道/2,人吉の町並み/4
+大分県|中部,北部,西部,南部|関あじ・関さば/0,しいたけ/2,かぼす/3|とり天/0,りゅうきゅう/0,中津からあげ/1|別府の地獄めぐり/0,湯布院/0,宇佐神宮/1|杵築の城下町/1,日田の豆田町/2,臼杵の石畳/3
+宮崎県|宮崎,県北,県西,県南|マンゴー/0,日向夏/0,都城の焼酎/2|冷や汁/0,チキン南蛮/1,辛麺/1|青島/0,高千穂峡/1,鵜戸神宮/3|飫肥の城下町/3,美々津の町並み/1,日南海岸/3
+鹿児島県|鹿児島,薩摩,大隅,離島|黒豚/0,焼酎/1,さつまいも/2|白くま/0,さつま揚げ/0,鶏飯/3|桜島/0,指宿の砂むし温泉/1,屋久島/3|知覧の武家屋敷/1,天文館/0,出水の武家屋敷/1
+沖縄県|本島北部,本島中南部,宮古,八重山|泡盛/1,紅いも/1,黒糖/3|ソーキそば/1,ゴーヤーチャンプルー/1,石垣牛/3|美ら海水族館/0,首里城/1,与那覇前浜ビーチ/2|備瀬のフクギ並木/0,国際通り/1,竹富島の赤瓦/3`;
+const P=RAW.split("\n").map((l,i)=>{const f=l.split("|");return{name:f[0],areas:f[1].split(","),cats:f.slice(2).map(s=>s.split(",").map(x=>{const[n,a]=x.split("/");return{n,a:+a}})),reg:REG.findIndex(r=>i<r[2]),pos:POS[i]}});
+const $=s=>document.querySelector(s);
+let cur=-1,area=-1,cat=0;
+$("#legend").innerHTML=REG.map(r=>`<span style="background:${r[1]}">${r[0]}</span>`).join("");
+$("#map").innerHTML=P.map((p,i)=>`<button class="t" data-i="${i}" style="grid-column:${p.pos[0]+1};grid-row:${p.pos[1]+1};background:${REG[p.reg][1]}" aria-label="${p.name}">${p.name.replace(/[都府県]$/,"").slice(0,2)}</button>`).join("");
+$("#map").onclick=e=>{const b=e.target.closest(".t");if(!b)return;go(+b.dataset.i,0,true)};
+function render(){
+  document.querySelectorAll(".t").forEach(b=>b.classList.toggle("on",+b.dataset.i===cur));
+  const p=P[cur];
+  const n=P.length;
+  const items=p.cats[cat].filter(x=>area<0||x.a===area);
+  $("#detail").innerHTML=`<div class="nav"><button data-m="-1">← ${P[(cur+n-1)%n].name}</button><button data-m="map">↑ 地図</button><button data-m="1">${P[(cur+1)%n].name} →</button></div>
+  <div class="ph"><b>${p.name}</b><small>${REG[p.reg][0]}</small></div>
+  <div class="chips">${["すべて",...p.areas].map((a,i)=>`<button data-a="${i-1}" class="${area===i-1?"on":""}">${a}</button>`).join("")}</div>
+  <div class="tabs">${CAT.map((c,i)=>`<button data-c="${i}" class="${cat===i?"on":""}">${c[1]} ${c[0]}</button>`).join("")}</div>
+  <div class="list">${items.length?items.map(x=>`<div class="it"><span class="e">${CAT[cat][1]}</span><span class="n">${x.n}</span><span class="a">${p.areas[x.a]}</span></div>`).join(""):`<div class="none">この地域の${CAT[cat][0]}はまだありません</div>`}</div>`;
+}
+function go(i,c,scroll){cur=i;area=-1;cat=c;$("#q").value="";render();history.replaceState(null,"","#"+encodeURIComponent(P[i].name));if(scroll)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})}
+$("#q").oninput=()=>{const w=$("#q").value.trim();if(!w){cur>=0?render():$("#detail").innerHTML=`<div class="empty">地図から都道府県を選んでください</div>`;return}
+  const hits=[];P.forEach((p,i)=>p.cats.forEach((l,c)=>l.forEach(x=>{if(x.n.includes(w)||p.name.includes(w))hits.push([i,c,x])})));
+  document.querySelectorAll(".t").forEach(b=>b.classList.remove("on"));
+  $("#detail").innerHTML=`<div class="ph"><b>「${w.replace(/[<>&"]/g,"")}」</b><small>${hits.length}件</small></div><div class="list">${hits.length?hits.slice(0,80).map(h=>`<button class="hit" data-i="${h[0]}" data-c="${h[1]}"><span class="e">${CAT[h[1]][1]}</span><span class="n">${h[2].n}</span><span class="a">${P[h[0]].name}</span></button>`).join("")+(hits.length>80?`<div class="none">ほか${hits.length-80}件。言葉をしぼってください</div>`:""):`<div class="none">見つかりませんでした</div>`}</div>`};
+$("#detail").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.i!==undefined){go(+b.dataset.i,+b.dataset.c,false);$("#map").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.m==="map"){$("#map").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.m){const n=P.length;go((cur+ +b.dataset.m+n)%n,cat,false);return}
+if(b.dataset.a!==undefined)area=+b.dataset.a;if(b.dataset.c!==undefined)cat=+b.dataset.c;render()};
+const h0=decodeURIComponent(location.hash.slice(1)),i0=P.findIndex(p=>p.name===h0);if(i0>=0)go(i0,0,false);
+</script>
+</body>
+</html>
