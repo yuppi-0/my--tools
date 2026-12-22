@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>趣味発掘メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 色 ---------- */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --sunk:#efede7;
+  --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
+  --line:#e2dfd6; --line-strong:#cdc9bd;
+  --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#c0507a;
+  --cat-5:#2f8fa0; --cat-6:#b08a1e; --cat-7:#5b6fd6; --cat-8:#7a8a3a; --cat-9:#a0603a;
+  --note-bg:#fbf4df; --note-ink:#6b5317;
+  --good:#2e8b57; --bad:#c94a3f;
+  --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17171a; --surface:#212125; --sunk:#2a2a2f;
+    --ink:#ecebe6; --ink-soft:#b7b4ac; --ink-faint:#7e7b74;
+    --line:#34343a; --line-strong:#47474e;
+    --accent:#6aaef0;
+    --cat-1:#f0995f; --cat-2:#5cc08d; --cat-3:#ad86ec; --cat-4:#e67ea3;
+    --cat-5:#5cbccc; --cat-6:#d8b448; --cat-7:#8a9bf0; --cat-8:#a9b866; --cat-9:#d08a5e;
+    --note-bg:#33301f; --note-ink:#e6d49a;
+    --good:#5cc08d; --bad:#ee7a6f;
+    --shadow:0 6px 20px color-mix(in srgb,var(--bg) 60%,transparent);
+  }
+}
+
+/* ---------- 土台 ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- ヘッダー・タブ ---------- */
+.doc-header .wrap{padding-top:16px}
+.doc-header h1{font-size:28px;line-height:1.3;white-space:nowrap}
+.meta{font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.seg-btn{flex:1;border:0;background:none;color:var(--ink-soft);font:inherit;font-size:13px;min-height:40px;
+  border-radius:6px;cursor:pointer;white-space:nowrap;padding:0 6px}
+.seg-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:700}
+
+/* ---------- ボタン ---------- */
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;
+  border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btns{display:flex;gap:8px;margin:14px 0}
+.btns .btn{flex:1}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0;min-height:40px;white-space:nowrap}
+.linkbtn:disabled{visibility:hidden}
+
+/* ---------- 質問 ---------- */
+.quiz{max-width:520px;margin:18px auto 30px}
+.q-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft)}
+.bar{height:6px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .2s}
+.quiz h2{font-size:20px;margin:22px 0 12px;white-space:nowrap}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:8px;min-height:54px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:0 12px;cursor:pointer;white-space:nowrap}
+.opt:hover{background:var(--sunk)}
+.opt.on{background:var(--accent-soft);border-color:var(--accent)}
+.opt span{font-size:20px;line-height:1}
+
+/* ---------- 結果 ---------- */
+.type{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.type small{font-size:12px;color:var(--ink-soft)}
+.type h2{font-size:20px;white-space:nowrap}
+.type p{margin:4px 0 0;font-size:13px;color:var(--ink-soft)}
+.lead{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+.why{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:8px 12px;font-size:13px;margin-top:12px}
+.slot{font-size:12px;font-weight:700;color:var(--ink-soft);margin:0 0 4px}
+.judge{display:flex;gap:8px;margin-top:12px}
+.judge .btn{flex:1}
+
+/* ---------- カード ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.card.fav{border-color:var(--accent)}
+.card-head{width:100%;display:flex;gap:12px;align-items:center;border:0;background:none;color:inherit;font:inherit;
+  text-align:left;padding:12px 14px;min-height:44px}
+button.card-head{cursor:pointer}
+button.card-head:hover{background:var(--sunk)}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.head-txt{flex:1;min-width:0}
+.name{display:block;font-size:15px;font-weight:700;white-space:nowrap}
+.one{display:block;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.mark{flex:none;font-size:12px;color:var(--ink-faint);white-space:nowrap}
+.card.fav .mark{color:var(--accent)}
+.card-body{padding:0 14px 14px}
+.card-body p{margin:0}
+.first{margin-top:10px!important;padding-left:10px;border-left:3px solid var(--c)}
+.first b{display:block;font-size:12px;color:var(--ink-soft)}
+.warn{margin-top:10px!important;font-size:12px;color:var(--bad)}
+.tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--ink-soft);background:var(--sunk)}
+.more{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent);white-space:nowrap;line-height:28px}
+
+/* ---------- 図鑑の絞り込み ---------- */
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.filters select,.search{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  color:var(--ink);font:inherit;font-size:13px;padding:0 10px}
+.filters select.on{background:var(--accent-soft);border-color:var(--accent)}
+.search{grid-column:1/-1}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);white-space:nowrap;margin-top:4px}
+.status div{display:flex;gap:16px}
+.group-h{grid-column:1/-1;margin-top:12px;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.group-h h2{font-size:18px}
+.group-h span{font-size:12px;color:var(--ink-soft)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:36px 0}
+
+/* ---------- 画面下・お知らせ ---------- */
+details.terms{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:28px 0 10px;font-size:13px}
+details.terms summary{cursor:pointer;padding:12px 14px;font-weight:700}
+details.terms ul{margin:0;padding:0 14px 12px 32px}
+.foot{font-size:11px;color:var(--ink-faint);padding-bottom:80px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1000;
+  background:var(--ink);color:var(--bg);border-radius:9px;padding:0 16px;min-height:44px;display:flex;align-items:center;gap:14px;
+  font-size:13px;white-space:nowrap;box-shadow:var(--shadow)}
+.toast[hidden]{display:none}
+.toast button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer}
+
+@media (max-width:700px){
+  .wrap{padding:0 10px}
+  .cards{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters select,.search{font-size:16px} /* 16px未満だとiPhoneが勝手に拡大するため、8段階の例外 */
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.tabs,.btns,.judge,.filters,.status div,.toast,.more{display:none!important}}
+</style>
+</head>
+<body>
+<header class="doc-header"><div class="wrap">
+  <h1>趣味発掘メーカー</h1>
+  <div class="meta">8つの質問で、/*COUNT*/の趣味から見つける</div>
+</div></header>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" id="tabs"></div></div></nav>
+<main class="wrap">
+  <div id="view"></div>
+  <details class="terms"><summary>用語と定義</summary><ul>
+    <li>費用：始めるときにかかるお金の目安。交通費は入れていない。</li>
+    <li>珍しさ：定番・少し珍しい・ニッチの3段階。作った人の感覚で付けた。</li>
+    <li>選び方：答えから「何がうれしい人か」を点数にし、合う順に出す。場所や費用が合わない物は下がる。</li>
+    <li>「ちがう」「気になる」を押すと、その場で点数が変わり、次の候補に効く。</li>
+    <li>答えはどこにも送らず、保存もしない。残したいときは「結果をコピー」を使う。</li>
+  </ul></details>
+  <div class="foot">データ更新日：/*UPDATED*/　ver1</div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(function(){ 'use strict';
+/* ---------- データ ---------- */
+const DATA = /*ITEMS*/[];
+const CATS = /*CATS*/[];
+const JOY = {m:['つくる','手で何かを形にする'],c:['あつめる','少しずつそろえていく'],g:['きわめる','昨日よりうまくなる'],
+  k:['しる','知らないことが分かる'],r:['くつろぐ','心が静かになる'],a:['うごく','体を動かしてすっきりする'],
+  p:['つながる','人と笑い合う'],f:['みつける','思いがけない物に出会う']};
+const PLACE = {i:'家で',o:'外で',b:'家でも外でも'};
+const PEOPLE = {s:'1人で',g:'誰かと',b:'1人でも誰かとでも'};
+const COST = ['ほぼ0円','〜3千円','〜1万円','1万円以上'];
+const RARE = {1:'定番',2:'少し珍しい',3:'ニッチ'};
+/* 選択肢：[絵文字, 文, 値]。joy の値は、喜びごとの点数 */
+const QS = [
+  {id:'child',t:'子どものころ、夢中だったのは？',joy:1,o:[['✂️','工作・お絵かき',{m:2}],['🦗','虫とり・外遊び',{f:1,a:1}],['📚','図鑑や本',{k:2}],['🃏','カード集め',{c:2}],['🎮','ゲーム・勝負',{g:2}],['💬','友だちと話す',{p:2}],['🌀','ぼんやりする',{r:2}],['🚲','知らない道',{f:2}]]},
+  {id:'happy',t:'いちばんうれしい瞬間は？',joy:1,o:[['🎁','形になった',{m:3}],['📈','うまくなった',{g:3}],['💡','なるほど！',{k:3}],['🔍','いい物を発見',{f:3}],['🗂️','全部そろった',{c:3}],['😂','一緒に笑った',{p:3}],['💦','汗をかいた',{a:3}],['🌙','心が静か',{r:3}]]},
+  {id:'want',t:'今の自分にほしいのは？',joy:1,o:[['🛁','いやし',{r:3}],['🏁','達成感',{g:2,m:1}],['⚡','刺激',{f:2,a:1}],['🗨️','話のネタ',{k:2,f:1,c:1}],['🤝','人とのつながり',{p:3}],['🌱','自信',{m:2,g:2}]]},
+  {id:'place',t:'どこで楽しみたい？',o:[['🏠','家で','i'],['🌳','外で','o'],['🙆','どちらでも','b']]},
+  {id:'people',t:'誰と楽しみたい？',o:[['🙂','1人で','s'],['👫','誰かと','g'],['🙆','どちらでも','b']]},
+  {id:'cost',t:'始めるのに使えるお金は？',o:[['🪙','ほぼ0円',0],['💴','3千円まで',1],['💴','1万円まで',2],['💰','気にしない',3]]},
+  {id:'body',t:'体はどれくらい動かす？',o:[['🛋️','あまり動かさない',1],['🚶','歩くくらい',2],['🏃','しっかり動かす',3]]},
+  {id:'rare',t:'どんな趣味に出会いたい？',o:[['👍','みんなが知る定番',1],['✨','少し珍しいもの',2],['🛸','誰も知らないニッチ',3]]}
+];
+const byName = Object.fromEntries(DATA.map(d=>[d.name,d]));
+const catOf = Object.fromEntries(CATS.map((c,i)=>[c.id,Object.assign({color:'var(--cat-'+(i+1)+')'},c)]));
+
+/* ---------- 状態 ---------- */
+const PAGE = 100;
+const S = {tab:'find',step:0,ans:{},picks:[],favs:[],nos:[],open:{},f:{cat:'',place:'',cost:'',rare:'',q:''},limit:PAGE};
+const view = document.getElementById('view'), toastEl = document.getElementById('toast');
+let undo = null, timer = 0;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 選ぶ仕組み ---------- */
+function weights(){
+  const w = {m:0,c:0,g:0,k:0,r:0,a:0,p:0,f:0};
+  QS.filter(q=>q.joy).forEach(q=>{ const o = q.o[S.ans[q.id]]; if(o) for(const j in o[2]) w[j]+=o[2][j]; });
+  S.favs.forEach(n=>{ [...byName[n].joy].forEach((j,i)=>w[j]+=i?.4:.8); });
+  S.nos.forEach(n=>{ [...byName[n].joy].forEach((j,i)=>w[j]-=i?.3:.6); });
+  return w;
+}
+const val = id => QS.find(q=>q.id===id).o[S.ans[id]][2];
+function score(d,w){
+  let s = 0;
+  [...d.joy].forEach((j,i)=>s+=w[j]*[1,.6,.4,.3][i]);
+  const pl = val('place'), pe = val('people');
+  if(pl!=='b' && d.place!=='b' && d.place!==pl) s-=5;
+  if(pe!=='b' && d.people!=='b' && d.people!==pe) s-=5;
+  if(pe==='g' && d.people==='g') s+=.8;
+  s -= Math.max(0,d.cost-val('cost'))*4;
+  const b = d.body-val('body');
+  s -= b>0 ? b*2.5 : -b*1.2;
+  s -= Math.abs(d.rare-val('rare'))*1.3;
+  s -= S.nos.filter(n=>byName[n].cat===d.cat).length*.7;
+  return s;
+}
+/* 分野がかぶらない3つ＋、残りの分野でいちばん合う「意外な1つ」 */
+function nextPick(slot){
+  const w = weights(), used = new Set([...S.picks,...S.nos,...S.favs]);
+  const cats = new Set(S.picks.filter((n,i)=>n && i!==slot).map(n=>byName[n].cat));
+  const mains = new Set(S.picks.filter((n,i)=>n && i!==slot).map(n=>byName[n].joy[0]));
+  const rank = DATA.filter(d=>!used.has(d.name)).map(d=>{
+    let s = score(d,w);
+    if(cats.has(d.cat)) s-=3;
+    if(slot===3) s += (mains.has(d.joy[0])?-3:0) + (d.rare===3?1.5:0);
+    return [s,d.name];
+  }).sort((x,y)=>y[0]-x[0]);
+  return rank.length ? rank[0][1] : null;
+}
+function makePicks(){ S.picks=[null,null,null,null]; for(let i=0;i<4;i++) S.picks[i]=nextPick(i); }
+function topJoys(){ const w=weights(); return Object.keys(w).sort((a,b)=>w[b]-w[a]).slice(0,2); }
+/* 4枚で同じ理由が並ばないように、合っている喜びを順番に使う */
+function reason(d,i){
+  const w = weights(), js = [...d.joy].filter(x=>w[x]>0).sort((a,b)=>w[b]-w[a]), j = js[i%(js.length||1)], ok = [];
+  if(val('place')!=='b' && (d.place==='b'||d.place===val('place'))) ok.push(PLACE[val('place')]);
+  if(val('people')!=='b' && (d.people==='b'||d.people===val('people'))) ok.push(PEOPLE[val('people')]);
+  if(val('cost')<3 && d.cost<=val('cost')) ok.push(COST[d.cost].replace('〜','')+(d.cost?'までで':'で'));
+  return (j ? '「'+JOY[j][1]+'」のがうれしいあなたに。' : 'いつもと違う楽しさに出会える。')+(ok.length ? ok.join('、')+'始められる。' : '');
+}
+
+/* ---------- 部品 ---------- */
+function body(d){
+  return '<p>'+esc(d.fun)+'</p><p class="first"><b>最初の一歩</b>'+esc(d.first)+'</p>'+
+    (d.note?'<p class="warn">注意：'+esc(d.note)+'</p>':'')+
+    '<div class="tags">'+[PLACE[d.place],PEOPLE[d.people],COST[d.cost],RARE[d.rare]].map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>'+
+    '<a class="more" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(d.name+' 趣味 始め方')+'">始め方を検索する ↗</a>';
+}
+const headIn = d => '<span class="icon">'+esc(d.ic)+'</span><span class="head-txt"><span class="name">'+esc(d.name)+'</span><span class="one">'+esc(d.one)+'</span></span>';
+const isFav = n => S.favs.includes(n);
+const favBtn = d => '<button class="btn '+(isFav(d.name)?'on':'')+'" data-act="fav" data-n="'+esc(d.name)+'" aria-pressed="'+isFav(d.name)+'">'+(isFav(d.name)?'★ 気になる':'☆ 気になる')+'</button>';
+function card(d){
+  const op = !!S.open[d.name];
+  return '<article class="card '+(isFav(d.name)?'fav':'')+'" style="--c:'+catOf[d.cat].color+'"><button class="card-head" data-act="open" data-n="'+esc(d.name)+'" aria-expanded="'+op+'">'+
+    headIn(d)+'<span class="mark">'+(isFav(d.name)?'★ ':'')+(op?'▲':'▼')+'</span></button>'+
+    (op?'<div class="card-body">'+body(d)+'<div class="judge">'+favBtn(d)+'</div></div>':'')+'</article>';
+}
+
+/* ---------- 画面 ---------- */
+function renderTabs(){
+  const t = [['find','私に合う趣味'],['book','図鑑'],['fav','気になる '+S.favs.length]];
+  document.getElementById('tabs').innerHTML = t.map(x=>'<button class="seg-btn" role="tab" data-act="tab" data-v="'+x[0]+'" aria-selected="'+(S.tab===x[0])+'">'+x[1]+'</button>').join('');
+}
+function renderQuiz(){
+  const q = QS[S.step];
+  view.innerHTML = '<section class="quiz"><div class="q-top"><button class="linkbtn" data-act="back" '+(S.step?'':'disabled')+'>← 戻る</button><span>'+(S.step+1)+' / '+QS.length+'</span></div>'+
+    '<div class="bar"><i style="width:'+((S.step+1)/QS.length*100)+'%"></i></div><h2>'+esc(q.t)+'</h2><div class="opts '+(q.joy?'two':'')+'">'+
+    q.o.map((o,i)=>'<button class="opt '+(S.ans[q.id]===i?'on':'')+'" data-act="ans" data-i="'+i+'"><span>'+o[0]+'</span>'+esc(o[1])+'</button>').join('')+'</div></section>';
+}
+function renderResult(){
+  const [a,b] = topJoys();
+  view.innerHTML = '<section class="type"><small>あなたは</small><h2>'+JOY[a][0]+' × '+JOY[b][0]+' 派</h2><p>'+JOY[a][1]+'こと、'+JOY[b][1]+'ことに心が動く人。</p></section>'+
+    '<p class="lead">「ちがう」を押すと、好みを覚えて次を出します。</p><div class="cards">'+
+    S.picks.map((n,i)=>{
+      const lab = i<3 ? 'おすすめ '+(i+1) : '意外な1つ';
+      if(!n) return '<div><p class="slot">'+lab+'</p><div class="card empty">もう候補がありません</div></div>';
+      const d = byName[n];
+      return '<div><p class="slot">'+lab+'</p><article class="card '+(isFav(n)?'fav':'')+'" style="--c:'+catOf[d.cat].color+'"><div class="card-head">'+headIn(d)+'</div><div class="card-body">'+body(d)+
+        '<div class="why">'+esc(reason(d,i))+'</div><div class="judge"><button class="btn" data-act="no" data-i="'+i+'">ちがう</button>'+favBtn(d)+'</div></div></article></div>';
+    }).join('')+'</div><div class="btns"><button class="btn" data-act="again">答え直す</button><button class="btn" data-act="reroll">4つとも変える</button></div>'+
+    '<div class="btns"><button class="btn main" data-act="copy">結果をコピー</button></div>';
+}
+function hits(){
+  const f = S.f, q = f.q.trim().toLowerCase();
+  return DATA.filter(d=>(!f.cat||d.cat===f.cat)&&(!f.place||d.place===f.place||d.place==='b')&&(f.cost===''||d.cost<=+f.cost)&&(!f.rare||d.rare===+f.rare)&&
+    (!q||(d.name+d.one+d.fun+d.first+catOf[d.cat].name).toLowerCase().includes(q)));
+}
+function renderBook(){
+  const sel = (k,all,opts)=>'<select data-f="'+k+'" aria-label="'+all+'" class="'+(S.f[k]!==''?'on':'')+'"><option value="">'+all+'</option>'+opts.map(o=>'<option value="'+o[0]+'" '+(S.f[k]===String(o[0])?'selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
+  view.innerHTML = '<div class="filters">'+sel('cat','分野：すべて',CATS.map(c=>[c.id,c.name]))+sel('place','場所：すべて',[['i','家で'],['o','外で']])+
+    sel('cost','費用：すべて',[[0,'ほぼ0円'],[1,'3千円まで'],[2,'1万円まで']])+sel('rare','珍しさ：すべて',[[1,'定番'],[2,'少し珍しい'],[3,'ニッチ']])+
+    '<input class="search" type="search" placeholder="言葉でさがす" aria-label="言葉でさがす" value="'+esc(S.f.q)+'"></div><div id="list"></div>';
+  renderList();
+}
+function renderList(){
+  const h = hits(), on = Object.values(S.f).some(v=>v!==''); let out = '', cat = '';
+  h.slice(0,S.limit).forEach(d=>{
+    if(d.cat!==cat){ cat=d.cat; out+='<div class="group-h"><h2>'+esc(catOf[cat].name)+'</h2><span>'+h.filter(x=>x.cat===cat).length+'件</span></div>'; }
+    out += card(d);
+  });
+  document.getElementById('list').innerHTML = '<div class="status"><span>'+(on?'絞り込み中：':'すべて：')+h.length+'件</span><div>'+(on?'<button class="linkbtn" data-act="reset">リセット</button>':'')+
+    (h.length?'<button class="linkbtn" data-act="random">🎲 おまかせで1つ</button>':'')+'</div></div><div class="cards">'+(out||'<div class="empty">合う趣味がありません。条件を減らしてください</div>')+'</div>'+
+    (h.length>S.limit?'<div class="btns"><button class="btn" data-act="more">もっと見る（残り'+(h.length-S.limit)+'件）</button></div>':'');
+}
+function renderFav(){
+  view.innerHTML = S.favs.length ? '<p class="lead" style="margin-top:16px">まず1つ、「最初の一歩」だけやってみる。</p><div class="cards">'+S.favs.map(n=>card(byName[n])).join('')+'</div><div class="btns"><button class="btn main" data-act="copy">一覧をコピー</button></div>'
+    : '<div class="empty">まだありません。<br>「☆ 気になる」を押すと、ここに集まります</div>';
+}
+function render(){
+  renderTabs();
+  if(S.tab==='book') renderBook(); else if(S.tab==='fav') renderFav(); else if(S.step<QS.length) renderQuiz(); else renderResult();
+}
+
+/* ---------- お知らせ・コピー ---------- */
+function toast(msg,back){
+  undo = back||null; clearTimeout(timer);
+  toastEl.innerHTML = '<span>'+esc(msg)+'</span>'+(back?'<button data-act="undo">元に戻す</button>':'');
+  toastEl.hidden = false; timer = setTimeout(()=>{toastEl.hidden=true;},back?6000:3000); /* 元に戻すは、押す時間がいるので長め */
+}
+function copyText(){
+  const line = n => '・'+n+'（'+byName[n].one+'）\n　最初の一歩：'+byName[n].first;
+  const out = ['【趣味発掘メーカー】'];
+  if(S.tab==='find'){
+    const [a,b] = topJoys(); out.push('私は「'+JOY[a][0]+' × '+JOY[b][0]+' 派」','','おすすめ',...S.picks.filter(Boolean).map(line));
+    out.push('','私の答え',...QS.map(q=>'・'+q.t+' '+q.o[S.ans[q.id]][1]));
+  }
+  if(S.favs.length) out.push('','気になる',...S.favs.map(line));
+  return out.join('\n');
+}
+async function copy(){
+  const t = copyText();
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); const ok=document.execCommand('copy'); x.remove(); if(!ok){ toast('コピーできませんでした'); return; } }
+  toast('コピーしました');
+}
+
+/* ---------- 操作 ---------- */
+const snap = () => { const p=[...S.picks], n=[...S.nos]; return ()=>{ S.picks=p; S.nos=n; render(); }; };
+const ACT = {
+  tab(b){ toastEl.hidden=true; S.tab=b.dataset.v; render(); scrollTo(0,0); },
+  ans(b){ S.ans[QS[S.step].id]=+b.dataset.i; S.step++; if(S.step===QS.length){ S.nos=[]; makePicks(); } render(); scrollTo(0,0); },
+  back(){ S.step--; render(); },
+  again(){ toastEl.hidden=true; S.step=0; S.ans={}; render(); scrollTo(0,0); },
+  no(b){ const i=+b.dataset.i, back=snap(); S.nos.push(S.picks[i]); S.picks[i]=nextPick(i); render(); toast('次の候補を出しました',back); },
+  reroll(){ const back=snap(); S.picks.forEach(n=>{ if(n&&!isFav(n)) S.nos.push(n); }); makePicks(); render(); scrollTo(0,0); toast('4つとも変えました',back); },
+  fav(b){ const n=b.dataset.n; if(isFav(n)) S.favs=S.favs.filter(x=>x!==n); else S.favs.push(n);
+    if(S.tab==='book'){ renderTabs(); renderList(); } else render(); },
+  open(b){ const n=b.dataset.n; S.open[n]=!S.open[n]; if(S.tab==='book') renderList(); else render(); },
+  random(){ const h=hits(), d=h[Math.floor(Math.random()*h.length)]; S.open={[d.name]:true}; S.limit=DATA.length; renderList();
+    [...document.querySelectorAll('.card-head')].find(x=>x.dataset.n===d.name).scrollIntoView({block:'center'}); },
+  reset(){ S.f={cat:'',place:'',cost:'',rare:'',q:''}; S.limit=PAGE; renderBook(); },
+  more(){ S.limit+=PAGE; renderList(); },
+  copy, undo(){ if(undo) undo(); toastEl.hidden=true; }
+};
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b) ACT[b.dataset.act](b); });
+view.addEventListener('change',e=>{ const k=e.target.dataset.f; if(k){ S.f[k]=e.target.value; e.target.classList.toggle('on',e.target.value!==''); S.limit=PAGE; renderList(); } });
+view.addEventListener('input',e=>{ if(e.target.classList.contains('search')){ S.f.q=e.target.value; S.limit=PAGE; renderList(); } });
+render();
+})();
+</script>
+</body>
+</html>
