@@ -21,8 +21,12 @@ for d in items:
     if d['fw'] == 'news' and d['date'] == _nl:
         for k, n in LIM.items():
             assert len(d.get(k, '')) <= n, f'{d["id"]}: {k} が{len(d[k])}字（上限{n}）'
+_cnt = {'w': 0, 'l': 0}
 for d in items:
     if d['fw'] == 'news' and d['date'] == _nl:
+        assert d.get('g') in _cnt, f'{d["id"]}: g は w（仕事・技術）か l（暮らし・文化）'
+        _cnt[d['g']] += 1
+        assert _cnt[d['g']] <= 3, f'{_nl}: g={d["g"]} が4件以上'
         same = [o['id'] for o in items if o is not d and o['name'] == d['name']]
         assert not same, f'{d["id"]}: name「{d["name"]}」が {same} と重複'
 ids = [d['id'] for d in items]
@@ -43,8 +47,15 @@ today = [d for d in news if d['date'] == day]
 lines = [f'# トレンド図鑑', '', f'最終更新：{latest}（{len(items)}件）', '',
          'くわしくは https://yuppi-0.github.io/my--tools/trend-zukan/ を開く。', '',
          f'## {day} の新着' if day else '## 毎朝の新着（まだありません）', '']
+def _g(d):
+    return d.get('g') or ('w' if d['one'].startswith(('技術', 'アプリ', '仕事')) else 'l')
+today.sort(key=lambda d: _g(d) != 'w')
+_gh = ''
 for d in today:
-    lines += [f'### {d["ic"]} {d["name"]}', f'*{FW_NAME[d["fw"]]}*　{d["one"]}', '',
+    if _g(d) != _gh:
+        _gh = _g(d)
+        lines += ['## ' + ('仕事・技術' if _gh == 'w' else '暮らし・文化'), '']
+    lines += [f'#### {d["ic"]} {d["name"]}', f'*{FW_NAME[d["fw"]]}*　{d["one"]}', '',
               f'- **ざっくり**：{d["what"]}', f'- **なぜ話題？**：{d["why"]}', f'- **問い**：{d.get("q", "")}', '']
 (HERE / 'README.md').write_text('\n'.join(lines), encoding='utf-8')
 print(f'OK {len(items)}件 最新 {latest}（{len(today)}件）')

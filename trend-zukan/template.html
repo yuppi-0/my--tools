@@ -79,6 +79,7 @@ details.howto summary:hover{background:var(--sunk);border-radius:12px}
 .howto-body li{margin:4px 0}
 
 /* ---------- 枠組みの見出し ---------- */
+.grp-h{grid-column:1/-1;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
 .group-h{grid-column:1/-1;margin:18px 0 0}
 .group-h .row{display:flex;align-items:baseline;gap:8px;white-space:nowrap;flex-wrap:wrap}
 .group-h h2{font-size:20px}
@@ -352,16 +353,23 @@ function cardHTML(d){
 }
 
 /* ---------- 毎朝の新着 ---------- */
+// 仕事・技術(w) か 暮らし・文化(l)。g が無い古い分は「技術：」「アプリ：」で始まれば w
+const grpOf = d => d.g || (/^(技術|アプリ|仕事)/.test(d.one) ? 'w' : 'l');
 function renderNews(){
-  const list = NEWS.filter(d => hit(d, [d.name, d.one, d.what, d.why, d.q || '']));
+  const list = NEWS.filter(d => hit(d, [d.name, d.one, d.what, d.why, d.q || ''])).sort((a, b) => b.date.localeCompare(a.date) || (grpOf(a) === 'w' ? 0 : 1) - (grpOf(b) === 'w' ? 0 : 1));
   if (!list.length) return [NEWS.length ? '<div class="empty">当てはまる話題はありません</div>'
-    : '<div class="empty">毎朝7時ごろ、ここに3件ずつ増えていきます</div>', 0];
-  let html = '', day = '';
+    : '<div class="empty">毎朝、ここに話題が増えていきます</div>', 0];
+  let html = '', day = '', grp = '';
   list.forEach(d => {
     if (d.date !== day){
-      day = d.date;
+      day = d.date; grp = '';
       const n = list.filter(x => x.date === day).length;
       html += `<div class="day-h"><h2>${dayLabel(day)}</h2><span>${n}件</span></div>`;
+    }
+    const g = grpOf(d);
+    if (g !== grp){
+      grp = g;
+      html += `<div class="grp-h">${g === 'w' ? '仕事・技術' : '暮らし・文化'}</div>`;
     }
     html += cardHTML(d);
   });
