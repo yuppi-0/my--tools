@@ -26,4 +26,5 @@
    - 中学生にも分かる言葉で。カタカナ語や専門用語は言い換える。
    - 社名・商品名は、無いと何のことか分からないときだけ。
 5. `python3 trend-zukan/build.py` を実行し、OK と出ることを確かめる。
-6. `trend-zukan/` の変更だけを、メッセージ「trend-zukan: <日付> の新着」でコミットし、main に push する。
+6. `trend-zukan/LOG.md` の表の末尾に1行足す：`| <日付> | 名前1／名前2／名前3 |`。同じ日付の行がすでにあれば、足さずに何もせず終える（重複防止）。
+7. `trend-zukan/` の変更（data・index.html・README.md・LOG.md）だけを、メッセージ「trend-zukan: <日付> の新着」でコミットし、main に push する。
