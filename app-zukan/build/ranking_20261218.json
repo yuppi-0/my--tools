@@ -1,0 +1,1376 @@
+{
+ "fetched": "2026-12-18",
+ "source": "App Store（日本）無料ランキング カテゴリ別",
+ "cats": {
+  "6000": "ビジネス",
+  "6001": "天気",
+  "6002": "ユーティリティ",
+  "6003": "旅行",
+  "6004": "スポーツ",
+  "6005": "SNS",
+  "6006": "辞書・翻訳",
+  "6007": "仕事効率化",
+  "6008": "写真・ビデオ",
+  "6009": "ニュース",
+  "6010": "ナビ・地図",
+  "6011": "音楽",
+  "6012": "ライフスタイル",
+  "6013": "ヘルスケア",
+  "6014": "ゲーム",
+  "6015": "お金・決済",
+  "6016": "エンタメ",
+  "6017": "教育",
+  "6018": "本・漫画",
+  "6020": "メディカル",
+  "6023": "フード",
+  "6024": "ショッピング",
+  "6026": "開発ツール",
+  "6027": "デザイン"
+ },
+ "rows": [
+  {
+   "id": "309735670",
+   "cat": "6000",
+   "rank": 1,
+   "store_name": "転職・バイトはIndeed（インディード）",
+   "dev": "Indeed Inc."
+  },
+  {
+   "id": "546505307",
+   "cat": "6000",
+   "rank": 2,
+   "store_name": "Zoom Workplace",
+   "dev": "Zoom Communications, Inc."
+  },
+  {
+   "id": "1113153706",
+   "cat": "6000",
+   "rank": 3,
+   "store_name": "Microsoft Teams",
+   "dev": "Microsoft Corporation"
+  },
+  {
+   "id": "6457952109",
+   "cat": "6000",
+   "rank": 4,
+   "store_name": "e-NINSHO本人確認サービス",
+   "dev": "Nomura Research Institute, Ltd."
+  },
+  {
+   "id": "6446607328",
+   "cat": "6000",
+   "rank": 5,
+   "store_name": "SmartHR（スマートエイチアール）",
+   "dev": "SmartHR, Inc."
+  },
+  {
+   "id": "6499424428",
+   "cat": "6000",
+   "rank": 6,
+   "store_name": "転職 リクルートエージェント｜求人・仕事探しなら転職アプリで",
+   "dev": "INDEED RECRUIT PARTNERS, CO., LTD."
+  },
+  {
+   "id": "469337564",
+   "cat": "6000",
+   "rank": 7,
+   "store_name": "Adobe Acrobat Reader：PDFの編集と変換",
+   "dev": "Adobe Inc."
+  },
+  {
+   "id": "1635254205",
+   "cat": "6000",
+   "rank": 8,
+   "store_name": "転職・バイトは求人ボックス｜派遣・パート・在宅のお仕事を検索",
+   "dev": "Kakaku.com, Inc."
+  },
+  {
+   "id": "302955766",
+   "cat": "6001",
+   "rank": 1,
+   "store_name": "ウェザーニュース",
+   "dev": "Weathernews Inc."
+  },
+  {
+   "id": "521974902",
+   "cat": "6001",
+   "rank": 2,
+   "store_name": "Yahoo!天気",
+   "dev": "Yahoo Japan Corporation"
+  },
+  {
+   "id": "602991338",
+   "cat": "6001",
+   "rank": 3,
+   "store_name": "頭痛ーる-気圧・天気予報で体調管理-気象病対策アプリ",
+   "dev": "POCKE,INC."
+  },
+  {
+   "id": "6444427641",
+   "cat": "6001",
+   "rank": 4,
+   "store_name": "KANON ‐ ビデオ通話で待ち時間を有効活用 ‐",
+   "dev": "Ryosuke Kobayashi"
+  },
+  {
+   "id": "433865746",
+   "cat": "6001",
+   "rank": 5,
+   "store_name": "tenki.jp 天気予報・雨雲レーダー/地震速報・台風情報",
+   "dev": "一般財団法人 日本気象協会"
+  },
+  {
+   "id": "1161387262",
+   "cat": "6001",
+   "rank": 6,
+   "store_name": "Windy.com: 天気・雨雲レーダー",
+   "dev": "Windyty, SE"
+  },
+  {
+   "id": "1472338480",
+   "cat": "6001",
+   "rank": 7,
+   "store_name": "特務機関NERV防災",
+   "dev": "Gehirn Inc."
+  },
+  {
+   "id": "6450627697",
+   "cat": "6001",
+   "rank": 8,
+   "store_name": "The 温度計 -デジタル温湿度計-",
+   "dev": "Vida Apps Incorporated"
+  },
+  {
+   "id": "1476359069",
+   "cat": "6002",
+   "rank": 1,
+   "store_name": "マイナアプリ（旧マイナポータルアプリ）",
+   "dev": "デジタル庁"
+  },
+  {
+   "id": "6471519217",
+   "cat": "6002",
+   "rank": 2,
+   "store_name": "Bump（旧Zenly）",
+   "dev": "amo"
+  },
+  {
+   "id": "388497605",
+   "cat": "6002",
+   "rank": 3,
+   "store_name": "Google Authenticator",
+   "dev": "Google"
+  },
+  {
+   "id": "551942662",
+   "cat": "6002",
+   "rank": 4,
+   "store_name": "PrintSmash",
+   "dev": "Sharp Corporation"
+  },
+  {
+   "id": "1562641276",
+   "cat": "6002",
+   "rank": 5,
+   "store_name": "セブン-イレブン マルチコピー",
+   "dev": "FUJIFILM Business Innovation Corp."
+  },
+  {
+   "id": "1552990335",
+   "cat": "6002",
+   "rank": 6,
+   "store_name": "かんたんnetprint－セブン‐イレブンでかんたん印刷",
+   "dev": "FUJIFILM Business Innovation Corp."
+  },
+  {
+   "id": "535886823",
+   "cat": "6002",
+   "rank": 7,
+   "store_name": "Google Chrome - ウェブブラウザ",
+   "dev": "Google"
+  },
+  {
+   "id": "1636275218",
+   "cat": "6002",
+   "rank": 8,
+   "store_name": "IAM＜アイアム＞",
+   "dev": "ShiftPlus Inc,"
+  },
+  {
+   "id": "1254341709",
+   "cat": "6003",
+   "rank": 1,
+   "store_name": "GO タクシーが呼べるアプリ - AI予約・配車・迎車・決済",
+   "dev": "GO Inc."
+  },
+  {
+   "id": "1153448703",
+   "cat": "6003",
+   "rank": 2,
+   "store_name": "EXアプリ | JR東海公式",
+   "dev": "Central Japan Railway Company"
+  },
+  {
+   "id": "681752345",
+   "cat": "6003",
+   "rank": 3,
+   "store_name": "Trip.com-航空券･ホテルの予約はトリップドットコムで",
+   "dev": "Trip.com Travel Singapore Pte. Ltd."
+  },
+  {
+   "id": "532097000",
+   "cat": "6003",
+   "rank": 4,
+   "store_name": "ユニバーサル・スタジオ・ジャパン 公式アプリ",
+   "dev": "NBCUniversal Media, LLC"
+  },
+  {
+   "id": "366264405",
+   "cat": "6003",
+   "rank": 5,
+   "store_name": "じゃらん｜国内の宿・ホテル予約・宿泊・旅行アプリ",
+   "dev": "Recruit Co.,Ltd."
+  },
+  {
+   "id": "368677368",
+   "cat": "6003",
+   "rank": 6,
+   "store_name": "ウーバー Uber Taxi：タクシー配車アプリ",
+   "dev": "Uber Technologies, Inc."
+  },
+  {
+   "id": "1303314426",
+   "cat": "6003",
+   "rank": 7,
+   "store_name": "アソビュー！：休日の便利でお得な遊び予約アプリ",
+   "dev": "ASOVIEW Inc."
+  },
+  {
+   "id": "367003839",
+   "cat": "6003",
+   "rank": 8,
+   "store_name": "Booking.com 旅行予約のブッキングドットコム",
+   "dev": "Booking.com"
+  },
+  {
+   "id": "6450705058",
+   "cat": "6004",
+   "rank": 1,
+   "store_name": "JRA公式｜競馬・競馬アプリ・競馬予想",
+   "dev": "JRA"
+  },
+  {
+   "id": "1455195128",
+   "cat": "6004",
+   "rank": 2,
+   "store_name": "WINTICKET（ウィンチケット）-競輪/オートレース予想",
+   "dev": "WinTicket, Inc."
+  },
+  {
+   "id": "6746846281",
+   "cat": "6004",
+   "rank": 3,
+   "store_name": "SPORTS POINT",
+   "dev": "XEBIO CO.,LTD."
+  },
+  {
+   "id": "1129523589",
+   "cat": "6004",
+   "rank": 4,
+   "store_name": "DAZN (ダゾーン) スポーツをライブ中継",
+   "dev": "DAZN Limited"
+  },
+  {
+   "id": "1083757368",
+   "cat": "6004",
+   "rank": 5,
+   "store_name": "BOATRACEアプリ（投票＆LIVE配信）",
+   "dev": "Incorporated foundation Kyotei Shinkou Center"
+  },
+  {
+   "id": "432455516",
+   "cat": "6004",
+   "rank": 6,
+   "store_name": "ラウンドワン　スペシャルクーポン毎週配信！",
+   "dev": "Round1"
+  },
+  {
+   "id": "1129793740",
+   "cat": "6004",
+   "rank": 7,
+   "store_name": "B.LEAGUE公式アプリ",
+   "dev": "B.LEAGUE"
+  },
+  {
+   "id": "1451925438",
+   "cat": "6004",
+   "rank": 8,
+   "store_name": "オッズパーク-競馬/競輪/オートレース予想/ネット投票アプリ",
+   "dev": "Odds Park"
+  },
+  {
+   "id": "6587576438",
+   "cat": "6005",
+   "rank": 1,
+   "store_name": "setlog",
+   "dev": "new chat"
+  },
+  {
+   "id": "6446901002",
+   "cat": "6005",
+   "rank": 2,
+   "store_name": "Threads",
+   "dev": "Instagram, Inc."
+  },
+  {
+   "id": "1498877539",
+   "cat": "6005",
+   "rank": 3,
+   "store_name": "Rakuten Link",
+   "dev": "Rakuten Group, Inc."
+  },
+  {
+   "id": "6818197538",
+   "cat": "6005",
+   "rank": 4,
+   "store_name": "foo ふー",
+   "dev": "shota takeda"
+  },
+  {
+   "id": "985746746",
+   "cat": "6005",
+   "rank": 5,
+   "store_name": "Discord - 一緒にしゃべって遊んで集まろう",
+   "dev": "Discord Inc."
+  },
+  {
+   "id": "6768198266",
+   "cat": "6005",
+   "rank": 6,
+   "store_name": "MuFre(ミューフレ)",
+   "dev": "NEXILEAP PRIVATE LIMITED"
+  },
+  {
+   "id": "6762938223",
+   "cat": "6005",
+   "rank": 7,
+   "store_name": "Piik",
+   "dev": "Parallel Corp."
+  },
+  {
+   "id": "284882215",
+   "cat": "6005",
+   "rank": 8,
+   "store_name": "Facebook",
+   "dev": "Meta Platforms, Inc."
+  },
+  {
+   "id": "414706506",
+   "cat": "6006",
+   "rank": 1,
+   "store_name": "Google 翻訳",
+   "dev": "Google"
+  },
+  {
+   "id": "1348028646",
+   "cat": "6006",
+   "rank": 2,
+   "store_name": "翻訳・今すぐ翻訳・AI翻訳エージェント と 通訳アプリ",
+   "dev": "Air Apps Systems"
+  },
+  {
+   "id": "1147874819",
+   "cat": "6006",
+   "rank": 3,
+   "store_name": "Papago - AI通訳・翻訳",
+   "dev": "NAVER Corp."
+  },
+  {
+   "id": "6740606431",
+   "cat": "6006",
+   "rank": 4,
+   "store_name": "翻訳アプリ - リアルタイムAI音声写真翻訳",
+   "dev": "DigitalSail (HK) Limited"
+  },
+  {
+   "id": "6738304985",
+   "cat": "6006",
+   "rank": 5,
+   "store_name": "翻訳 AI：テキスト・写真・カメラ・音声",
+   "dev": "HEYOS"
+  },
+  {
+   "id": "6749563379",
+   "cat": "6006",
+   "rank": 6,
+   "store_name": "CoeFont通訳 - 音声翻訳・AI同時通訳アプリ",
+   "dev": "CoeFont Co., Ltd"
+  },
+  {
+   "id": "1552407475",
+   "cat": "6006",
+   "rank": 7,
+   "store_name": "DeepL翻訳",
+   "dev": "DeepL SE"
+  },
+  {
+   "id": "1504901960",
+   "cat": "6006",
+   "rank": 8,
+   "store_name": "スマート辞書 - 国語・漢字・英語をカメラで調べる辞書アプリ",
+   "dev": "COMMAND STYLE"
+  },
+  {
+   "id": "6760173601",
+   "cat": "6007",
+   "rank": 1,
+   "store_name": "Muse from Meta",
+   "dev": "Meta Platforms, Inc."
+  },
+  {
+   "id": "6477489729",
+   "cat": "6007",
+   "rank": 2,
+   "store_name": "Google Gemini",
+   "dev": "Google"
+  },
+  {
+   "id": "6448311069",
+   "cat": "6007",
+   "rank": 3,
+   "store_name": "ChatGPT",
+   "dev": "OpenAI OpCo, LLC"
+  },
+  {
+   "id": "983156458",
+   "cat": "6007",
+   "rank": 4,
+   "store_name": "Microsoft Authenticator",
+   "dev": "Microsoft Corporation"
+  },
+  {
+   "id": "6473753684",
+   "cat": "6007",
+   "rank": 5,
+   "store_name": "Claude by Anthropic",
+   "dev": "Anthropic PBC"
+  },
+  {
+   "id": "6803276000",
+   "cat": "6007",
+   "rank": 6,
+   "store_name": "Claude Duet by Anthropic",
+   "dev": "Anthropic PBC"
+  },
+  {
+   "id": "422689480",
+   "cat": "6007",
+   "rank": 7,
+   "store_name": "Gmail - Google のメール",
+   "dev": "Google"
+  },
+  {
+   "id": "507874739",
+   "cat": "6007",
+   "rank": 8,
+   "store_name": "Google ドライブ - 安全なオンライン ストレージ",
+   "dev": "Google"
+  },
+  {
+   "id": "897446215",
+   "cat": "6008",
+   "rank": 1,
+   "store_name": "Canva(キャンバ): 画像・動画編集 & AIデザイン",
+   "dev": "Canva"
+  },
+  {
+   "id": "1500855883",
+   "cat": "6008",
+   "rank": 2,
+   "store_name": "CapCut：動画＆写真エディター",
+   "dev": "Bytedance Pte. Ltd"
+  },
+  {
+   "id": "389801252",
+   "cat": "6008",
+   "rank": 3,
+   "store_name": "Instagram",
+   "dev": "Instagram, Inc."
+  },
+  {
+   "id": "962194608",
+   "cat": "6008",
+   "rank": 4,
+   "store_name": "Google フォト",
+   "dev": "Google"
+  },
+  {
+   "id": "544007664",
+   "cat": "6008",
+   "rank": 5,
+   "store_name": "YouTube",
+   "dev": "Google"
+  },
+  {
+   "id": "622434129",
+   "cat": "6008",
+   "rank": 6,
+   "store_name": "BeautyPlus-写真加工、証明写真、自撮りカメラ",
+   "dev": "PIXOCIAL TECHNOLOGY (SINGAPORE) PTE. LTD."
+  },
+  {
+   "id": "592331499",
+   "cat": "6008",
+   "rank": 7,
+   "store_name": "BeautyCam-新世代のナチュ盛れカメラ",
+   "dev": "Meitu Technology Co., Ltd."
+  },
+  {
+   "id": "666639180",
+   "cat": "6008",
+   "rank": 8,
+   "store_name": "Ki-Re-i Photo(証明写真＆写真プリント-ピプリ)",
+   "dev": "DNP Photo Imaging Japan Co., Ltd."
+  },
+  {
+   "id": "333903271",
+   "cat": "6009",
+   "rank": 1,
+   "store_name": "X",
+   "dev": "X Corp."
+  },
+  {
+   "id": "299147843",
+   "cat": "6009",
+   "rank": 2,
+   "store_name": "Yahoo! JAPAN",
+   "dev": "Yahoo Japan Corporation"
+  },
+  {
+   "id": "1064216828",
+   "cat": "6009",
+   "rank": 3,
+   "store_name": "Reddit",
+   "dev": "REDDIT, INC."
+  },
+  {
+   "id": "579581125",
+   "cat": "6009",
+   "rank": 4,
+   "store_name": "スマートニュース｜ニュースアプリ・ポイ活・クーポン・天気",
+   "dev": "SmartNews, Inc."
+  },
+  {
+   "id": "640956497",
+   "cat": "6009",
+   "rank": 5,
+   "store_name": "ニュースはNewsPicks｜ビジネス・経済ニュース・就活",
+   "dev": "UZABASE, Inc."
+  },
+  {
+   "id": "396855834",
+   "cat": "6009",
+   "rank": 6,
+   "store_name": "日本経済新聞 電子版 - ビジネス・政治・金融・経済ニュース",
+   "dev": "NIKKEI INC."
+  },
+  {
+   "id": "6746427272",
+   "cat": "6009",
+   "rank": 7,
+   "store_name": "NHK ONE ニュース・防災",
+   "dev": "NHK (Japan Broadcasting Corporation)"
+  },
+  {
+   "id": "1050545700",
+   "cat": "6009",
+   "rank": 8,
+   "store_name": "ウェディングニュース-結婚・結婚式準備アプリ",
+   "dev": "Original Life,Inc."
+  },
+  {
+   "id": "585027354",
+   "cat": "6010",
+   "rank": 1,
+   "store_name": "Google マップ",
+   "dev": "Google"
+  },
+  {
+   "id": "291676451",
+   "cat": "6010",
+   "rank": 2,
+   "store_name": "Yahoo!乗換案内",
+   "dev": "Yahoo Japan Corporation"
+  },
+  {
+   "id": "359578668",
+   "cat": "6010",
+   "rank": 3,
+   "store_name": "賃貸・売買物件検索 SUUMO(スーモ)でお部屋探し",
+   "dev": "Recruit Co.,Ltd."
+  },
+  {
+   "id": "365876050",
+   "cat": "6010",
+   "rank": 4,
+   "store_name": "NAVITIME（地図と乗換の総合ナビ）",
+   "dev": "NAVITIME JAPAN CO.,LTD."
+  },
+  {
+   "id": "1445630390",
+   "cat": "6010",
+   "rank": 5,
+   "store_name": "LUUP/ループ シェアサイクル 電動キックボードや自転車",
+   "dev": "Luup, Inc."
+  },
+  {
+   "id": "820004378",
+   "cat": "6010",
+   "rank": 6,
+   "store_name": "JR東日本アプリ【公式】運行情報・乗換案内・新幹線・チケット",
+   "dev": "East Japan Railway Company"
+  },
+  {
+   "id": "1528917792",
+   "cat": "6010",
+   "rank": 7,
+   "store_name": "WESTER - JR西日本公式アプリ",
+   "dev": "West Japan Railway Company"
+  },
+  {
+   "id": "311867728",
+   "cat": "6010",
+   "rank": 8,
+   "store_name": "NAVER Maps, Navigation",
+   "dev": "NAVER Corp."
+  },
+  {
+   "id": "324684580",
+   "cat": "6011",
+   "rank": 1,
+   "store_name": "Spotify: 音楽とポッドキャスト",
+   "dev": "Spotify"
+  },
+  {
+   "id": "1017492454",
+   "cat": "6011",
+   "rank": 2,
+   "store_name": "YouTube Music：音楽、ポッドキャスト",
+   "dev": "Google"
+  },
+  {
+   "id": "510855668",
+   "cat": "6011",
+   "rank": 3,
+   "store_name": "Amazon Music: 音楽やポッドキャスト",
+   "dev": "AMZN Mobile LLC"
+  },
+  {
+   "id": "1331876603",
+   "cat": "6011",
+   "rank": 4,
+   "store_name": "Anker soundcore",
+   "dev": "Power Mobile Life LLC"
+  },
+  {
+   "id": "6480136315",
+   "cat": "6011",
+   "rank": 5,
+   "store_name": "Suno スーノ: AI音楽作成・作曲アプリ",
+   "dev": "Suno, Inc."
+  },
+  {
+   "id": "966142320",
+   "cat": "6011",
+   "rank": 6,
+   "store_name": "音楽 LINE MUSIC 最新の歌や曲・ミュージック多数！",
+   "dev": "LINE MUSIC CORPORATION"
+  },
+  {
+   "id": "1435435090",
+   "cat": "6011",
+   "rank": 7,
+   "store_name": "ポケカラ－Pokekara 本格採点カラオケアプリ",
+   "dev": "M&E Time Entertainment Co.,Ltd."
+  },
+  {
+   "id": "1419509499",
+   "cat": "6011",
+   "rank": 8,
+   "store_name": "カラオケ@DAM - 精密採点ができる本格カラオケアプリ",
+   "dev": "DAIICHIKOSHO CO.,LTD"
+  },
+  {
+   "id": "6450435935",
+   "cat": "6012",
+   "rank": 1,
+   "store_name": "郵便局公式アプリ - 荷物の配送状況の確認や再配達が簡単に",
+   "dev": "Japan Post Co., Ltd."
+  },
+  {
+   "id": "1409383333",
+   "cat": "6012",
+   "rank": 2,
+   "store_name": "タイミー｜スキマバイト・単発バイト・短期バイトの求人アプリ",
+   "dev": "Timee, inc."
+  },
+  {
+   "id": "1001883210",
+   "cat": "6012",
+   "rank": 3,
+   "store_name": "majica～電子マネー公式アプリ～",
+   "dev": "PAN PACIFIC INTERNATIONAL HOLDINGS CORPORATION"
+  },
+  {
+   "id": "1272481966",
+   "cat": "6012",
+   "rank": 4,
+   "store_name": "CHARGESPOT チャージスポット スマホ充電レンタル",
+   "dev": "INFORICH ASIA HONG KONG LIMITED"
+  },
+  {
+   "id": "515191813",
+   "cat": "6012",
+   "rank": 5,
+   "store_name": "ローソン - お得なクーポンやポイントが貯まる",
+   "dev": "Lawson, Inc."
+  },
+  {
+   "id": "385724144",
+   "cat": "6012",
+   "rank": 6,
+   "store_name": "ホットペッパービューティー/美容院・ネイルなどのサロン予約",
+   "dev": "Recruit Co.,Ltd."
+  },
+  {
+   "id": "1523260652",
+   "cat": "6012",
+   "rank": 7,
+   "store_name": "ふるさと納税 さとふる",
+   "dev": "株式会社さとふる"
+  },
+  {
+   "id": "1434510930",
+   "cat": "6012",
+   "rank": 8,
+   "store_name": "カラオケまねきねこ",
+   "dev": "株式会社コシダカ"
+  },
+  {
+   "id": "922014305",
+   "cat": "6013",
+   "rank": 1,
+   "store_name": "私の歯医者さん",
+   "dev": "株式会社ストランザ"
+  },
+  {
+   "id": "687287242",
+   "cat": "6013",
+   "rank": 2,
+   "store_name": "あすけん ダイエット・ヘルスケアのカロリー計算や体重管理に",
+   "dev": "asken inc. (Tokyo)"
+  },
+  {
+   "id": "6758427290",
+   "cat": "6013",
+   "rank": 3,
+   "store_name": "PulseWell: 血糖値トラッカー",
+   "dev": "novaxhk"
+  },
+  {
+   "id": "6737981423",
+   "cat": "6013",
+   "rank": 4,
+   "store_name": "Steppin: Steps for Screen Time",
+   "dev": "Boston Venture Studio, Inc."
+  },
+  {
+   "id": "6480158120",
+   "cat": "6013",
+   "rank": 5,
+   "store_name": "ソフィBe - 生理＆体調管理アプリ・月経周期＆妊活サポート",
+   "dev": "Unicharm Corporation"
+  },
+  {
+   "id": "1525331891",
+   "cat": "6013",
+   "rank": 6,
+   "store_name": "auウェルネス-ヘルスケア＆歩数・体重がコイン/ポイントに",
+   "dev": "KDDI CORPORATION"
+  },
+  {
+   "id": "1035105027",
+   "cat": "6013",
+   "rank": 7,
+   "store_name": "Unni(カンナムオンニ)No.1美容クリニック予約アプリ",
+   "dev": "Healingpaper Co.,Ltd"
+  },
+  {
+   "id": "1352961017",
+   "cat": "6013",
+   "rank": 8,
+   "store_name": "Vitality",
+   "dev": "住友生命保険相互会社"
+  },
+  {
+   "id": "6831317859",
+   "cat": "6014",
+   "rank": 1,
+   "store_name": "お部屋片付け！",
+   "dev": "Circle Games"
+  },
+  {
+   "id": "6829605223",
+   "cat": "6014",
+   "rank": 2,
+   "store_name": "Tidy House - そうじかたづけ収納アイテムルームズ",
+   "dev": "Shycheese"
+  },
+  {
+   "id": "6476490037",
+   "cat": "6014",
+   "rank": 3,
+   "store_name": "桃源暗鬼 Crimson Inferno",
+   "dev": "Com2uS Corp."
+  },
+  {
+   "id": "6760698900",
+   "cat": "6014",
+   "rank": 4,
+   "store_name": "雨のちハレ女",
+   "dev": "GAME FREAK Inc."
+  },
+  {
+   "id": "6761760135",
+   "cat": "6014",
+   "rank": 5,
+   "store_name": "Meowdoku!",
+   "dev": "Oakever Games"
+  },
+  {
+   "id": "6508168951",
+   "cat": "6014",
+   "rank": 6,
+   "store_name": "Light Wars AR: Laser Tag Party",
+   "dev": "Sunbird Creative Labs LLC"
+  },
+  {
+   "id": "6758292278",
+   "cat": "6014",
+   "rank": 7,
+   "store_name": "白銀の城",
+   "dev": "ELEMENTA GAMES PTE. LTD."
+  },
+  {
+   "id": "6793924927",
+   "cat": "6014",
+   "rank": 8,
+   "store_name": "リング回転 (Rotate Rings)",
+   "dev": "Nebula Studio"
+  },
+  {
+   "id": "1496925861",
+   "cat": "6015",
+   "rank": 1,
+   "store_name": "ゆうちょ通帳アプリ-銀行 アプリ",
+   "dev": "Japan Post Bank Co., Ltd."
+  },
+  {
+   "id": "1435783608",
+   "cat": "6015",
+   "rank": 2,
+   "store_name": "PayPay",
+   "dev": "PayPay Corporation"
+  },
+  {
+   "id": "594457652",
+   "cat": "6015",
+   "rank": 3,
+   "store_name": "三井住友銀行アプリ",
+   "dev": "Sumitomo Mitsui Banking Corporation"
+  },
+  {
+   "id": "1156875272",
+   "cat": "6015",
+   "rank": 4,
+   "store_name": "Suica",
+   "dev": "East Japan Railway Company"
+  },
+  {
+   "id": "1139755229",
+   "cat": "6015",
+   "rank": 5,
+   "store_name": "楽天ペイ-楽天ポイントカードも利用できるスマホ決済アプリ",
+   "dev": "Rakuten Group, Inc."
+  },
+  {
+   "id": "1328132872",
+   "cat": "6015",
+   "rank": 6,
+   "store_name": "d払い－スマホ決済アプリ、キャッシュレスでお支払い",
+   "dev": "株式会社NTTドコモ"
+  },
+  {
+   "id": "6446826848",
+   "cat": "6015",
+   "rank": 7,
+   "store_name": "ゆうちょ手続きアプリ",
+   "dev": "Japan Post Bank Co., Ltd."
+  },
+  {
+   "id": "1220373112",
+   "cat": "6015",
+   "rank": 8,
+   "store_name": "Paidy (あと払いペイディ)-後払いアプリ",
+   "dev": "Paidy Inc."
+  },
+  {
+   "id": "882477693",
+   "cat": "6016",
+   "rank": 1,
+   "store_name": "U-NEXT - 映画やドラマ、アニメなどの動画が見放題",
+   "dev": "U-NEXT Co.,Ltd."
+  },
+  {
+   "id": "1636235979",
+   "cat": "6016",
+   "rank": 2,
+   "store_name": "ReelShort - オリジナル短尺ドラマ見放題",
+   "dev": "NewLeaf Publishing"
+  },
+  {
+   "id": "465887673",
+   "cat": "6016",
+   "rank": 3,
+   "store_name": "e＋(イープラス)　チケット・ニュース・スマチケ",
+   "dev": "eplus inc."
+  },
+  {
+   "id": "830340223",
+   "cat": "6016",
+   "rank": 4,
+   "store_name": "TVer(ティーバー) 民放公式テレビ配信サービス",
+   "dev": "TVer INC."
+  },
+  {
+   "id": "363590051",
+   "cat": "6016",
+   "rank": 5,
+   "store_name": "Netflix",
+   "dev": "Netflix, Inc."
+  },
+  {
+   "id": "6448176203",
+   "cat": "6016",
+   "rank": 6,
+   "store_name": "GoodShort(グッドショート)-ショートドラマいつでも",
+   "dev": "SINGAPORE NEW READING TECHNOLOGY PTE. LTD."
+  },
+  {
+   "id": "6504849169",
+   "cat": "6016",
+   "rank": 7,
+   "store_name": "NetShort - 人気短編ドラマ",
+   "dev": "NETSTORY PTE. LTD."
+  },
+  {
+   "id": "1235601864",
+   "cat": "6016",
+   "rank": 8,
+   "store_name": "TikTok ティックトック",
+   "dev": "TikTok Ltd."
+  },
+  {
+   "id": "570060128",
+   "cat": "6017",
+   "rank": 1,
+   "store_name": "Duolingo：英語のリスニングや、韓国語、中国語を学ぼう",
+   "dev": "Duolingo"
+  },
+  {
+   "id": "1286609883",
+   "cat": "6017",
+   "rank": 2,
+   "store_name": "AI英会話スピーク - スピーキング練習で発音や英語を勉強",
+   "dev": "Speakeasy Labs"
+  },
+  {
+   "id": "1559678369",
+   "cat": "6017",
+   "rank": 3,
+   "store_name": "N-LINE",
+   "dev": "株式会社ノイマン"
+  },
+  {
+   "id": "6451048056",
+   "cat": "6017",
+   "rank": 4,
+   "store_name": "モチタン-AI英単語ゲーム/英語/韓国語/中国語/勉強/英検",
+   "dev": "Astran Inc."
+  },
+  {
+   "id": "1624701477",
+   "cat": "6017",
+   "rank": 5,
+   "store_name": "AI英会話アプリ Praktika - 英語学習と会話練習",
+   "dev": "Praktika.ai Company"
+  },
+  {
+   "id": "1060016132",
+   "cat": "6017",
+   "rank": 6,
+   "store_name": "abceed: TOEIC®・英語学習・英検・英会話アプリ",
+   "dev": "Globee Inc."
+  },
+  {
+   "id": "6761979905",
+   "cat": "6017",
+   "rank": 7,
+   "store_name": "モチスピ-韓国語/英会話/AI添削/英語/中国語/勉強/会話",
+   "dev": "Astran Inc."
+  },
+  {
+   "id": "505410049",
+   "cat": "6017",
+   "rank": 8,
+   "store_name": "Studyplus（スタディプラス）勉強記録＆集中タイマー",
+   "dev": "Studyplus Inc."
+  },
+  {
+   "id": "1288398252",
+   "cat": "6018",
+   "rank": 1,
+   "store_name": "コミックDAYS",
+   "dev": "Kodansha Ltd."
+  },
+  {
+   "id": "1503128132",
+   "cat": "6018",
+   "rank": 2,
+   "store_name": "GoodNovel(グッドノベル) - ネット小説が楽しめる",
+   "dev": "SINGAPORE NEW READING TECHNOLOGY PTE. LTD."
+  },
+  {
+   "id": "597088068",
+   "cat": "6018",
+   "rank": 3,
+   "store_name": "LINEマンガ",
+   "dev": "LINE Digital Frontier Corporation"
+  },
+  {
+   "id": "302584613",
+   "cat": "6018",
+   "rank": 4,
+   "store_name": "Amazon Kindle: 読書アプリ",
+   "dev": "AMZN Mobile LLC"
+  },
+  {
+   "id": "998542154",
+   "cat": "6018",
+   "rank": 5,
+   "store_name": "マガポケ - 人気マンガが毎日楽しめるコミックアプリ",
+   "dev": "Kodansha Ltd."
+  },
+  {
+   "id": "6447310431",
+   "cat": "6018",
+   "rank": 6,
+   "store_name": "カドコミ KADOKAWAの漫画アプリ",
+   "dev": "BOOKWALKER"
+  },
+  {
+   "id": "1339588178",
+   "cat": "6018",
+   "rank": 7,
+   "store_name": "パルシィ",
+   "dev": "Kodansha Ltd."
+  },
+  {
+   "id": "379693831",
+   "cat": "6018",
+   "rank": 8,
+   "store_name": "Audible：オーディオブック＆ポッドキャスト",
+   "dev": "Audible, Inc."
+  },
+  {
+   "id": "1563102530",
+   "cat": "6020",
+   "rank": 1,
+   "store_name": "M3デジカルスマート診察券",
+   "dev": "DigiKar, Inc"
+  },
+  {
+   "id": "1592211969",
+   "cat": "6020",
+   "rank": 2,
+   "store_name": "いつでもアイン薬局 くすりの処方箋送信後にお薬手帳で服薬管理",
+   "dev": "AIN PHARMACIEZ, INC."
+  },
+  {
+   "id": "1438108621",
+   "cat": "6020",
+   "rank": 3,
+   "store_name": "NOBORI - 医療情報管理アプリ",
+   "dev": "PSP Corporation"
+  },
+  {
+   "id": "6820414447",
+   "cat": "6020",
+   "rank": 4,
+   "store_name": "m3.com AI",
+   "dev": "M3, Inc."
+  },
+  {
+   "id": "1629819569",
+   "cat": "6020",
+   "rank": 5,
+   "store_name": "献血Web会員サービス ラブラッド",
+   "dev": "Japanese Red Cross Society"
+  },
+  {
+   "id": "1106261604",
+   "cat": "6020",
+   "rank": 6,
+   "store_name": "melmo（メルモ）",
+   "dev": "MEDLEY, INC"
+  },
+  {
+   "id": "6759956465",
+   "cat": "6020",
+   "rank": 7,
+   "store_name": "CareNet ONE",
+   "dev": "CareNet, Inc."
+  },
+  {
+   "id": "952969231",
+   "cat": "6020",
+   "rank": 8,
+   "store_name": "【公式】お薬手帳-ポイントも貯まる",
+   "dev": "kusurinomadoguchi, inc."
+  },
+  {
+   "id": "1630058362",
+   "cat": "6023",
+   "rank": 1,
+   "store_name": "はま楽",
+   "dev": "HAMAZUSHI CO., LTD."
+  },
+  {
+   "id": "290033990",
+   "cat": "6023",
+   "rank": 2,
+   "store_name": "ホットペッパーグルメ",
+   "dev": "Recruit Co.,Ltd."
+  },
+  {
+   "id": "906930478",
+   "cat": "6023",
+   "rank": 3,
+   "store_name": "すかいらーくアプリ",
+   "dev": "SKYLARK CO.,LTD."
+  },
+  {
+   "id": "1672881483",
+   "cat": "6023",
+   "rank": 4,
+   "store_name": "7NOW(byセブン-イレブン)デリバリー/フードデリバリー",
+   "dev": "Seven-Eleven Japan Co., Ltd."
+  },
+  {
+   "id": "6739188587",
+   "cat": "6023",
+   "rank": 5,
+   "store_name": "Rocket Now : 出前/フードデリバリー",
+   "dev": "CP One Japan G.K."
+  },
+  {
+   "id": "763377066",
+   "cat": "6023",
+   "rank": 6,
+   "store_name": "食べログ - おいしいお店を見つけて予約できるグルメアプリ",
+   "dev": "Kakaku.com, Inc."
+  },
+  {
+   "id": "1113037275",
+   "cat": "6023",
+   "rank": 7,
+   "store_name": "スターバックス ジャパン公式モバイルアプリ",
+   "dev": "Starbucks Coffee Company"
+  },
+  {
+   "id": "1523009390",
+   "cat": "6023",
+   "rank": 8,
+   "store_name": "はま寿司",
+   "dev": "HAMAZUSHI CO., LTD."
+  },
+  {
+   "id": "1223471316",
+   "cat": "6024",
+   "rank": 1,
+   "store_name": "Shop：追跡・購入・発見",
+   "dev": "Shopify Inc."
+  },
+  {
+   "id": "6451037644",
+   "cat": "6024",
+   "rank": 2,
+   "store_name": "マツキヨココカラ公式アプリ",
+   "dev": "株式会社マツキヨココカラ&カンパニー"
+  },
+  {
+   "id": "6466987025",
+   "cat": "6024",
+   "rank": 3,
+   "store_name": "DAISOアプリ",
+   "dev": "株式会社大創産業"
+  },
+  {
+   "id": "1527218749",
+   "cat": "6024",
+   "rank": 4,
+   "store_name": "KAUCHE（カウシェ） - ショッピングアプリ",
+   "dev": "KAUCHE, Inc."
+  },
+  {
+   "id": "419267350",
+   "cat": "6024",
+   "rank": 5,
+   "store_name": "楽天市場 - お買い物で楽天ポイントが貯まる便利な通販アプリ",
+   "dev": "Rakuten Group, Inc."
+  },
+  {
+   "id": "1495930546",
+   "cat": "6024",
+   "rank": 6,
+   "store_name": "Rakuten Fashion ファッション通販も楽天で！",
+   "dev": "Rakuten Group, Inc."
+  },
+  {
+   "id": "732775964",
+   "cat": "6024",
+   "rank": 7,
+   "store_name": "しまむらパーク",
+   "dev": "しまむら"
+  },
+  {
+   "id": "446016180",
+   "cat": "6024",
+   "rank": 8,
+   "store_name": "Yahoo!ショッピング-PayPayポイントが貯まる通販",
+   "dev": "Yahoo Japan Corporation"
+  },
+  {
+   "id": "899247664",
+   "cat": "6026",
+   "rank": 1,
+   "store_name": "TestFlight",
+   "dev": "Apple"
+  },
+  {
+   "id": "1477376905",
+   "cat": "6026",
+   "rank": 2,
+   "store_name": "GitHub",
+   "dev": "GitHub"
+  },
+  {
+   "id": "1405459188",
+   "cat": "6026",
+   "rank": 3,
+   "store_name": "Scriptable",
+   "dev": "Simon B. Støvring"
+  },
+  {
+   "id": "6766130217",
+   "cat": "6026",
+   "rank": 4,
+   "store_name": "Orca IDE",
+   "dev": "Lovecast LLC"
+  },
+  {
+   "id": "6787819824",
+   "cat": "6026",
+   "rank": 5,
+   "store_name": "T3 Code - Remote Claude & more",
+   "dev": "T3 Tools, Inc."
+  },
+  {
+   "id": "1463298887",
+   "cat": "6026",
+   "rank": 6,
+   "store_name": "Userscripts",
+   "dev": "Justin Wasack"
+  },
+  {
+   "id": "1602054864",
+   "cat": "6026",
+   "rank": 7,
+   "store_name": "O-KAM Pro",
+   "dev": "Shenzhen VeePai IoT Intelligent Technology LLC"
+  },
+  {
+   "id": "1543537943",
+   "cat": "6026",
+   "rank": 8,
+   "store_name": "a-Shell mini",
+   "dev": "Nicolas Holzschuch"
+  },
+  {
+   "id": "6738049229",
+   "cat": "6027",
+   "rank": 1,
+   "store_name": "Kling AI: AI Image&Video Maker",
+   "dev": "KLING AI PTE. LTD."
+  },
+  {
+   "id": "6761221765",
+   "cat": "6027",
+   "rank": 2,
+   "store_name": "Pocket: Make Gizmos",
+   "dev": "Meta Platforms, Inc."
+  },
+  {
+   "id": "450722833",
+   "cat": "6027",
+   "rank": 3,
+   "store_name": "アイビスペイントX",
+   "dev": "ibis inc."
+  },
+  {
+   "id": "1580284904",
+   "cat": "6027",
+   "rank": 4,
+   "store_name": "WidgetClub: ウィジェット、壁紙、アイコン着せ替え",
+   "dev": "Liume, Inc"
+  },
+  {
+   "id": "1534704608",
+   "cat": "6027",
+   "rank": 5,
+   "store_name": "iScreen-ホーム＆ロック画面ウィジェット美化アプリ",
+   "dev": "Xiamen ShenZhuo Information Technology Co., Ltd."
+  },
+  {
+   "id": "6443780213",
+   "cat": "6027",
+   "rank": 6,
+   "store_name": "うちわ文字作成 アプリ  ファンサください！",
+   "dev": "Shiho Sadamizu"
+  },
+  {
+   "id": "1534785237",
+   "cat": "6027",
+   "rank": 7,
+   "store_name": "Pixelcut: AI写真・動画",
+   "dev": "Pixelcut Inc."
+  },
+  {
+   "id": "6751294549",
+   "cat": "6027",
+   "rank": 8,
+   "store_name": "Google Flow",
+   "dev": "Google"
+  }
+ ]
+}
