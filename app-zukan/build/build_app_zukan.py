@@ -33,7 +33,7 @@ def main(ranking_path):
             r = by_id[rid]
             r.update({'one': f['one'], 'good': f['good'], 'bad': f['bad']})
         else:
-            r = {'id': f['id'], 'cat': FEAT_CAT[f['id']], 'rank': None, 'name': f['name'], 'one': f['one'],
+            r = {'id': f['id'], 'cat': FEAT_CAT.get(f['id']) or f['catid'], 'rank': None, 'name': f['name'], 'one': f['one'],
                  'dev': f['tags'][-1], 'good': f['good'], 'bad': f['bad'], 'link': ''}
             rows.append(r)
         r.update({'feat': True, 'take': f['take'], 'src': f['src'], 'mock': f['id']})

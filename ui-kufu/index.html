@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>今日のUIの工夫 ver1</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#222;--sub:#667;--line:#e3e6ea;--accent:#2a8bd8;--sel:rgba(42,139,216,.16);--on:#fff;--good:#2e9d5b;--bad:#d9822b;--tip:#7b5cd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
+h1{font-size:20px;margin:0 0 4px}
+.lead{font-size:12px;color:var(--sub);margin:0 0 12px}
+.q{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:8px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;align-items:center}
+.row b{flex:none;font-size:11px;color:var(--sub);width:3.2em}
+.row button{flex:none;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:4px 10px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.row button.on{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:600}
+.count{font-size:12px;color:var(--sub);margin:6px 0}
+.list{display:grid;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px;cursor:pointer}
+.head .e{font-size:24px;flex:none}
+.head .t{flex:1;min-width:0}
+.head .n{font-size:15px;font-weight:700;display:block}
+.head .o{font-size:12px;color:var(--sub);display:block}
+.head .c{flex:none;color:var(--sub);transition:transform .15s}
+.card.open .head .c{transform:rotate(90deg)}
+.tags{display:flex;gap:4px;padding:0 12px 10px 46px;flex-wrap:wrap}
+.tag.new{background:var(--accent);color:var(--on);font-weight:700}
+.tag{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.body{display:none;padding:0 12px 12px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.body h3{font-size:12px;margin:12px 0 4px;display:flex;align-items:center;gap:6px}
+.body h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--accent))}
+.body p,.body ul{margin:0;font-size:13px}
+.body ul{padding-left:18px}
+.none{text-align:center;color:var(--sub);padding:24px 0;font-size:13px}
+.foot{margin-top:24px;font-size:12px;color:var(--sub)}
+.foot h2{font-size:13px;color:var(--ink);margin:0 0 6px}
+.foot dt{font-weight:700;color:var(--ink)}
+.foot dd{margin:0 0 6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{.q,.row{display:none}.body{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>今日のUIの工夫</h1>
+<p class="lead">使いやすい画面の工夫を、1つずつカードで読む。<span id="count"></span></p>
+<input class="q" id="q" type="search" placeholder="さがす（例：入力、通知、待ち時間）" aria-label="検索">
+<div class="row" id="fc"></div>
+<div class="row" id="fk"></div>
+<div class="row" id="fm"></div>
+<div class="count" id="info"></div>
+<div class="list" id="list"></div>
+<div class="foot">
+<h2>用語と定義</h2>
+<dl><dt>ねらい</dt><dd>その工夫で、使う人の何が楽になるか。</dd><dt>場面</dt><dd>入力、ボタン、お知らせなど、工夫が使われる画面の場所。</dd><dt>試すなら</dt><dd>自分で作るHTMLツールに、すぐ取り入れられる使い方。</dd></dl>
+<p>内容は、広く知られているUIの考え方をもとにまとめた読み物。効果の大きさは載せない。</p>
+<p>データ更新日：2026年12月22日</p>
+</div>
+</div>
+<script>
+(function(){'use strict';
+/* ---------- データ ---------- */
+const ITEMS=[{"ic": "⌨️", "name": "候補を出しながら入力させる", "kind": "b", "money": "手間を減らす", "one": "文字を打つと、候補が出て選べる", "how": "入力の途中で候補を出し、全部打たなくても選べるようにする", "tricks": ["検索欄の候補", "住所の自動入力"], "bad": ["候補が多すぎると迷う", "候補に頼って確認せずに選ぶ人がいる"], "take": "検索欄に、よく使う言葉の候補を数個だけ出す", "cat": "input", "added": ""}, {"ic": "⚠️", "name": "間違いをその場で知らせる", "kind": "b", "money": "間違いを防ぐ", "one": "送る前に、入力欄の横で直せる", "how": "入力した直後に、欄のすぐ横へ理由を出す。送ってから戻されるより、早く直せる", "tricks": ["パスワードの強さの表示", "メール形式の確認"], "bad": ["赤だけで知らせると、色の見分けにくい人に伝わらない", "打っている途中の指摘はうるさい"], "take": "「必須です」ではなく、「メールの形で入れてください」のように直し方まで書く", "cat": "input", "added": ""}, {"ic": "↩️", "name": "押したあとに取り消せる", "kind": "b", "money": "安心して押せる", "one": "押した直後に「元に戻す」を出す", "how": "削除や送信を確認画面で止めず、押したあとの数秒だけ取り消せるようにする", "tricks": ["メールの送信取り消し", "一覧の削除後の「元に戻す」"], "bad": ["取り消せる時間が短いと気づけない"], "take": "削除のたびに確認を出すのをやめ、「元に戻す」で置き換える", "cat": "button", "added": ""}, {"ic": "🟥", "name": "危ない操作は色と言葉で分ける", "kind": "b", "money": "間違いを防ぐ", "one": "削除は赤、動詞で短く", "how": "消す・やめるなど戻せない操作は、色と言葉で、ほかのボタンと区別する", "tricks": ["アカウントの削除", "全データの消去"], "bad": ["赤を多用すると意味が薄れる"], "take": "「削除」だけ赤にし、ほかは1色にそろえる", "cat": "button", "added": ""}, {"ic": "🔔", "name": "通知をまとめて1回にする", "kind": "a", "money": "通知の疲れを防ぐ", "one": "細かい通知を、まとめて知らせる", "how": "同じ種類の通知を、1つにまとめて出す。重要なものだけ、すぐ知らせる", "tricks": ["SNSの「○件の反応」", "まとめて届く要約通知"], "bad": ["大事な通知まで遅れると困る"], "take": "大事なものとそうでないものを分けて、後者はまとめる", "cat": "notice", "added": ""}, {"ic": "🦴", "name": "読み込み中に形だけ見せる", "kind": "b", "money": "待つ時間を短く感じさせる", "one": "中身の場所に、うすい枠を出す", "how": "中身が来る前に、文字や画像の形をうすい枠で見せる。空白よりも、待っている時間が短く感じられると言われる", "tricks": ["アプリの一覧画面", "ニュースの読み込み"], "bad": ["枠が長く出続けると、不安になる"], "take": "表の読み込み中に、行の形の枠を3行ほど出す", "cat": "list", "added": ""}, {"ic": "📍", "name": "今どこにいるかを見せる", "kind": "b", "money": "迷わない", "one": "選んだタブを強調する", "how": "いまのページや階層を、タブの色やパンくずで見せる", "tricks": ["下のタブの強調", "「ホーム > 設定」の表示"], "bad": ["階層が深いと表示が長くなる"], "take": "いまのタブだけ色を変えて太字にする", "cat": "nav", "added": ""}, {"ic": "🎉", "name": "終わったら小さく祝う", "kind": "a", "money": "続けやすくする", "one": "達成の瞬間に、短い演出を出す", "how": "1つ終えたとき、音や動きで手応えを返す", "tricks": ["学習アプリの正解の音", "タスクの完了の動き"], "bad": ["演出が長いと、毎日は邪魔になる", "動きを減らす設定も尊重する"], "take": "「保存しました」の短いお知らせに、小さなチェックの動きを付ける", "cat": "feel", "added": ""}, {"ic": "🌱", "name": "空の画面に次の一歩を出す", "kind": "b", "money": "次の行動を示す", "one": "何もないときに、やることを書く", "how": "データがない画面に、説明と最初のボタンを出す", "tricks": ["空のメール箱", "最初のメモ画面"], "bad": ["説明が長いと読まれない"], "take": "空の一覧に「最初の1件を追加」ボタンを置く", "cat": "feel", "added": ""}];
+const CATS=[{"id": "input", "name": "入力"}, {"id": "button", "name": "ボタン"}, {"id": "notice", "name": "お知らせ"}, {"id": "list", "name": "一覧"}, {"id": "nav", "name": "道しるべ"}, {"id": "feel", "name": "気持ちよさ"}];
+const KINDS={a:'アプリ',w:'Webサービス',b:'どちらにも'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONEYS=[...new Set(ITEMS.map(d=>d.money))];
+const catName=Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+const F={q:'',cat:'',kind:'',money:'',open:'',new:false};
+const isNew=d=>d.added&&(Date.now()-new Date(d.added).getTime())<8*864e5;
+$('#count').textContent='9件';
+/* ---------- 絞り込み ---------- */
+function chips(id,label,key,opts){
+  $(id).innerHTML=`<b>${label}</b>`+[['','すべて'],...opts].map(o=>`<button data-k="${key}" data-v="${esc(o[0])}" class="${F[key]===o[0]?'on':''}">${esc(o[1])}</button>`).join('');
+}
+function filters(){
+  chips('#fc','場面','cat',CATS.map(c=>[c.id,c.name]));
+  $('#fc').insertAdjacentHTML('beforeend',`<button data-k="new" data-v="1" class="${F.new?'on':''}">新着のみ</button>`);
+  chips('#fk','種類','kind',Object.keys(KINDS).filter(k=>ITEMS.some(d=>d.kind===k)).map(k=>[k,KINDS[k]]));
+  chips('#fm','ねらい','money',MONEYS.map(m=>[m,m]));
+}
+function hit(d){
+  if(F.cat&&d.cat!==F.cat)return false;
+  if(F.kind&&d.kind!==F.kind)return false;
+  if(F.money&&d.money!==F.money)return false;
+  if(F.new&&!isNew(d))return false;
+  if(!F.q)return true;
+  return [d.name,d.one,d.how,d.money,...d.tricks,...d.bad,d.take].join(' ').includes(F.q);
+}
+/* ---------- 一覧 ---------- */
+function render(){
+  const rows=ITEMS.filter(hit);
+  $('#info').textContent=`${ITEMS.length}件中 ${rows.length}件`;
+  $('#list').innerHTML=rows.length?rows.map(d=>{
+    const open=F.open===d.name;
+    return `<div class="card${open?' open':''}" id="c-${ITEMS.indexOf(d)}">
+<button class="head" data-n="${esc(d.name)}" aria-expanded="${open}"><span class="e">${d.ic}</span><span class="t"><span class="n">${esc(d.name)}</span><span class="o">${esc(d.one)}</span></span><span class="c">›</span></button>
+<div class="tags"><span class="tag">${esc(catName[d.cat])}</span><span class="tag">${KINDS[d.kind]}</span><span class="tag">${esc(d.money)}</span>${isNew(d)?'<span class="tag new">新着</span>':''}</div>
+<div class="body"><h3>どんな工夫か</h3><p>${esc(d.how)}</p>
+<h3 style="--dot:var(--good)">使われている例</h3><ul>${d.tricks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="--dot:var(--bad)">気をつける点</h3><ul>${d.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="--dot:var(--tip)">自分のツールで試すなら</h3><p>${esc(d.take)}</p></div></div>`}).join(''):'<div class="none">見つかりませんでした</div>';
+}
+/* ---------- 操作 ---------- */
+let comp=false;
+$('#q').addEventListener('compositionstart',()=>comp=true);
+$('#q').addEventListener('compositionend',()=>{comp=false;F.q=$('#q').value.trim();render()});
+$('#q').addEventListener('input',()=>{if(comp)return;F.q=$('#q').value.trim();render()});
+['#fc','#fk','#fm'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='new')F.new=!F.new;else F[b.dataset.k]=b.dataset.v;filters();render()});
+$('#list').onclick=e=>{const b=e.target.closest('.head');if(!b)return;const n=b.dataset.n;F.open=F.open===n?'':n;history.replaceState(null,'',F.open?'#'+encodeURIComponent(n):location.pathname+location.search);render()};
+const h0=decodeURIComponent(location.hash.slice(1));if(ITEMS.some(d=>d.name===h0))F.open=h0;
+filters();render();
+if(F.open){const i=ITEMS.findIndex(d=>d.name===F.open);const c=$('#c-'+i);if(c)c.scrollIntoView({block:'start'})}
+})();
+</script>
+</body>
+</html>

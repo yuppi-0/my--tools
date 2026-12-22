@@ -34,6 +34,9 @@ h1{font-size:20px;margin:0 0 4px}
 .it .n{flex:1;font-size:15px}
 .it .a{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .none{font-size:13px;color:var(--sub)}
+.note{background:var(--bg);border-radius:9px;padding:8px 12px;margin-bottom:10px;font-size:13px}
+.note small{display:block;color:var(--sub);font-size:11px}
+.new{font-size:10px;background:var(--accent);color:var(--on);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .q{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:10px}
 .nav{display:flex;gap:6px;margin-bottom:10px}
@@ -108,6 +111,12 @@ const RAW=`北海道|道央,道南,道北,道東|夕張メロン/0,じゃがい�
 鹿児島県|鹿児島,薩摩,大隅,離島|黒豚/0,焼酎/1,さつまいも/2|白くま/0,さつま揚げ/0,鶏飯/3|桜島/0,指宿の砂むし温泉/1,屋久島/3|知覧の武家屋敷/1,天文館/0,出水の武家屋敷/1
 沖縄県|本島北部,本島中南部,宮古,八重山|泡盛/1,紅いも/1,黒糖/3|ソーキそば/1,ゴーヤーチャンプルー/1,石垣牛/3|美ら海水族館/0,首里城/1,与那覇前浜ビーチ/2|備瀬のフクギ並木/0,国際通り/1,竹富島の赤瓦/3`;
 const P=RAW.split("\n").map((l,i)=>{const f=l.split("|");return{name:f[0],areas:f[1].split(","),cats:f.slice(2).map(s=>s.split(",").map(x=>{const[n,a]=x.split("/");return{n,a:+a}})),reg:REG.findIndex(r=>i<r[2]),pos:POS[i]}});
+// 県ごとのひとこと解説（県名: [解説, 追加日]）。毎朝1県ずつ足す。
+const NOTE={
+"北海道":["広い大地と冷涼な気候で、じゃがいもや乳製品、海産物が育つ。道内でも道央・道南・道北・道東で食べ物や景色が大きく違うので、地域ごとに見ると楽しい。","2026-12-22"],
+"京都府":["長く都だった歴史から、寺社と町家、西陣織などの伝統工芸が今も暮らしの近くにある。京都市の中心と、丹後や南丹など周辺では、景色も食も違う。","2026-12-22"],
+"沖縄県":["独自の琉球の歴史と、亜熱帯の気候が、食べ物や言葉、街並みに色濃く出ている。本島と宮古・八重山の島々でも、雰囲気がずいぶん違う。","2026-12-22"]
+};
 const $=s=>document.querySelector(s);
 let cur=-1,area=-1,cat=0;
 $("#legend").innerHTML=REG.map(r=>`<span style="background:${r[1]}">${r[0]}</span>`).join("");
@@ -120,6 +129,7 @@ function render(){
   const items=p.cats[cat].filter(x=>area<0||x.a===area);
   $("#detail").innerHTML=`<div class="nav"><button data-m="-1">← ${P[(cur+n-1)%n].name}</button><button data-m="map">↑ 地図</button><button data-m="1">${P[(cur+1)%n].name} →</button></div>
   <div class="ph"><b>${p.name}</b><small>${REG[p.reg][0]}</small></div>
+  ${NOTE[p.name]?`<div class="note">${NOTE[p.name][0]}${(Date.now()-new Date(NOTE[p.name][1]))<8*864e5?'<span class="new">新着</span>':''}<small>${NOTE[p.name][1]}に追加</small></div>`:''}
   <div class="chips">${["すべて",...p.areas].map((a,i)=>`<button data-a="${i-1}" class="${area===i-1?"on":""}">${a}</button>`).join("")}</div>
   <div class="tabs">${CAT.map((c,i)=>`<button data-c="${i}" class="${cat===i?"on":""}">${c[1]} ${c[0]}</button>`).join("")}</div>
   <div class="list">${items.length?items.map(x=>`<div class="it"><span class="e">${CAT[cat][1]}</span><span class="n">${x.n}</span><span class="a">${p.areas[x.a]}</span></div>`).join(""):`<div class="none">この地域の${CAT[cat][0]}はまだありません</div>`}</div>`;
