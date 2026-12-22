@@ -1,0 +1,380 @@
+[
+ {
+  "id": "setlog",
+  "cat": "hot",
+  "icon": "🎥",
+  "name": "setlog",
+  "one": "親しい友だちと日常を短い動画で送り合う",
+  "tags": [
+   "SNS",
+   "2026上半期1位"
+  ],
+  "good": [
+   "見せる相手が親しい人だけなので、加工せず気軽に撮れる",
+   "App Storeの「文化的インパクト」に選ばれた",
+   "家族で使う人も多い"
+  ],
+  "bad": [
+   "友だちが使っていないと楽しめない",
+   "毎日撮るのが負担になることもある"
+  ],
+  "take": "「撮る→送る」まで迷わない最短の流れ。ツールでも、一番よく使う操作を1手で届くところに置く。",
+  "src": [
+   [
+    "上半期バズったアプリ",
+    "https://news.allabout.co.jp/articles/o/122575/"
+   ],
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "chatgpt",
+  "cat": "hot",
+  "icon": "💬",
+  "name": "ChatGPT",
+  "one": "聞けば答える、何でも相談できるAI",
+  "tags": [
+   "AI",
+   "DL数1位"
+  ],
+  "good": [
+   "入力欄1つで、調べもの・文章・相談まで何でもできる",
+   "2026年も無料アプリのダウンロード数で1位"
+  ],
+  "bad": [
+   "機能が増え続け、どこに何があるか分かりにくい",
+   "答えが正しいかは自分で確かめる必要がある"
+  ],
+  "take": "最初の画面は入力欄1つだけ。機能が多くても、入口は1つに絞ると迷わない。",
+  "src": [
+   [
+    "上半期バズったアプリ",
+    "https://news.allabout.co.jp/articles/o/122575/"
+   ],
+   [
+    "2026年の人気アプリ",
+    "https://root-nation.com/en/news-en/it-news-en/en-apple-most-downloaded-free-iphone-app/"
+   ]
+  ]
+ },
+ {
+  "id": "notboring",
+  "cat": "hot",
+  "icon": "📸",
+  "name": "(Not Boring) Camera",
+  "one": "触って楽しい、遊び心のあるカメラ",
+  "tags": [
+   "カメラ",
+   "iPhone年間大賞"
+  ],
+  "good": [
+   "ボタンやダイヤルの手応えがあり、撮るだけで楽しい",
+   "Siriで撮影やタイマーを頼める"
+  ],
+  "bad": [
+   "標準カメラより操作を覚える必要がある",
+   "一部の機能は有料"
+  ],
+  "take": "押したときの小さな動きや音で「押せた」が分かる。保存ボタンにも手応えを付けると気持ちいい。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "bevel",
+  "cat": "hot",
+  "icon": "⌚",
+  "name": "Bevel",
+  "one": "健康の数字を「次にやること」に変える",
+  "tags": [
+   "健康",
+   "Watch年間大賞"
+  ],
+  "good": [
+   "睡眠や運動の数字を、今日どうするかの提案にしてくれる",
+   "手首の小さな画面でもグラフを読まずに済む"
+  ],
+  "bad": [
+   "詳しい分析は有料",
+   "提案の理由が見えにくいときがある"
+  ],
+  "take": "数字を並べるだけで終わらせず「だから次はこれ」を1行で出す。ダッシュボードの一番上に置きたい。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.digitaltrends.com/phones/apples-2026-app-store-awards-go-beyond-the-usual-picks-spotlighting-games-and-apps-with-a-deeper-purpose/"
+   ]
+  ]
+ },
+ {
+  "id": "hearing",
+  "cat": "hot",
+  "icon": "🦻",
+  "name": "Hearing Buddy",
+  "one": "会話をその場で字幕にする",
+  "tags": [
+   "字幕",
+   "文化的インパクト"
+  ],
+  "good": [
+   "耳が聞こえにくい人の会話を助ける",
+   "字幕づくりを端末の中だけで行い、音声を外に出さない"
+  ],
+  "bad": [
+   "周りがうるさいと字幕がずれやすい（音声認識全般の弱点）"
+  ],
+  "take": "大事なデータは外に送らない。ファイルだけで完結させる自分のルールと同じ考え方。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "mockup",
+  "cat": "hot",
+  "icon": "✏️",
+  "name": "Mockup",
+  "one": "アプリやサイトの画面を手書きで描く",
+  "tags": [
+   "デザイン",
+   "iPad年間大賞"
+  ],
+  "good": [
+   "デザインの経験がなくても、画面の下書きが描ける",
+   "部品を並べるだけで形になる"
+  ],
+  "bad": [
+   "iPad向けなので、iPhoneだけの人は使いにくい"
+  ],
+  "take": "作る前に画面を手で描いてみる。新しいツールの「画面の型」を決めるときに使える。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "things",
+  "cat": "handy",
+  "icon": "✅",
+  "name": "Things 3",
+  "one": "すっきりした、やることリスト",
+  "tags": [
+   "ToDo",
+   "Mac年間大賞"
+  ],
+  "good": [
+   "余白が広く、長いリストでも疲れない",
+   "「今日」「予定」に分かれていて、今やることだけ見られる"
+  ],
+  "bad": [
+   "ほかの人と共有できない",
+   "Mac・iPhone・iPadで別々に買う必要がある"
+  ],
+  "take": "全部を見せず「今日」だけに絞った画面を最初に出す。量が多いツールほど効く。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "letterboxd",
+  "cat": "handy",
+  "icon": "🎬",
+  "name": "Letterboxd",
+  "one": "観た映画を記録して感想を読み合う",
+  "tags": [
+   "記録",
+   "TV年間大賞"
+  ],
+  "good": [
+   "観た映画が日記のように残る",
+   "ほかの人の短い感想が読めて、次に観る作品を選びやすい"
+  ],
+  "bad": [
+   "日本の作品は情報や感想が少なめ",
+   "英語の感想が多い"
+  ],
+  "take": "記録が溜まると、振り返りが楽しくなる。振り返りシートの「1年の記録」にも通じる。",
+  "src": [
+   [
+    "App Store Awards",
+    "https://www.tapsmart.com/news/app-store-awards-2026-best-iphone-ipad-mac-apps-games/"
+   ]
+  ]
+ },
+ {
+  "id": "duolingo",
+  "cat": "handy",
+  "icon": "🦉",
+  "name": "Duolingo",
+  "one": "ゲーム感覚で毎日少しずつ語学",
+  "tags": [
+   "学習",
+   "定番"
+  ],
+  "good": [
+   "連続日数の記録で、毎日続けたくなる",
+   "1回数分で終わるので、すき間時間に向いている"
+  ],
+  "bad": [
+   "通知が多いと感じる人もいる",
+   "続けること自体が目的になりやすい"
+  ],
+  "take": "連続日数のような「続いている印」を出すと、また開きたくなる。",
+  "src": []
+ },
+ {
+  "id": "notion",
+  "cat": "handy",
+  "icon": "🗒️",
+  "name": "Notion",
+  "one": "メモ・表・資料を1か所にまとめる",
+  "tags": [
+   "メモ",
+   "定番"
+  ],
+  "good": [
+   "「/」を打つだけで、表や見出しなど何でも入れられる",
+   "ページを入れ子にして整理できる"
+  ],
+  "bad": [
+   "自由すぎて、最初の白紙で迷う",
+   "ページが大きいと重くなる"
+  ],
+  "take": "白紙で迷わせないよう、最初から記入例や型を入れておく。自分のルールの「記入例」と同じ。",
+  "src": []
+ },
+ {
+  "id": "linear",
+  "cat": "handy",
+  "icon": "⚡",
+  "name": "Linear",
+  "one": "仕事の課題をすばやく管理する",
+  "tags": [
+   "仕事",
+   "定番"
+  ],
+  "good": [
+   "画面の切り替えがとても速い",
+   "キーボードだけで、ほとんどの操作ができる"
+  ],
+  "bad": [
+   "チーム向けなので、個人で使う場面は少ない",
+   "英語のみ"
+  ],
+  "take": "Ctrl+Kで「何でも探して実行する窓」を出す。部品が増えたツールにあると便利。",
+  "src": []
+ },
+ {
+  "id": "moonlitt",
+  "cat": "ui",
+  "icon": "🌙",
+  "name": "Moonlitt",
+  "one": "月の満ち欠けを調べる",
+  "tags": [
+   "操作",
+   "デザイン賞"
+  ],
+  "good": [
+   "画面がシンプルで、最初の使い方の説明も短い",
+   "iPhoneの新しい透明感のある見た目を上手に使っている"
+  ],
+  "bad": [
+   "できることが少ないので、すぐ飽きる人もいる"
+  ],
+  "take": "できることを絞ると、説明も短くなる。最初の「使い方」は2行で済む作りを目指す。",
+  "src": [
+   [
+    "Apple Design Awards",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  ]
+ },
+ {
+  "id": "tideguide",
+  "cat": "ui",
+  "icon": "🌊",
+  "name": "Tide Guide",
+  "one": "潮の満ち引きをグラフで見る",
+  "tags": [
+   "グラフ",
+   "デザイン賞"
+  ],
+  "good": [
+   "画面いっぱいのグラフが、なめらかに動く",
+   "空の色に合わせて画面の色が変わる"
+  ],
+  "bad": [
+   "見た目に凝っている分、数字だけ知りたいときは遠回り"
+  ],
+  "take": "グラフは画面の幅いっぱいに使う。色は時間や状態の意味に合わせると、見ただけで伝わる。",
+  "src": [
+   [
+    "Apple Design Awards",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  ]
+ },
+ {
+  "id": "guitarwiz",
+  "cat": "ui",
+  "icon": "🎸",
+  "name": "Guitar Wiz",
+  "one": "声の案内でギターを覚える",
+  "tags": [
+   "使いやすさ",
+   "デザイン賞"
+  ],
+  "good": [
+   "音の高さや指の置き方を声で教えてくれる",
+   "文字の大きさ・濃さの設定に合わせ、色だけに頼らない"
+  ],
+  "bad": [
+   "ギター以外には使えない"
+  ],
+  "take": "色だけで区別しない。良い／悪いの色に、文字や数字も並べる（自分のルールD7と同じ）。",
+  "src": [
+   [
+    "Apple Design Awards",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  ]
+ },
+ {
+  "id": "grug",
+  "cat": "ui",
+  "icon": "🪨",
+  "name": "grug",
+  "one": "原始人のうなり声で、毎日ひと言",
+  "tags": [
+   "遊び心",
+   "デザイン賞"
+  ],
+  "good": [
+   "くすっと笑える演出で、毎日開くのが楽しみになる",
+   "1日1回、短く終わる"
+  ],
+  "bad": [
+   "日本語には向かないネタもある"
+  ],
+  "take": "役に立つだけでなく、ちょっと笑える一言を入れる。プレゼント券のような贈り物系ツールで効く。",
+  "src": [
+   [
+    "Apple Design Awards",
+    "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+   ]
+  ]
+ }
+]
