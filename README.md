@@ -5,6 +5,9 @@
 | フォルダ | 中身 |
 |---|---|
 | [trend-zukan](trend-zukan/) | トレンド図鑑。2015年からの流行を、技術・アプリ・言葉・ヒット・エンタメ・暮らしで見る。毎朝Claudeが3件書き足す。 [開く](https://yuppi-0.github.io/my--tools/trend-zukan/) |
+| [chiiki](chiiki/) | 地域いいところ集。都道府県をタッチすると、名産・名物・観光地・街並みが出る。 |
+| [jirei-matome](jirei-matome/) | サービス事例まとめ集。アプリ・Webサービス・実店舗30件を、仕組みと工夫で読む。 |
+| [app-zukan](app-zukan/) | アプリとUIの図鑑。App Storeのランキングと注目アプリの「いい所・まねしたい点」。`build/` から作る。 |
 
 ## 決まりごと
 

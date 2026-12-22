@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サービス事例まとめ集 ver1</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#222;--sub:#667;--line:#e3e6ea;--accent:#2a8bd8;--sel:rgba(42,139,216,.16);--on:#fff;--good:#2e9d5b;--bad:#d9822b;--tip:#7b5cd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
+h1{font-size:20px;margin:0 0 4px}
+.lead{font-size:12px;color:var(--sub);margin:0 0 12px}
+.q{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:8px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;align-items:center}
+.row b{flex:none;font-size:11px;color:var(--sub);width:3.2em}
+.row button{flex:none;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:4px 10px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.row button.on{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:600}
+.count{font-size:12px;color:var(--sub);margin:6px 0}
+.list{display:grid;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px;cursor:pointer}
+.head .e{font-size:24px;flex:none}
+.head .t{flex:1;min-width:0}
+.head .n{font-size:15px;font-weight:700;display:block}
+.head .o{font-size:12px;color:var(--sub);display:block}
+.head .c{flex:none;color:var(--sub);transition:transform .15s}
+.card.open .head .c{transform:rotate(90deg)}
+.tags{display:flex;gap:4px;padding:0 12px 10px 46px;flex-wrap:wrap}
+.tag{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.body{display:none;padding:0 12px 12px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.body h3{font-size:12px;margin:12px 0 4px;display:flex;align-items:center;gap:6px}
+.body h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--accent))}
+.body p,.body ul{margin:0;font-size:13px}
+.body ul{padding-left:18px}
+.none{text-align:center;color:var(--sub);padding:24px 0;font-size:13px}
+.foot{margin-top:24px;font-size:12px;color:var(--sub)}
+.foot h2{font-size:13px;color:var(--ink);margin:0 0 6px}
+.foot dt{font-weight:700;color:var(--ink)}
+.foot dd{margin:0 0 6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{.q,.row{display:none}.body{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>サービス事例まとめ集</h1>
+<p class="lead">アプリ、Webサービス、実店舗の事例を、仕組みと工夫で読む。<span id="count"></span></p>
+<input class="q" id="q" type="search" placeholder="さがす（例：定額、評価、無料）" aria-label="事例を検索">
+<div class="row" id="fc"></div>
+<div class="row" id="fk"></div>
+<div class="row" id="fm"></div>
+<div class="count" id="info"></div>
+<div class="list" id="list"></div>
+<div class="foot">
+<h2>用語と定義</h2>
+<dl>
+<dt>お金の流れ</dt><dd>そのサービスが、主に誰から、どんな形でお金を得ているか。</dd>
+<dt>定額・会費・手数料・販売・広告・寄付・前払い・無料+課金・高価格</dt><dd>お金の流れの分け方。「無料+課金」は、基本は無料で、一部だけ有料のもの。</dd>
+<dt>工夫</dt><dd>なぜ使われ続けるのかを説明できる、設計上の特徴。</dd>
+</dl>
+<p>内容は、広く知られている情報をもとにまとめた読み物。数字や時期は載せず、最新の情報は各公式を見る。</p>
+<p>データ更新日：2026年12月22日</p>
+</div>
+</div>
+<script>
+(function(){'use strict';
+/* ---------- データ ---------- */
+const ITEMS=[{"ic": "🎬", "name": "Netflix", "kind": "a", "money": "定額", "one": "月額で見放題の動画配信", "how": "月額の会費が収入。作品が多いほど解約されにくく、自社制作の作品にも投資する", "tricks": ["同じ作品でも、人ごとに表紙の画像を出し分けると言われる", "ドラマを一気に公開し、続けて見たくなる流れを作った", "見たい作品を探す時間を減らすおすすめ画面"], "bad": ["見たい作品が尽きると解約されやすい", "値上げで離れる人もいる"], "take": "「選ぶ手間」を減らすことが、続けてもらう力になる", "cat": "sub"}, {"ic": "🎧", "name": "Spotify", "kind": "a", "money": "無料+課金", "one": "無料でも聴ける音楽配信", "how": "無料版は広告つき、有料版は広告なし・好きな曲を選べる。無料で入り口を広げ、有料へ移す", "tricks": ["週ごとに入れ替わるおすすめリストで、聴く習慣を作る", "年末に「今年の聴いた曲」をまとめて見せ、みんなが共有して広まる", "友だちと共有できる再生リスト"], "bad": ["無料と有料の差が小さいと課金されない", "アーティストへの分配が議論になる"], "take": "成果を本人にまとめて見せると、自然に人へ広まる", "cat": "sub"}, {"ic": "🎨", "name": "Adobe Creative Cloud", "kind": "w", "money": "定額", "one": "買い切りから月額へ切り替えたデザイン道具", "how": "2010年代前半に、高額な買い切りから月額払いへ移った。入りやすい価格にして、更新も絶えず届ける", "tricks": ["道具の更新が常に届くので、古い版が残りにくい", "使える道具を組み合わせて契約できる", "学生や教育向けの割引"], "bad": ["やめると使えなくなる不安がある", "長く使うと総額が大きくなる"], "take": "価格の形を変えるだけで、客層と更新の流れが変わる", "cat": "sub"}, {"ic": "🛒", "name": "コストコ", "kind": "s", "money": "会費", "one": "年会費を払う会員制の大型倉庫店", "how": "会員の年会費が大きな収入と言われる。商品の利益を薄くして、会員でいる価値を高める", "tricks": ["商品を絞り、大きな単位でまとめ売りして、運営を軽くする", "店の定番ブランドの品質と価格", "フードコートの低価格が来店のきっかけになる"], "bad": ["会員にならないと買えない", "大きな単位で、使い切れないことがある"], "take": "「入るための壁」が、通う人の満足を高めることもある", "cat": "sub"}, {"ic": "📦", "name": "Amazonプライム", "kind": "w", "money": "会費", "one": "配送、動画、音楽などがまとまった会員", "how": "年会費または月額の会費で、送料無料や動画などが付く。使うほど他で買わなくなり、囲い込む", "tricks": ["配送の速さが、買う回数を増やす", "動画や音楽が付き、1つ解約しにくくなる", "注文が簡単で迷わない"], "bad": ["特典が多すぎて、全部は使いこなせない", "値上げで見直す人もいる"], "take": "1つの会費に複数の価値を束ねると、やめにくくなる", "cat": "sub"}, {"ic": "🧢", "name": "メルカリ", "kind": "a", "money": "手数料", "one": "スマホで売り買いできるフリマ", "how": "売れたときの販売手数料が収入。出品が簡単で、買う人と売る人の両方が増えた", "tricks": ["写真と数回の操作で出品できる", "代金をいったん預かり、受け取り後に払うので安心", "相手に住所を知られず送れる配送"], "bad": ["相場より高い出品や、規約違反の取引が起きる", "手数料で手取りが減る"], "take": "「出すのが面倒」を消すと、出品する人が一気に増える", "cat": "share"}, {"ic": "🏠", "name": "Airbnb", "kind": "w", "money": "手数料", "one": "空き部屋や家を貸し借りする場", "how": "宿泊が決まったときに、貸す人と借りる人から手数料を取る。部屋を持たずに宿を増やせる", "tricks": ["貸す人と泊まる人が互いに評価し、信頼を作る", "物件の写真撮影を支援して、見栄えをそろえる", "万一のための補償を用意"], "bad": ["地域によっては規制や近隣トラブルがある", "宿の質が物件ごとにばらつく"], "take": "「信頼のしくみ」があれば、知らない人同士でも貸し借りできる", "cat": "share"}, {"ic": "🚕", "name": "Uber", "kind": "a", "money": "手数料", "one": "アプリで車を呼ぶ配車サービス", "how": "乗車ごとに手数料を取る。呼ぶ人と運転する人の両方が増えるほど便利になる", "tricks": ["乗る前に、待ち時間と料金が分かる", "乗った後に、運転手と利用者が互いに評価する", "混雑時は料金が上がり、車の数が集まりやすい"], "bad": ["料金が変わる不透明さ", "運転手の働き方が議論になる"], "take": "行き先や料金を前もって見せるだけで、不安が減る", "cat": "share"}, {"ic": "📚", "name": "Wikipedia", "kind": "w", "money": "寄付", "one": "みんなで書く、広告なしの百科事典", "how": "非営利の団体が運営し、寄付で成り立つ。広告を載せず、誰でも読める", "tricks": ["誰でも書き直せ、履歴がすべて残る", "出典を求める決まりで、内容の質を保つ", "多くの言語でつながる"], "bad": ["寄付に頼るので、お金の見通しが不安定", "編集する人が偏りやすい"], "take": "「お金を取らない」と決めて、信頼を集める道もある", "cat": "share"}, {"ic": "🎤", "name": "ココナラ", "kind": "w", "money": "手数料", "one": "得意なことを売り買いする場", "how": "売れたときの手数料が収入。似顔絵や相談など、小さな仕事を気軽に売れる", "tricks": ["仕事を小さな商品として並べ、値段を決めて売れる", "買った後の評価が次の売上につながる", "代金をいったん預かる仕組みが安心を作る"], "bad": ["品質に差が出る", "人気の出品者に偏りやすい"], "take": "「小さく切って売る」と、買う側の最初の一歩が軽くなる", "cat": "share"}, {"ic": "📱", "name": "PayPay", "kind": "a", "money": "手数料", "one": "スマホのQRコードで払う決済", "how": "店からの手数料などが収入。大きな還元キャンペーンで、一気に使う人と店を増やした", "tricks": ["使える店が増えるほど使う人も増える循環を、還元で一気に作った", "QRを出すだけで払える手軽さ", "残高や履歴をアプリで見られる"], "bad": ["還元が終わると使う人が減ることがある", "使える店の差が残る"], "take": "最初の一押しに、大きな還元を使う手がある", "cat": "pay"}, {"ic": "🚃", "name": "Suica", "kind": "s", "money": "前払い", "one": "タッチで通れる交通系ICカード", "how": "先にお金をチャージする前払い。改札で止まらずに通れる速さが、使いやすさの中心", "tricks": ["かざすだけで、改札を速く通れる", "買い物にも使える電子マネーに広がった", "スマホにも入れられる"], "bad": ["チャージ式なので、残高の管理が必要", "地域ごとの違いが残る"], "take": "「待たない」ことが、毎日使う習慣になる", "cat": "pay"}, {"ic": "💳", "name": "Stripe", "kind": "w", "money": "手数料", "one": "ネットで払いを受け付ける開発者向けの道具", "how": "決済ごとの手数料が収入。短いコードで導入でき、開発者に選ばれる", "tricks": ["使い方の説明が分かりやすく、試すハードルが低い", "小さな事業から大企業まで同じ仕組みで使える", "面倒な決済の細部を隠してくれる"], "bad": ["手数料が積み重なる", "他社に乗り換えにくくなる"], "take": "「面倒な部分を肩代わりする」ことは、強い価値になる", "cat": "pay"}, {"ic": "🌱", "name": "Kickstarter", "kind": "w", "money": "手数料", "one": "作りたいものに資金を集める場", "how": "目標に届いたときだけ、集まった金額から手数料を取る。集まらなければ集金されない", "tricks": ["目標金額に届いたときだけ集金するので、支援する人が安心"], "bad": ["届けるまでに時間がかかり、遅れることもある", "応援の気持ちと、買い物の境が曖昧"], "take": "「届かなければ無かったことに」にすると、挑戦も支援もしやすい", "cat": "pay"}, {"ic": "📒", "name": "マネーフォワード ME", "kind": "a", "money": "無料+課金", "one": "口座とつないで自動で記録する家計簿", "how": "基本は無料で、詳しい機能が有料。入力の手間を、口座との連携で減らした", "tricks": ["銀行やカードとつなぐと、自動で記録される", "分類もおまかせできる", "続けるための手間を最小限にした"], "bad": ["つなぐ口座の情報に不安を持つ人もいる", "有料の機能の差が分かりにくい"], "take": "続かない原因の「入力の手間」を、まるごと自動にする", "cat": "pay"}, {"ic": "🐧", "name": "ドン・キホーテ", "kind": "s", "money": "販売", "one": "商品を高く積む、迷路のような店", "how": "商品の利益で成り立つ。売り場の担当者に仕入れと値づけを任せ、店ごとに個性を出す", "tricks": ["商品を高く積み、探す楽しさを作った(圧縮陳列)", "担当者が自分の判断で仕入れ、手書きの案内も使う", "夜遅くまで開き、ついで買いを誘う"], "bad": ["店が散らかって見える", "店ごとに差が出る"], "take": "現場に任せると、店ごとの強みが育つ", "cat": "shop"}, {"ic": "👕", "name": "ユニクロ", "kind": "s", "money": "販売", "one": "服を企画から販売まで自社で行う", "how": "企画、製造、販売を自社で行い、同じ商品を大量に売る。売れる定番を絞って磨く", "tricks": ["素材を企業と一緒に開発する(例：保温する下着)", "定番を絞り、毎年少しずつ改良", "店に商品が分かりやすく並ぶ"], "bad": ["流行を追う服とは相性が悪い", "価格だけでなく品質も問われる"], "take": "定番を磨き続けると、「選ぶ手間」を減らせる", "cat": "shop"}, {"ic": "📓", "name": "無印良品", "kind": "s", "money": "販売", "one": "飾らず、ちょうどいい生活用品", "how": "「わけあって、安い」から始まった。素材や工程を見直し、飾りやロゴを減らした", "tricks": ["ロゴを付けず、素材と形で選んでもらう", "暮らしの商品を広く並べ、まとめて買える", "店の空間で、暮らし方も見せる"], "bad": ["商品が増え、売り場が広がりすぎることもある", "好みが合わない人もいる"], "take": "「足さない」ことで、ブランドになる", "cat": "shop"}, {"ic": "💴", "name": "ダイソー", "kind": "s", "money": "販売", "one": "ほとんどの商品が100円の店", "how": "100円という価格を基準に、大量の仕入れと小さな工夫で利益を出す。売り場が広く、探す楽しさもある", "tricks": ["100円に収めるため、素材や大きさを工夫する", "新しい商品が次々に並ぶ", "迷わず買える価格"], "bad": ["品質に差がある", "大量に買うと割高になることも"], "take": "価格を固定すると、買う人の迷いが減る", "cat": "shop"}, {"ic": "☕", "name": "スターバックス", "kind": "s", "money": "販売", "one": "家でも職場でもない「第3の場所」", "how": "コーヒーを売るだけでなく、居心地のよい空間を売る。店員との会話や、座れる席も価値になる", "tricks": ["席、照明、音楽まで含めて居心地を作る", "名前を呼ぶなど、1対1の接客を大事にする", "注文の細かな選び方が好みを生む"], "bad": ["混む時間は居心地が下がる", "値段が高いと感じる人もいる"], "take": "「商品」だけでなく「過ごす時間」を売ることもできる", "cat": "shop"}, {"ic": "🦉", "name": "Duolingo", "kind": "a", "money": "無料+課金", "one": "ゲーム感覚で続ける語学学習", "how": "基本は無料で、広告なしなどが有料。毎日続ける動機づけが工夫の中心", "tricks": ["連続した日数を数え、途切れさせたくない気持ちを作る", "短いレッスンで気軽に続けられる", "通知とキャラクターで毎日の習慣にする"], "bad": ["通知が多いと感じる人もいる", "会話の実力は別に練習が要る"], "take": "習慣は「短く」「毎日」「途切れを惜しむ」で作る", "cat": "learn"}, {"ic": "🎓", "name": "スタディサプリ", "kind": "a", "money": "定額", "one": "月額で見放題の授業動画", "how": "月額の会費が収入。授業動画を広く見られ、通塾の費用と比べて低い", "tricks": ["人気講師の授業を、場所を選ばず見られる", "短い動画に区切り、少しずつ進められる", "学年や目的ごとに講座がそろう"], "bad": ["1人で続ける力が必要", "質問のしやすさは別"], "take": "「良い授業」を、安く広く届けられる", "cat": "learn"}, {"ic": "🏫", "name": "Khan Academy", "kind": "w", "money": "寄付", "one": "無料で学べる、非営利の学習サイト", "how": "寄付で運営され、誰でも無料で使える。短い解説動画と練習問題が中心", "tricks": ["短い動画と、すぐ解ける練習問題を組み合わせる", "間違えた所を戻って確認できる", "無料で、誰でも続けられる"], "bad": ["寄付に頼るので、収入が安定しにくい", "言語や内容の範囲に限りがある"], "take": "「無料」を貫くことで、学ぶ入り口が広がる", "cat": "learn"}, {"ic": "💪", "name": "ライザップ", "kind": "s", "money": "高価格", "one": "結果を約束する個別トレーニング", "how": "食事とトレーニングを一対一で指導し、短期の結果を見せる。価格を高くして、本気の人に絞る", "tricks": ["食事の管理まで一緒に行う", "写真など「前後の変化」で効果を実感させる", "担当者がつき、続けやすい"], "bad": ["価格が高い", "終わった後の維持が難しい"], "take": "「結果」を売りにすると、価格が高くても選ばれる", "cat": "learn"}, {"ic": "🧱", "name": "Notion", "kind": "a", "money": "無料+課金", "one": "文書や表を自由に組める道具", "how": "個人向けは無料で、チーム向けが有料。部品を組み替えて、自分の用途に合わせられる", "tricks": ["文章、表、予定を同じ場所で組み合わせる", "テンプレートをみんなが共有する", "小さく始めて、あとから広げられる"], "bad": ["自由すぎて、最初は何から作るか迷う", "動作が重くなることもある"], "take": "道具を「完成品」にせず、組める部品にすると広がる", "cat": "learn"}, {"ic": "📍", "name": "ポケモンGO", "kind": "a", "money": "無料+課金", "one": "歩いて集める、位置情報のゲーム", "how": "基本は無料で、アイテムなどが有料。現実の場所と結びつけて、外へ出る理由を作った", "tricks": ["実際の場所や歩く距離がゲームに関わる", "他の人と同じ場所に集まる楽しさ", "イベントで定期的に人が戻る"], "bad": ["歩きながらの操作に注意が要る", "場所によって楽しめる量に差が出る"], "take": "現実の場所と結びつくと、集まる理由が生まれる", "cat": "game"}, {"ic": "🛡️", "name": "フォートナイト", "kind": "a", "money": "無料+課金", "one": "基本無料の対戦ゲーム", "how": "基本は無料で、見た目を変える品が有料。勝ち負けに影響しない課金が中心", "tricks": ["無料で入りやすく、友だちを誘いやすい", "見た目の品を売るので、公平さを保てる", "ゲーム内のイベントで、人が集まる場になる"], "bad": ["小さな課金が積み重なりやすい", "時間を取られやすい"], "take": "「勝ちやすさ」を売らないことで、遊びの公平さを守れる", "cat": "game"}, {"ic": "⛏️", "name": "Minecraft", "kind": "a", "money": "販売", "one": "ブロックで自由に作る箱庭ゲーム", "how": "買い切りの販売が中心。決まった目的を置かず、遊び方を遊ぶ人に任せる", "tricks": ["目的を決めず、作ること自体を楽しめる", "みんなの作った世界や追加機能が広がる", "子どもから大人まで使える"], "bad": ["何をしたらいいか迷う人もいる", "自由な分、飽きる人もいる"], "take": "「何をするか」を任せると、遊び方が増える", "cat": "game"}, {"ic": "🎰", "name": "カプセルトイ", "kind": "s", "money": "販売", "one": "小さな額で、何が出るかを楽しむ", "how": "1回の金額が小さく、気軽に回せる。出るものが分からない楽しさが、また回したくなる気持ちを作る", "tricks": ["専門の売り場が増え、集める楽しさが広がる", "小さな商品でも、作り込みで話題になる", "全種類そろえたくなる"], "bad": ["欲しいものが出るとは限らない", "つい回しすぎる"], "take": "「小さな額」と「分からない楽しみ」は、続けたくなる力になる", "cat": "game"}, {"ic": "🎵", "name": "TikTok", "kind": "a", "money": "広告", "one": "短い縦の動画を見つける場", "how": "主に広告が収入。見る人の好みに合わせたおすすめが中心で、見る時間が長くなる", "tricks": ["フォローしていなくても、好みに近い動画が流れる", "短い動画に、音楽を重ねて真似しやすい", "誰でも作った動画が見つかるチャンスがある"], "bad": ["つい長く見てしまう", "おすすめが偏る"], "take": "「見つけてもらえる」仕組みが、作る人を増やす", "cat": "game"}];
+const CATS=[{"id": "sub", "name": "定額・会員"}, {"id": "share", "name": "シェア・つなぐ"}, {"id": "pay", "name": "お金・決済"}, {"id": "shop", "name": "店・小売"}, {"id": "learn", "name": "学び・道具"}, {"id": "game", "name": "ゲーム・遊び"}];
+const KINDS={a:'アプリ',w:'Webサービス',s:'実店舗・ビジネス',b:'その他'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONEYS=[...new Set(ITEMS.map(d=>d.money))];
+const catName=Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+const F={q:'',cat:'',kind:'',money:'',open:''};
+$('#count').textContent='30件';
+/* ---------- 絞り込み ---------- */
+function chips(id,label,key,opts){
+  $(id).innerHTML=`<b>${label}</b>`+[['','すべて'],...opts].map(o=>`<button data-k="${key}" data-v="${esc(o[0])}" class="${F[key]===o[0]?'on':''}">${esc(o[1])}</button>`).join('');
+}
+function filters(){
+  chips('#fc','分野','cat',CATS.map(c=>[c.id,c.name]));
+  chips('#fk','種類','kind',Object.keys(KINDS).filter(k=>ITEMS.some(d=>d.kind===k)).map(k=>[k,KINDS[k]]));
+  chips('#fm','お金','money',MONEYS.map(m=>[m,m]));
+}
+function hit(d){
+  if(F.cat&&d.cat!==F.cat)return false;
+  if(F.kind&&d.kind!==F.kind)return false;
+  if(F.money&&d.money!==F.money)return false;
+  if(!F.q)return true;
+  return [d.name,d.one,d.how,d.money,...d.tricks,...d.bad,d.take].join(' ').includes(F.q);
+}
+/* ---------- 一覧 ---------- */
+function render(){
+  const rows=ITEMS.filter(hit);
+  $('#info').textContent=`${ITEMS.length}件中 ${rows.length}件`;
+  $('#list').innerHTML=rows.length?rows.map(d=>{
+    const open=F.open===d.name;
+    return `<div class="card${open?' open':''}" id="c-${ITEMS.indexOf(d)}">
+<button class="head" data-n="${esc(d.name)}" aria-expanded="${open}"><span class="e">${d.ic}</span><span class="t"><span class="n">${esc(d.name)}</span><span class="o">${esc(d.one)}</span></span><span class="c">›</span></button>
+<div class="tags"><span class="tag">${esc(catName[d.cat])}</span><span class="tag">${KINDS[d.kind]}</span><span class="tag">${esc(d.money)}</span></div>
+<div class="body"><h3>お金の流れと仕組み</h3><p>${esc(d.how)}</p>
+<h3 style="--dot:var(--good)">面白い工夫</h3><ul>${d.tricks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="--dot:var(--bad)">気になる点</h3><ul>${d.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h3 style="--dot:var(--tip)">持ち帰るヒント</h3><p>${esc(d.take)}</p></div></div>`}).join(''):'<div class="none">見つかりませんでした</div>';
+}
+/* ---------- 操作 ---------- */
+let comp=false;
+$('#q').addEventListener('compositionstart',()=>comp=true);
+$('#q').addEventListener('compositionend',()=>{comp=false;F.q=$('#q').value.trim();render()});
+$('#q').addEventListener('input',()=>{if(comp)return;F.q=$('#q').value.trim();render()});
+['#fc','#fk','#fm'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;F[b.dataset.k]=b.dataset.v;filters();render()});
+$('#list').onclick=e=>{const b=e.target.closest('.head');if(!b)return;const n=b.dataset.n;F.open=F.open===n?'':n;history.replaceState(null,'',F.open?'#'+encodeURIComponent(n):location.pathname+location.search);render()};
+const h0=decodeURIComponent(location.hash.slice(1));if(ITEMS.some(d=>d.name===h0))F.open=h0;
+filters();render();
+if(F.open){const i=ITEMS.findIndex(d=>d.name===F.open);const c=$('#c-'+i);if(c)c.scrollIntoView({block:'start'})}
+})();
+</script>
+</body>
+</html>
