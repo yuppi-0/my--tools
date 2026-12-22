@@ -15,6 +15,16 @@ for f in sorted((HERE / 'data').glob('[0-9]*.json')):
         assert not miss, f'{f.name} {d.get("id")}: {miss} がない'
         assert d['fw'] in FW_NAME, f'{d["id"]}: 分類 {d["fw"]} が不明'
         items.append(d)
+LIM = {'name': 12, 'one': 14, 'what': 45, 'why': 45, 'q': 22}  # 最新日の新着(news)だけ字数を検査（過去分は直さない）
+_nl = max((d['date'] for d in items if d['fw'] == 'news'), default='')
+for d in items:
+    if d['fw'] == 'news' and d['date'] == _nl:
+        for k, n in LIM.items():
+            assert len(d.get(k, '')) <= n, f'{d["id"]}: {k} が{len(d[k])}字（上限{n}）'
+for d in items:
+    if d['fw'] == 'news' and d['date'] == _nl:
+        same = [o['id'] for o in items if o is not d and o['name'] == d['name']]
+        assert not same, f'{d["id"]}: name「{d["name"]}」が {same} と重複'
 ids = [d['id'] for d in items]
 assert len(ids) == len(set(ids)), 'id が重複している'
 
