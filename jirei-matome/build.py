@@ -3,7 +3,7 @@
 import json, pathlib, datetime
 
 HERE = pathlib.Path(__file__).parent
-KEYS = ['ic', 'name', 'kind', 'money', 'one', 'how', 'tricks', 'bad', 'take']
+KEYS = ['ic', 'name', 'kind', 'money', 'one', 'how', 'tricks', 'bad', 'take', 'added']
 
 items, cats = [], []
 for n, line in enumerate((HERE / 'data' / 'cases.txt').read_text(encoding='utf-8').splitlines(), 1):
@@ -12,8 +12,10 @@ for n, line in enumerate((HERE / 'data' / 'cases.txt').read_text(encoding='utf-8
         cats.append({'id': cid, 'name': name})
     elif line and not line.startswith('#'):
         v = line.split('|')
-        assert len(v) == 9 and all(v), f'{n}行目: 項目の数が違うか、空がある'
+        assert len(v) in (9, 10) and all(v), f'{n}行目: 項目の数が違うか、空がある'
         d = dict(zip(KEYS, v), cat=cats[-1]['id'])
+        d.setdefault('added', '')
+        assert not d['added'] or datetime.date.fromisoformat(d['added']), f'{n}行目: 追加日'
         assert d['kind'] in 'awsb' and len(d['kind']) == 1, f'{n}行目: 種類'
         d['tricks'] = d['tricks'].split(';')
         d['bad'] = d['bad'].split(';')
