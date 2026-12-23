@@ -15,7 +15,7 @@
   --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
   --line:#e2dfd6; --line-strong:#cdc9bd;
   --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
-  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#d65a8a; --cat-5:#c9a227; --cat-6:#2f9fb0; --cat-7:#7b6fd6; --cat-8:#b5734a;
+  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#9c566f; --cat-5:#8a7634; --cat-6:#2f9fb0; --cat-7:#7b6fd6; --cat-8:#b5734a;
   --note-bg:#fbf4df; --note-ink:#6b5317;
   --good:#2e8b57; --bad:#c94a3f;
   --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
@@ -126,6 +126,60 @@ button.it:hover{background:var(--sunk)}
   .print-cond{display:block!important}
 }
 .print-cond{display:none;font-size:12px;color:var(--ink-soft)}
+/* ---------- 資料風にそろえる（common/doc_override.css から挿入。直接は直さない） ---------- */
+:root{--bg:#f7f6f2;--surface:#ffffff;--sunk:#eeece6;--ink:#1f1e1b;--ink-soft:#57544c;--ink-faint:#8b877d;--line:#dedbd2;--line-strong:#bdb9ad;--accent:#1f5fa8;--accent-soft:color-mix(in srgb,var(--accent) 10%,var(--surface));--note-bg:#f1efe8;--note-ink:#4a473f;--good:#2e7d50;--bad:#b4472f;
+  --cat-1:#8d6240;--cat-2:#4a7d62;--cat-3:#74649e;--cat-4:#9c566f;--cat-5:#8a7634;--cat-6:#46808c;--cat-7:#66689a;--cat-8:#7e6350}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--surface:#1d1d1a;--sunk:#262622;--ink:#ecebe5;--ink-soft:#b3b0a6;--ink-faint:#7c7970;--line:#32312c;--line-strong:#4a4943;--accent:#7fb0ec;--note-bg:#24231f;--note-ink:#cfcbbd;--good:#6cc08d;--bad:#ee8a72;
+  --cat-1:#7d5736;--cat-2:#436f57;--cat-3:#665790;--cat-4:#8c4d63;--cat-5:#7a692e;--cat-6:#3f717c;--cat-7:#5a5c8b;--cat-8:#6f5646}}
+.seg{background:none;border:1px solid var(--line-strong);border-radius:6px;padding:0;gap:0;overflow:hidden}
+.seg-btn{border-radius:0;min-height:30px;box-shadow:none!important}
+.seg-btn+.seg-btn{border-left:1px solid var(--line-strong)}
+.seg-btn:hover{background:var(--sunk)}
+.seg-btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:700}
+.search,select.qsel,.btn,.more{border-radius:6px;min-height:30px;border-color:var(--line-strong)}
+select.qsel.on{background:var(--surface);border-color:var(--accent);color:var(--accent);font-weight:700}
+.linkbtn{text-decoration:underline;text-underline-offset:3px}
+/* chiiki */
+.legend span{border-radius:2px;padding:1px 6px}
+.map{background:none;border:0;border-radius:0;padding:0}
+.t{border-radius:2px}
+.detail{background:none;border:0;border-radius:0;padding:0;margin-top:16px}
+.note{background:var(--note-bg);border-radius:0;border-left:3px solid var(--line-strong)}
+.new{border-radius:2px}
+.list{gap:0}
+.it{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0}
+.it .e{display:none}
+.it .a{background:none;border-radius:0;padding:0;color:var(--ink-faint)}
+/* app-zukan */
+.cards{display:block}
+.card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.card-head{display:block;position:relative;padding:10px 28px 10px 0}
+.card-head:hover{background:none}
+.card-head:hover .name{text-decoration:underline;text-underline-offset:3px}
+.chev{position:absolute;right:4px;top:50%;transform:translateY(-50%);transition:none}
+.card.open .chev{transform:translateY(-50%) rotate(180deg)}
+.icon{display:none}
+.rank{display:inline;width:auto;height:auto;background:none;color:var(--ink-faint);border-radius:0;font-size:12px;font-weight:700;margin-right:8px}
+.rank small{display:inline;font-size:11px}
+.head-txt{display:block}
+.name{display:inline}
+.one{display:block}
+.tags{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.tag{display:inline;padding:0;background:none;border-radius:0;color:var(--ink-faint)}
+.tag+.tag::before{content:"・";margin:0 4px}
+.tag.feat{color:var(--accent);font-weight:700}
+.card-body{border-top:0;padding:0 0 14px;max-width:62ch}
+.sec h3{display:block;font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+.sec h3::before{display:none}
+.take-box{background:none;border-radius:0;border-left:3px solid var(--accent);padding:0 10px}
+.group-h{border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:20px}
+.group-h h2{font-size:18px}
+.m-box,.m-bar,.m-dot{border-radius:3px}
+.kpi{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0;font-size:12px;color:var(--ink-soft)}
+.kpi div{background:none;border:0;border-radius:0;padding:0;display:flex;gap:4px;align-items:baseline}
+.kpi b{font-size:13px;color:var(--ink);order:2}
+.callout{background:none;border-radius:0;padding:0;color:var(--ink-soft);font-size:13px;margin-bottom:8px}
+@media (max-width:700px){.doc-header .filters select.qsel{flex:1 1 42%;min-width:0;min-height:40px}.doc-header .search{flex:1 1 100%;min-height:40px}.seg-btn{min-height:40px}}
 </style>
 </head>
 <body>
@@ -159,8 +213,8 @@ button.it:hover{background:var(--sunk)}
 (function(){ 'use strict';
 /* ---------- データ ---------- */
 // 地方：色と範囲（都道府県番号の境目）
-const REG=[["北海道・東北","#3c8dbc",7],["関東","#e07b39",14],["中部","#4caf7a",23],["近畿","#d65a8a",30],["中国","#8a6bd1",35],["四国","#c9a227",39],["九州・沖縄","#e05454",47]];
-const CAT=[["名産","🎁"],["名物","🍜"],["観光地","📍"],["街並み","🏘"]];
+const REG=[["北海道・東北","#46778f",7],["関東","#966240",14],["中部","#4a7d62",23],["近畿","#9c566f",30],["中国","#74649e",35],["四国","#8a7634",39],["九州・沖縄","#a65450",47]];
+const CAT=[["名産",""],["名物",""],["観光地",""],["街並み",""]];
 // タイル地図の位置（列,行）
 const POS=[[12,0],[12,1],[12,2],[12,3],[11,2],[11,3],[11,4],[12,6],[12,5],[11,5],[11,6],[12,7],[11,7],[10,7],[10,4],[9,4],[8,4],[8,5],[10,6],[10,5],[9,5],[9,7],[9,6],[8,7],[8,6],[7,6],[6,7],[6,6],[7,7],[6,8],[5,6],[4,6],[5,7],[4,7],[3,7],[4,9],[4,8],[3,8],[3,9],[1,8],[0,8],[0,9],[1,9],[2,8],[2,9],[1,10],[0,11]];
 // 名前|地域|名産|名物|観光地|街並み（項目名/地域番号）
