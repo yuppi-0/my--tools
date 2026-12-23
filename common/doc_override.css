@@ -24,6 +24,13 @@ select.qsel.on{background:var(--surface);border-color:var(--accent);color:var(--
 .it .a{background:none;border-radius:0;padding:0;color:var(--ink-faint)}
 /* app-zukan */
 .cards{display:block}
+@media (min-width:1000px){
+  .doc-header .wrap,main.wrap{max-width:1240px}
+  .cards{display:block;column-count:2;column-gap:48px}
+  .card{break-inside:avoid}
+  .group-h,.empty{column-span:all}
+}
+
 .card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .card-head{display:block;position:relative;padding:10px 28px 10px 0}
 .card-head:hover{background:none}

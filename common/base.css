@@ -110,3 +110,9 @@ select.qsel.on{border-color:var(--accent);color:var(--accent);font-weight:700}
   .print-cond{display:block!important}
 }
 .print-cond{display:none;font-size:12px;color:var(--ink-soft)}
+@media (min-width:1000px){
+  .wrap{max-width:1240px}
+  .cards{display:block;column-count:2;column-gap:48px}
+  .card{break-inside:avoid}
+  .group-h,.empty{column-span:all}
+}
