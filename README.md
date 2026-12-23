@@ -11,6 +11,10 @@
 | [owari-zukan](owari-zukan/) | 終わったサービス図鑑。続かなかった理由を読む。毎朝1件増える。 |
 | [ui-kufu](ui-kufu/) | 今日のUIの工夫。使いやすさの工夫を1つずつ読む。毎朝1件増える。 |
 | [taiketsu](taiketsu/) | サービス対決。似た2つを並べて違いを読む。毎朝1件増える。 |
+| [fan-matome](fan-matome/) | ピクミンとハンタのファンまとめ。 |
+| [furikaeri](furikaeri/) | 1年の振り返りシート。書き込んで、ファイルに保存して使う編集型。 |
+| [shishitsu](shishitsu/) | 人間の資質図鑑。資質の読み物と、2人の相性。 |
+| [shumi-hakkutsu](shumi-hakkutsu/) | 趣味発掘メーカー。8つの質問から趣味を4つ出す。`build.py` で作る。 |
 
 ## 決まりごと
 
