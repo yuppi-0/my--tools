@@ -6,14 +6,17 @@ HERE = pathlib.Path(__file__).parent
 KEYS = ['ic', 'name', 'kind', 'money', 'one', 'how', 'tricks', 'bad', 'take', 'added']
 
 items, cats = [], []
-for n, line in enumerate((HERE / 'data' / 'cases.txt').read_text(encoding='utf-8').splitlines(), 1):
+LINES = [l for f in sorted((HERE / 'data').glob('*.txt')) for l in f.read_text(encoding='utf-8').splitlines()]
+for n, line in enumerate(LINES, 1):
     if line.startswith('## '):
         cid, name = line[3:].split(' ', 1)
-        cats.append({'id': cid, 'name': name})
+        if cid not in [c['id'] for c in cats]:
+            cats.append({'id': cid, 'name': name})
+        cur = cid
     elif line and not line.startswith('#'):
         v = line.split('|')
         assert len(v) in (9, 10) and all(v), f'{n}行目: 項目の数が違うか、空がある'
-        d = dict(zip(KEYS, v), cat=cats[-1]['id'])
+        d = dict(zip(KEYS, v), cat=cur)
         d.setdefault('added', '')
         assert not d['added'] or datetime.date.fromisoformat(d['added']), f'{n}行目: 追加日'
         assert d['kind'] in 'awsb' and len(d['kind']) == 1, f'{n}行目: 種類'

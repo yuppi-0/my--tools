@@ -1,0 +1,15 @@
+## tool 道具・仕事
+📝|Notion vs Evernote|a|組み方|メモの2つ|ページを組み合わせて作る形と、メモを集める形|Notion：表やページを自由に組める;Evernote：メモを集めて探す形|Notion：自分で仕組みを作りたい人;Evernote：すぐ書き留めたい人|自由に組むか、素早く集めるか
+💬|Slack vs Microsoft Teams|a|組み方|仕事の会話の2つ|会話を中心にした形と、会議や文書とつながる形|Slack：会話と連携ツールが強み;Teams：会議やOfficeと近い|Slack：外部ツールと連携したい人;Teams：Officeをよく使う人|土台となる製品との結びつき
+📅|Googleカレンダー vs Outlookカレンダー|a|経済圏|予定表の2つ|Googleのサービスと、Microsoftのサービスの違い|Googleカレンダー：Gmailなどとつながる;Outlookカレンダー：Officeとつながる|Googleカレンダー：Googleを使う人;Outlookカレンダー：会社でOfficeを使う人|使う製品の仲間で選ぶ
+📊|Excel vs Googleスプレッドシート|w|組み方|表計算の2つ|高機能なソフトと、みんなで同時に使える形|Excel：機能が豊富で、大きな計算に向く;Googleスプレッドシート：共同編集が簡単|Excel：高度な計算をする人;Googleスプレッドシート：みんなで同時に使う人|機能の深さか、共有のしやすさか
+📄|Word vs Googleドキュメント|w|組み方|文書作成の2つ|細かい書式と、共同で書く手軽さ|Word：細かい書式や印刷に強い;Googleドキュメント：複数人で同時に書ける|Word：体裁を整えたい人;Googleドキュメント：みんなで書く人|仕上がりか、共同作業か
+🎨|Photoshop vs Canva|a|使い心地|画像を作る2つ|細かい編集の深さと、誰でも作れる手軽さ|Photoshop：細かい加工ができる;Canva：テンプレートからすぐ作れる|Photoshop：本格的に加工したい人;Canva：手軽に作りたい人|深さか、手軽さか
+🖥️|Windows vs Mac|b|経済圏|パソコンの2つ|選べる機器の幅と、機器と一体になった作り|Windows：機器の種類が多い;Mac：Apple製品と連携しやすい|Windows：予算や用途で選びたい人;Mac：iPhoneなどと合わせたい人|選択の広さか、一体感か
+📱|iPhone vs Android|b|経済圏|スマホの2つ|1社が作り込む形と、多くの会社が作る形|iPhone：Apple製品とのつながりが強い;Android：機種や価格の幅が広い|iPhone：Apple製品をそろえたい人;Android：機種を選びたい人|一体感か、選べる幅か
+🌐|Chrome vs Safari|a|経済圏|ブラウザの2つ|Googleのサービスと、Apple製品に合わせた形|Chrome：Googleのアカウントと連携;Safari：Apple製品との相性が良い|Chrome：Googleを使う人;Safari：Apple製品を使う人|使う製品の仲間で選ばれる
+🔍|Google検索 vs Bing|w|使い心地|検索の2つ|検索結果の並べ方と、周りの機能の違い|Google検索：幅広い情報を探す;Bing：Microsoftのサービスとつながる|Google検索：普段の検索;Bing：Windowsなどと一緒に使う人|検索は、周りの機能で差が出る
+✉️|Gmail vs Outlook|w|経済圏|メールの2つ|Googleの仕組みと、Officeの仕組み|Gmail：検索が強く、Googleとつながる;Outlook：会社のOfficeと近い|Gmail：個人の連絡が多い人;Outlook：会社で使う人|使う場所で選ばれる
+☁️|Google Drive vs Dropbox|w|共有の仕方|ファイルを預ける2つ|Googleのサービスとの連携と、ファイルの同期|Google Drive：Googleの文書とつながる;Dropbox：ファイルの同期が簡単|Google Drive：Googleの文書を使う人;Dropbox：ファイルを素早く共有したい人|文書とつなぐか、ファイルを同期するか
+🗂️|Trello vs Asana|a|組み方|仕事の管理の2つ|カードを動かす形と、タスクを細かく管理する形|Trello：見た目が分かりやすい;Asana：仕事の進め方を細かく決められる|Trello：簡単に始めたい人;Asana：大きなチームで使う人|見た目の簡単さか、管理の細かさか
+🎥|Zoom vs Google Meet|a|使い心地|ビデオ会議の2つ|会議に特化した形と、Googleのサービスとの連携|Zoom：会議の機能が豊富;Google Meet：Googleのカレンダーからすぐ入れる|Zoom：会議の機能が欲しい人;Google Meet：Googleを使う人|専門性か、連携か
