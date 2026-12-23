@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ピクミンとハンタのまとめ ver2</title>
+<meta name="claude:search" content="ゲーム「ピクミン」シリーズと漫画「HUNTER×HUNTER」の情報をまとめたファン向けのまとめページ。ピクミンの種類や作品年表、念の6系統や章の流れ、連載状況をスマホで読みやすいカードと図で整理。攻略wikiやまとめサイトのような構成。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* 書体と大きな見出しの文字サイズは、ファンまとめらしい見た目を出すため、ルールC2の例外にしている（本文は8段階に収める） */
+:root{color-scheme:light dark;--on:#fff;--on-ink:#111;--leaf:light-dark(#e6f5d6,#13240f);--leafink:light-dark(#173312,#e6f5d6);--leafsub:light-dark(#3f6a2c,#a9d58c);--card:light-dark(#ffffff,#1d3318);--night:#0e0b1a;--on-night:#ece9ff;--nightcard:#1b1630;--aura:#7fe3d4;--gold:#ffcf4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--leaf);color:var(--leafink);font:15px/1.7 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;line-break:strict;word-break:auto-phrase}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px 16px;background:light-dark(#173312,#0a1408);overflow-x:auto}
+nav a{flex:none;color:var(--on);text-decoration:none;font-weight:800;font-size:15px;padding:10px 14px;border-radius:99px;background:color-mix(in srgb,var(--on) 12%,transparent);min-height:44px;display:flex;align-items:center}
+nav a.h{background:#7fe3d433}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero>div{padding:28px 16px 24px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.hp{background:linear-gradient(#bfe8a3,#7cc35b);color:#173312}
+.hh{background:radial-gradient(circle at 50% 40%,#2a2150,var(--night) 70%);color:var(--on)}
+.hero h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(26px,6vw,48px)}
+.hero p{font-size:14px;opacity:.85}
+.hero svg{width:100%;max-width:280px;height:auto}
+.title{background:var(--on);color:var(--on-ink);text-align:center;padding:14px 16px}
+.title b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(22px,5vw,34px)}
+.title small{display:block;font-size:13px;color:var(--leafsub)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .title{background:var(--on-ink);color:var(--on)}}
+:root[data-theme=dark] .title{background:var(--on-ink);color:var(--on)}
+
+h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(26px,5vw,40px);margin-bottom:6px}
+.lead{color:var(--leafsub);margin-bottom:20px}
+h3{font-size:18px;margin:32px 0 12px}
+
+/* pikmin types */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pk{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.pk .dot{width:30px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;position:relative;margin-bottom:4px}
+.pk .dot::after{content:"";position:absolute;left:13px;top:-12px;width:3px;height:12px;background:#4a8a2a;border-radius:2px}
+.pk b{font-size:18px}
+.pk span{font-size:14px;color:var(--leafsub)}
+.pk em{font-style:normal;font-size:13px;opacity:.7}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps div{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+.steps svg{width:44px;height:44px;display:block;margin:0 auto 4px}
+.steps b{display:block}
+.steps span{font-size:13px;color:var(--leafsub)}
+
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;align-items:baseline;background:var(--card);border-radius:14px;padding:10px 14px}
+.tl i{font-style:normal;font-weight:800;color:var(--leafsub)}
+.tl b{font-weight:800}
+.tl span{display:block;font-size:13px;color:var(--leafsub)}
+.tl .new{outline:2px solid #e2462f}
+.tl .new i{color:#e2462f}
+
+.chars{display:flex;flex-wrap:wrap;gap:8px}
+.chars div{background:var(--card);border-radius:14px;padding:10px 14px}
+.chars span{display:block;font-size:13px;color:var(--leafsub)}
+
+/* hunter */
+.hx{background:var(--night);color:var(--on-night)}
+.hx .lead{color:#b7afd9}
+.hx h2{color:var(--on)}
+.nen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+@media(max-width:700px){.nen{grid-template-columns:minmax(0,1fr)}}
+#hexwrap{max-width:420px;width:100%;margin:0 auto}
+#hex{width:100%;height:auto;display:block}
+#hex .s{cursor:pointer}
+#hex .s:focus{outline:none}
+#hex .s:focus-visible circle{stroke:var(--gold);stroke-width:4}
+.nb{background:var(--nightcard);border-radius:20px;padding:18px;min-height:220px}
+.nb h4{margin:0 0 6px;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:28px}
+.nb p{font-size:15px}
+.nb .who{margin-top:10px;font-size:14px;color:#b7afd9}
+.nb .rel{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.nb .rel div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13px}
+.nb .bar{height:8px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+.nb .bar i{display:block;height:100%;background:var(--aura);border-radius:9px}
+.hint{font-size:13px;color:#8f86b8;margin-top:8px;text-align:center}
+
+.ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ten div{background:var(--nightcard);border-radius:16px;padding:12px 14px}
+.ten b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;color:var(--aura);margin-right:6px}
+.ten span{display:block;font-size:13px;color:#b7afd9}
+
+.arc{display:flex;flex-direction:column;gap:6px}
+.arc div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--nightcard);border-radius:14px;padding:10px 14px}
+.arc span{font-size:13px;color:#b7afd9;white-space:nowrap}
+.arc .now{outline:2px solid var(--gold)}
+
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat div{background:var(--nightcard);border-radius:16px;padding:14px}
+.stat b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:28px;color:var(--gold);line-height:1.1}
+.stat span{font-size:13px;color:#b7afd9}
+.note{font-size:13px;color:#8f86b8;margin-top:10px}
+
+footer{background:var(--night);color:#8f86b8;font-size:13px;border-top:1px solid #ffffff14}
+footer a{color:#b7afd9}
+footer ul{padding-left:1.2em;margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.defs{margin-top:16px;font-size:13px}
+.defs h2{font-family:inherit;font-size:18px;margin:0 0 6px}
+.defs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.defs dt{font-weight:800;white-space:nowrap}
+.defs dd{margin:0}
+@media print{nav,.hint{display:none}.hx,footer{background:none;color:inherit}.hx .lead,.nb .who,.ten span,.arc span,.stat span,.note{color:inherit}.nb,.ten div,.arc div,.stat div{background:none;border:1px solid currentColor}html{scroll-padding-top:0}}
+</style></head><body>
+
+<nav class="scroll" aria-label="目次">
+<a href="#pikmin">ピクミン</a><a href="#types">種類</a><a href="#games">作品</a>
+<a class="h" href="#hunter">ハンタ</a><a class="h" href="#nen">念</a><a class="h" href="#arcs">章</a><a class="h" href="#now">最新</a>
+</nav>
+
+<header>
+<div class="title"><b>ピクミン × ハンタ まとめ</b><small>2026年12月時点の情報</small></div>
+<div class="hero">
+<div class="hp">
+<svg viewBox="0 0 280 170" aria-hidden="true">
+<ellipse cx="140" cy="158" rx="130" ry="12" fill="#5ea43f"/>
+<g id="sprouts"></g>
+</svg>
+<h1>ピクミン</h1><p>引っこ抜いて<br>いっしょに冒険</p>
+</div>
+<div class="hh">
+<svg viewBox="0 0 280 170" aria-hidden="true">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#7fe3d4" stop-opacity=".9"/><stop offset="1" stop-color="#7fe3d4" stop-opacity="0"/></radialGradient></defs>
+<circle cx="140" cy="88" r="80" fill="url(#g)"/>
+<polygon points="140,30 190,59 190,117 140,146 90,117 90,59" fill="none" stroke="#fff" stroke-width="2.5"/>
+<polygon points="140,52 171,70 171,106 140,124 109,106 109,70" fill="#ffffff22" stroke="#ffcf4a" stroke-width="1.5"/>
+</svg>
+<h1>ハンタ</h1><p>念の六角形と<br>物語の流れ</p>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" id="pikmin"><div class="wrap">
+<h2>ピクミン</h2>
+<p class="lead">任天堂のゲーム。<br>小さな植物の生き物に<br>指示して進む、段取りゲーム。</p>
+
+<h3 id="types">ピクミンの種類</h3>
+<div class="grid" id="pk"></div>
+
+<h3>成長のしかた</h3>
+<div class="steps">
+<div><svg viewBox="0 0 44 44"><path d="M22 40V14" stroke="#4a8a2a" stroke-width="3"/><path d="M22 14c-8-2-12-8-10-12 6 0 10 5 10 12z" fill="#5fb83a"/></svg><b>葉っぱ</b><span>はじめ</span></div>
+<div><svg viewBox="0 0 44 44"><path d="M22 40V16" stroke="#4a8a2a" stroke-width="3"/><ellipse cx="22" cy="11" rx="6" ry="9" fill="#e9a4c9"/></svg><b>つぼみ</b><span>少し速い</span></div>
+<div><svg viewBox="0 0 44 44"><path d="M22 40V18" stroke="#4a8a2a" stroke-width="3"/><g fill="#fff" stroke="#e9a4c9"><circle cx="22" cy="5" r="5"/><circle cx="30" cy="11" r="5"/><circle cx="27" cy="20" r="5"/><circle cx="17" cy="20" r="5"/><circle cx="14" cy="11" r="5"/></g><circle cx="22" cy="13" r="4" fill="#ffcf4a"/></svg><b>花</b><span>いちばん速い</span></div>
+</div>
+
+<h3 id="games">作品の年表</h3>
+<div class="tl" id="tl"></div>
+
+<h3>主な登場キャラ</h3>
+<div class="chars" id="pc"></div>
+</div></section>
+
+<section class="band hx" id="hunter"><div class="wrap">
+<h2>HUNTER×HUNTER</h2>
+<p class="lead">冨樫義博さんの漫画。<br>週刊少年ジャンプで連載中。<br>ハンターを目指す少年の物語。</p>
+
+<h3 id="nen">念の6系統</h3>
+<div class="nen">
+<div id="hexwrap"><svg id="hex" viewBox="0 0 340 320" role="group" aria-label="念の六角形"></svg><p class="hint">系統をタップすると<br>右に説明が出ます</p></div>
+<div class="nb" id="nb" aria-live="polite"></div>
+</div>
+
+<h3>念の基本（四大行）</h3>
+<div class="ten" id="ten"></div>
+
+<h3>応用技</h3>
+<div class="ten" id="ou"></div>
+
+<h3 id="arcs">物語の章</h3>
+<div class="arc" id="arc"></div>
+<p class="note">巻数は目安です。</p>
+
+<h3 id="now">連載の最新状況</h3>
+<div class="stat">
+<div><b>420話</b><span>最新の掲載話<br>2026年9月7日</span></div>
+<div><b>39巻</b><span>最新の単行本<br>2026年7月3日発売</span></div>
+<div><b>10話</b><span>今回の連続掲載<br>411〜420話</span></div>
+<div><b>未定</b><span>421話の掲載日<br>ジャンプで告知予定</span></div>
+</div>
+<p class="note">ピクミン、ハンタともに<br>12月中旬までに確認した情報です。</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>出典</p>
+<ul>
+<li><a href="https://kai-you.net/article/96464">KAI-YOU：連続掲載の終了</a></li>
+<li><a href="https://maruinocorocoro.hatenablog.com/entry/hunterhunter-jokyo">ハンタ連載状況まとめ</a></li>
+<li><a href="https://www.gematsu.com/games/pikmin-4-nintendo-switch-2-edition-dandori-academy">Gematsu：ピクミン4 Switch 2版</a></li>
+</ul>
+<p style="margin-top:10px">非公式のファンまとめです。</p>
+<section class="defs">
+<h2>用語と定義</h2>
+<dl>
+<dt>種類</dt><dd>ピクミンの種類。色や能力で分かれる。「登場」は、初めて出た作品。</dd>
+<dt>念の6系統</dt><dd>HUNTER×HUNTERで、念の使い方を6つに分けたもの。</dd>
+<dt>四大行・応用技</dt><dd>念の基本の4つと、それを組み合わせた技。</dd>
+<dt>巻数</dt><dd>単行本の目安。章の区切りと完全には一致しない。</dd>
+</dl>
+<p style="margin-top:10px">データ更新日：2026年12月23日　｜　ver2</p>
+</section>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const PK=[
+["赤","#e2462f","火に強い","攻撃力が高い","1作目〜"],
+["黄","#f3c623","電気に強い","高く投げられる","1作目〜"],
+["青","#3b7be0","水に入れる","溺れない","1作目〜"],
+["紫","#7a3fb0","力持ち","10匹分の力","2〜"],
+["白","#f4f4f4","毒に強い","足が速い","2〜"],
+["岩","#8a8f99","硬い","ガラスを割る","3〜"],
+["羽","#f08bb8","空を飛べる","高い所へ運ぶ","3〜"],
+["氷","#9fdcf2","敵を凍らす","水も凍らす","4"],
+["ヒカリ","#b6f26a","夜に活躍","光って進む","4"]];
+$('pk').innerHTML=PK.map(p=>`<div class="pk"><div class="dot" style="background:${p[1]};${p[0]=='白'?'box-shadow:inset 0 0 0 2px #ccc':''}"></div><b>${p[0]}ピクミン</b><span>${p[2]}<br>${p[3]}</span><em>登場：${p[4]}</em></div>`).join('');
+
+const TL=[
+["2001","ピクミン","ゲームキューブ"],
+["2004","ピクミン2","ゲームキューブ"],
+["2013","ピクミン3","Wii U"],
+["2017","Hey! ピクミン","3DS／横スクロール"],
+["2020","ピクミン3 デラックス","Switch"],
+["2021","Pikmin Bloom","スマホ／歩いて遊ぶ"],
+["2023","ピクミン1+2","Switch"],
+["2023","ピクミン4","Switch／7月21日"],
+["2026","ピクミン4 Switch 2版","ダンドリアカデミー付き<br>11月12日",1]];
+$('tl').innerHTML=TL.map(t=>`<div${t[3]?' class="new"':''}><i>${t[0]}</i><p><b>${t[1]}</b><span>${t[2]}</span></p></div>`).join('');
+
+const PC=[["オリマー","1作目の主人公"],["ルーイ","2で一緒に冒険"],["社長","2で登場"],["アルフ","3の主人公の1人"],["ブリトニー","3の主人公の1人"],["チャーリー","3の主人公の1人"],["オッチン","4の相棒の犬"]];
+$('pc').innerHTML=PC.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+/* sprouts in hero */
+const sp=PK.slice(0,7).map((p,i)=>{const x=30+i*36,h=70+(i%3)*14,y=150-h;return `<g><path d="M${x} ${y+14}V150" stroke="#2f6a1d" stroke-width="3"/><ellipse cx="${x}" cy="${y+30}" rx="13" ry="17" fill="${p[1]}" stroke="#00000022"/><path d="M${x} ${y+14}c-9-2-13-9-11-14 7 0 11 6 11 14z" fill="#3e9a26"/></g>`}).join('');
+$('sprouts').innerHTML=sp;
+
+/* nen hexagon */
+const N=[
+{n:"強化系",c:"#e2462f",d:"物や体の力を高める。<br>シンプルで攻守に強い。",w:"ゴン、ウボォーギン"},
+{n:"放出系",c:"#f08a24",d:"オーラを体から離して<br>飛ばしたり使ったりする。",w:"フランクリン、ラズール"},
+{n:"操作系",c:"#3fb46a",d:"物や生き物を<br>思いどおりに動かす。",w:"イルミ、シャルナーク"},
+{n:"特質系",c:"#9a6cf0",d:"ほかに当てはまらない<br>特別な能力。",w:"クロロ、ネオン"},
+{n:"具現化系",c:"#3b7be0",d:"オーラで<br>物を作り出す。",w:"クラピカ、コルトピ"},
+{n:"変化系",c:"#f2c94c",d:"オーラの性質を<br>別のものに変える。",w:"キルア、ヒソカ"}];
+const R=[100,80,60,0,60,80];
+const cx=170,cy=160,r=112;
+const pts=N.map((_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+let sel=0;
+const hex=$('hex');
+function draw(){
+ hex.innerHTML=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#ffffff08" stroke="#ffffff55" stroke-width="2"/>`+
+ pts.map((p,i)=>`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#ffffff1a"/>`).join('')+
+ `<polygon points="${pts.map((p,i)=>{const k=R[(i-sel+6)%6]/100*.85;return[cx+(p[0]-cx)*k,cy+(p[1]-cy)*k].join(',')}).join(' ')}" fill="${N[sel].c}44" stroke="${N[sel].c}" stroke-width="2"/>`+
+ pts.map((p,i)=>`<g class="s" tabindex="0" role="button" aria-label="${N[i].n}" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="${i==sel?30:26}" fill="${i==sel?N[i].c:'#1b1630'}" stroke="${N[i].c}" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${i==sel?'#0e0b1a':'#fff'}">${N[i].n.replace('系','')}</text></g>`).join('');
+ const s=N[sel];
+ $('nb').innerHTML=`<h4 style="color:${s.c}">${s.n}</h4><p>${s.d}</p><p class="who">使い手：${s.w}</p><div class="rel">${N.map((x,i)=>{const v=R[(i-sel+6)%6];return `<div><span>${x.n}</span><div class="bar"><i style="width:${v}%;background:${x.c}"></i></div><span>${v}%</span></div>`}).join('')}</div><p class="note">数字は${s.n}の人が<br>各系統を覚えられる割合。</p>`;
+}
+hex.addEventListener('click',e=>{const g=e.target.closest('.s');if(g){sel=+g.dataset.i;draw()}});
+hex.addEventListener('keydown',e=>{const g=e.target.closest('.s');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();sel=+g.dataset.i;draw();hex.querySelector(`[data-i="${sel}"]`).focus()}});
+draw();
+
+const TEN=[["纏","テン","オーラを体にとどめる"],["絶","ゼツ","オーラを消して気配を断つ"],["練","レン","オーラを強く大きく出す"],["発","ハツ","自分だけの必殺技"]];
+$('ten').innerHTML=TEN.map(t=>`<div><b>${t[0]}</b>${t[1]}<span>${t[2]}</span></div>`).join('');
+const OU=[["凝","ギョウ","目に集めて隠れた念を見る"],["隠","イン","自分のオーラを見えにくくする"],["周","シュウ","道具にオーラをまとわせる"],["円","エン","オーラを広げて周りを感じる"],["堅","ケン","練を保って全身を守る"],["硬","コウ","一点に全部集める"],["流","リュウ","攻守に合わせて配分を動かす"]];
+$('ou').innerHTML=OU.map(t=>`<div><b>${t[0]}</b>${t[1]}<span>${t[2]}</span></div>`).join('');
+
+const ARC=[["ハンター試験編","1〜5巻"],["ゾルディック家編","5巻"],["天空闘技場編","5〜7巻"],["ヨークシン編","8〜13巻"],["グリードアイランド編","13〜18巻"],["キメラアント編","18〜30巻"],["会長選挙・アルカ編","30〜32巻"],["暗黒大陸・王位継承戦編","32巻〜",1]];
+$('arc').innerHTML=ARC.map(a=>`<div${a[2]?' class="now"':''}><b>${a[0]}</b><span>${a[1]}${a[2]?'（連載中）':''}</span></div>`).join('');
+}
+</script>
+</body></html>

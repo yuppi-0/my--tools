@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>人間の資質図鑑 ver2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 色 ---------- */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --sunk:#efede7;
+  --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
+  --line:#e2dfd6; --line-strong:#cdc9bd;
+  --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#c0507a;
+  --cat-5:#2f8fa0; --cat-6:#b08a1e; --cat-7:#5b6fd6; --cat-8:#7a8a3a; --cat-9:#a0603a;
+  --note-bg:#fbf4df; --note-ink:#6b5317;
+  --good:#2e8b57; --bad:#c94a3f;
+  --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17171a; --surface:#212125; --sunk:#2a2a2f;
+    --ink:#ecebe6; --ink-soft:#b7b4ac; --ink-faint:#7e7b74;
+    --line:#34343a; --line-strong:#47474e;
+    --accent:#6aaef0;
+    --cat-1:#f0995f; --cat-2:#5cc08d; --cat-3:#ad86ec; --cat-4:#e67ea3;
+    --cat-5:#5cbccc; --cat-6:#d8b448; --cat-7:#8a9bf0; --cat-8:#a9b866; --cat-9:#d08a5e;
+    --note-bg:#33301f; --note-ink:#e6d49a;
+    --good:#5cc08d; --bad:#ee7a6f;
+    --shadow:0 6px 20px color-mix(in srgb,var(--bg) 60%,transparent);
+  }
+}
+
+/* ---------- 土台 ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- ヘッダー ---------- */
+.doc-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.doc-header .wrap{padding-top:14px;padding-bottom:10px}
+.doc-header h1{font-size:28px;line-height:1.3;white-space:nowrap}
+.meta{font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 絞り込み ---------- */
+.filters{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+select.qsel{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);
+  font:inherit;font-size:13px;padding:0 10px;max-width:100%}
+select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;
+  padding:0 12px;min-height:34px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg-btn:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700}
+.search{flex:1;min-width:120px;min-height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 12px}
+.search:focus{outline:none;border-color:var(--accent)}
+.status{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--ink-soft);white-space:nowrap;gap:8px}
+.status span{overflow:hidden;text-overflow:ellipsis}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0;min-height:32px;white-space:nowrap}
+
+/* ---------- 使い方・考え方 ---------- */
+.callout{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:10px 14px;font-size:13px;margin:16px 0}
+.callout b{white-space:nowrap}
+details.howto{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+details.howto summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:700;white-space:nowrap;min-height:40px}
+details.howto summary:hover{background:var(--sunk);border-radius:12px}
+.howto-body{padding:0 14px 12px;font-size:13px}
+.howto-body ol{margin:0;padding-left:1.4em}
+.howto-body li{margin:4px 0}
+
+/* ---------- 枠組みの見出し ---------- */
+.group-h{grid-column:1/-1;margin:18px 0 0}
+.group-h .row{display:flex;align-items:baseline;gap:8px;white-space:nowrap;flex-wrap:wrap}
+.group-h h2{font-size:20px}
+.group-h .cnt{font-size:12px;color:var(--ink-soft)}
+.group-h p{margin:2px 0 0;font-size:12px;color:var(--ink-soft)}
+.trust{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
+  background:var(--sunk);color:var(--ink-soft)}
+
+/* ---------- カード ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.card.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card-top{display:flex;align-items:stretch}
+.card-head{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:0;background:none;color:inherit;
+  font:inherit;text-align:left;padding:12px 4px 12px 14px;cursor:pointer;min-height:44px}
+.card-head:hover{background:var(--sunk)}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.head-txt{flex:1;min-width:0}
+.name{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one{display:block;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:6px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
+  color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.chev{flex:none;color:var(--ink-faint);font-size:12px;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.pick{flex:none;width:66px;border:0;border-left:1px solid var(--line);background:none;color:var(--ink-faint);
+  font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;white-space:nowrap}
+.pick b{font-size:20px;line-height:1;font-weight:400}
+.pick:hover{background:var(--sunk)}
+.pick[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.card-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.card.open .card-body{display:block}
+.sec{margin-top:12px}
+.sec h3{font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sec h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot)}
+.sec.good{--dot:var(--good)} .sec.bad{--dot:var(--bad)} .sec.take{--dot:var(--accent)} .sec.low{--dot:var(--ink-faint)} .sec.grow{--dot:var(--cat-6)}
+.sec ul{margin:4px 0 0;padding-left:1.2em}
+.sec li{margin:2px 0}
+.sec p{margin:4px 0 0}
+.take-box{background:var(--accent-soft);border-radius:9px;padding:8px 12px;margin-top:4px}
+.take-box ul{padding-left:0;list-style:none}
+.take-box li b{white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-faint);padding:40px 0}
+
+/* ---------- 選んだ資質の帯 ---------- */
+.tray{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--shadow)}
+.tray .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.tray-txt{flex:1;min-width:0;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray-txt b{color:var(--ink);font-size:13px}
+.btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;
+  border-radius:9px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 85%,var(--ink))}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* ---------- 2人の印 ---------- */
+.pick.you[aria-pressed="true"]{background:color-mix(in srgb,var(--cat-4) 16%,var(--surface));color:var(--cat-4)}
+.card.picked.you{border-color:var(--cat-4);box-shadow:inset 0 0 0 1px var(--cat-4)}
+.tag.who-me{--c:var(--accent)} .tag.who-you{--c:var(--cat-4)}
+.tray .seg-btn{padding:0 10px}
+.tray [data-who="you"][aria-pressed="true"]{color:var(--cat-4)}
+.tray [data-who="me"][aria-pressed="true"]{color:var(--accent)}
+select.qsel:disabled,.search:disabled{opacity:.45}
+
+/* ---------- 活かし方の画面 ---------- */
+.res{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h2{font-size:20px;white-space:nowrap}
+.panel .lead{font-size:12px;color:var(--ink-soft);margin:2px 0 0}
+.panel h3{font-family:inherit;font-size:13px;font-weight:700;margin-top:16px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.panel h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot,var(--accent))}
+.panel ul{margin:4px 0 0;padding-left:1.2em}
+.panel li{margin:3px 0}
+.panel li b{white-space:nowrap}
+.panel .sub{color:var(--ink-soft);font-size:12px;margin-top:4px}
+.roles{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.role{display:grid;grid-template-columns:5em 1fr 2.5em;align-items:center;column-gap:8px;font-size:13px}
+.role .rn{font-weight:700;white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.role .rc{text-align:right;color:var(--ink-soft);font-size:12px;white-space:nowrap}
+.role-ex{grid-column:1/-1;font-size:12px;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c)}
+.pair{border-left:3px solid var(--dot);padding:2px 0 2px 10px;margin-top:8px}
+.pair b{white-space:nowrap;font-size:13px}
+.pair div{font-size:13px}
+.res .empty{padding:24px 0}
+
+/* ---------- お知らせ ---------- */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1000;background:var(--ink);color:var(--bg);
+  font-size:13px;padding:8px 16px;border-radius:9px;box-shadow:var(--shadow);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- 用語と定義 ---------- */
+.foot{border-top:1px solid var(--line);margin-top:8px;padding:16px 0 32px;font-size:12px;color:var(--ink-soft)}
+.foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.foot dl{margin:0}
+.foot dt{font-weight:700;color:var(--ink);margin-top:8px}
+.foot dd{margin:0}
+.foot a{color:var(--ink-soft)}
+.foot ul{margin:4px 0 0;padding-left:1.2em}
+.updated{font-size:11px;color:var(--ink-faint);margin-top:14px;white-space:nowrap}
+
+/* ---------- 画面の幅 ---------- */
+@media (max-width:900px){ .cards{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .tray .wrap{gap:6px}
+  .tray .btn{padding:0 10px}
+  .wrap{padding:0 10px}
+  .doc-header h1{font-size:20px}
+  .doc-header{position:static}
+  .filters select.qsel{flex:1}
+  .tray-txt{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+/* ---------- 印刷 ---------- */
+@media print{
+  .filters,.status,.tray,.pick,.toast,details.howto summary{display:none!important}
+  .doc-header{position:static}
+  .card-body{display:block!important}
+  .card{break-inside:avoid}
+  .chev{display:none}
+}
+</style>
+</head>
+<body>
+<header class="doc-header">
+  <div class="wrap">
+    <h1>人間の資質図鑑</h1>
+    <div class="meta" id="meta"></div>
+    <div class="filters">
+      <select class="qsel" id="fw" aria-label="枠組み" title="どの枠組みの資質を見るか"></select>
+      <div class="seg" role="group" aria-label="表示">
+        <button class="seg-btn" data-show="all" title="すべての資質を出す">すべて</button>
+        <button class="seg-btn" data-show="picked" title="印を付けた資質だけを出す">選んだもの</button>
+        <button class="seg-btn" data-show="result" title="印を付けた資質から、向いている役目と2人の相性を出す">活かし方</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="言葉で探す（例：粘り）" aria-label="言葉で探す">
+    </div>
+    <div class="status"><span id="cond"></span><button class="linkbtn" id="reset" title="絞り込みを最初の状態に戻す">リセット</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="callout">資質を開いて読み、<b>☆</b>で自分らしいものを選ぶ。<br>下で<b>「相手」</b>に切り替えると、相手の分も選べる。<br>選んだら上の<b>「活かし方」</b>で、役目と相性を見る。</div>
+
+  <details class="howto">
+    <summary>資質を活かす考え方（6つ）</summary>
+    <div class="howto-body"><ol id="howto"></ol></div>
+  </details>
+
+  <div class="cards" id="cards"></div>
+
+  <section class="foot">
+    <h2>用語と定義</h2>
+    <dl id="terms"></dl>
+    <div class="updated" id="updated"></div>
+  </section>
+</main>
+
+<div class="tray">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="印を付ける人">
+      <button class="seg-btn" data-who="me" title="自分の資質に印を付ける">自分</button>
+      <button class="seg-btn" data-who="you" title="相手（恋人・友人・同僚など）の資質に印を付ける">相手</button>
+    </div>
+    <div class="tray-txt" id="trayTxt"></div>
+    <button class="btn" id="clearPick" title="今選んでいる人の印をすべて外す">外す</button>
+    <button class="btn primary" id="copy" title="選んだ資質と結果を、相談の文と一緒にコピーする">コピー</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 定数 ---------- */
+const VERSION = 'ver2';
+const UPDATED = '2026年12月18日';
+const TOAST_MS = 3000; // お知らせの表示時間（付録1）
+
+// 枠組み。研究者名・団体名はルールEの「固有名詞を書かない」の例外として、
+// 出典を示すために「用語と定義」だけに書く（どこから来た分類かを確かめられるようにするため）。
+const FW = [
+  {id:'kishitsu', name:'気質', c:'--cat-1', trust:'裏付け：厚い',
+   lead:'生まれつきと経験で決まる、行動のくせ。高い・低いのどちらにも良さがある。'},
+  {id:'tsuyomi', name:'人柄の強み', c:'--cat-2', trust:'裏付け：増えている',
+   lead:'育てられる良い性質。6つの徳に分かれる24の強み。'},
+  {id:'chikara', name:'才能の領域', c:'--cat-3', trust:'裏付け：実務向け',
+   lead:'チームで果たしやすい役目。職場の診断で広く使われる4つの分け方。'},
+  {id:'chinou', name:'知能のかたち', c:'--cat-4', trust:'裏付け：弱め',
+   lead:'得意な頭の使い方。学びの工夫には便利だが、科学的な根拠は弱いとされる。'}
+];
+const VIRTUE = {chie:'知恵', yuki:'勇気', ningen:'人間性', seigi:'正義', setsudo:'節度', chouetsu:'超越'};
+
+const HOWTO = [
+  '<b>弱みを埋めるより、強みを伸ばす。</b>上位の3〜5つに時間を使う方が、伸びも満足も大きい。',
+  '<b>「行き過ぎ」にも気づく。</b>強みは出し過ぎると欠点になる。丁度よい量を探す。',
+  '<b>組み合わせで見る。</b>1つの資質より、2〜3つの重なりがその人らしさになる。',
+  '<b>場面を選ぶ。</b>同じ資質でも、活きる場所と空回りする場所がある。',
+  '<b>他人の資質と組む。</b>自分にない資質は、持っている人と組んで補う。',
+  '<b>診断は入り口。</b>結果は「今の傾向」。行動と周りの声で確かめ直す。'
+];
+
+/* ---------- データ ----------
+  id・fw（枠組み）・v（徳。人柄の強みだけ）・ic・name・one（一言）
+  show（強みとして出る姿）・over（行き過ぎると）・low（低めの人の持ち味。気質だけ）
+  use（活かし方：仕事・人づきあい・暮らし）・grow（伸ばすヒント） */
+const DATA = [
+/* 気質 */
+{id:'k-open',fw:'kishitsu',ic:'🌈',name:'開放性',one:'新しい考えや体験に開かれている',
+ show:['芸術や知らない分野に自然と惹かれる','「なぜ？」「もし〜なら」をよく考える'],
+ over:['飽きっぽく、形にする前に次へ移る','現実離れした案にこだわる'],
+ low:'慣れたやり方を大事にし、安定して続けられる',
+ use:{work:'企画・研究・新しい仕組みづくり',people:'話題の幅で場を広げる',life:'旅・学び直し・作品づくり'},
+ grow:'毎月1つ、初めての店・本・場所を試す'},
+{id:'k-consc',fw:'kishitsu',ic:'📋',name:'誠実性（勤勉さ）',one:'計画的に、最後までやり切る',
+ show:['予定を立て、期限を守る','細かい所まで手を抜かない'],
+ over:['完璧主義で疲れる','予定外の変化にいら立つ'],
+ low:'その場の流れに合わせて柔軟に動ける',
+ use:{work:'仕事の成果と最もつながりやすい資質。管理・品質・継続が要る役目',people:'約束を守る人として信頼される',life:'貯金・運動・習慣づくり'},
+ grow:'1日の終わりに「明日の3つ」を書く'},
+{id:'k-extra',fw:'kishitsu',ic:'☀️',name:'外向性',one:'人や刺激から元気をもらう',
+ show:['初対面でも話しかけられる','人前で話すのが苦にならない'],
+ over:['話し過ぎて聞く時間が減る','一人の時間に落ち着かない'],
+ low:'一人で深く考え、聞き役として信頼される',
+ use:{work:'営業・発表・場の進行',people:'人と人をつなぐ役',life:'集まりや催しを企画する'},
+ grow:'話した後に、相手が話した割合を振り返る'},
+{id:'k-agree',fw:'kishitsu',ic:'🤝',name:'協調性',one:'人を思いやり、争いを避ける',
+ show:['相手の気持ちを先に考える','頼まれると力を貸す'],
+ over:['断れずに抱え込む','言うべき反対意見を飲み込む'],
+ low:'率直に意見を言い、交渉で引かない',
+ use:{work:'チームの調整・支援・接客',people:'安心して話せる相手になる',life:'家族や仲間の行事をまとめる'},
+ grow:'「できない」を1日1回、やさしく言ってみる'},
+{id:'k-stable',fw:'kishitsu',ic:'🌊',name:'情緒の安定',one:'心の波が小さく、落ち着いている',
+ show:['困った時も慌てにくい','失敗を引きずらない'],
+ over:['危険への備えが甘くなる','人の不安に気づきにくい'],
+ low:'危険に早く気づき、念入りに備えられる（心配性の良さ）',
+ use:{work:'トラブル対応・判断が重い場面',people:'周りを落ち着かせる',life:'大きな決断を冷静にする'},
+ grow:'寝る前に「良かったこと3つ」を書く'},
+{id:'k-honest',fw:'kishitsu',ic:'⚖️',name:'正直さ・謙虚さ',one:'ずるをせず、偉ぶらない',
+ show:['得でもごまかさない','手柄を独り占めしない'],
+ over:['自分を売り込めず、損をする','人の不正に厳しすぎる'],
+ low:'自分の価値を堂々と伝え、交渉で得を取れる',
+ use:{work:'お金・信頼を預かる役目',people:'長く続く関係を作る',life:'約束やお金の扱いで信用を積む'},
+ grow:'自分の成果を、事実として1行で言えるようにする'},
+
+/* 人柄の強み 知恵 */
+{id:'s-creat',fw:'tsuyomi',v:'chie',ic:'💡',name:'創造性',one:'新しいやり方を思いつく',
+ show:['ありものを組み合わせて工夫する','決まりきった答えに満足しない'],
+ over:['奇抜さが目的になる'],
+ use:{work:'企画・デザイン・改善案',people:'遊びやお祝いを工夫する',life:'料理・模様替え・趣味の作品'},
+ grow:'1つの物の使い道を10個考える'},
+{id:'s-curio',fw:'tsuyomi',v:'chie',ic:'🔍',name:'好奇心',one:'何でも面白がり、知りたがる',
+ show:['質問が多い','知らないことを調べ始めると止まらない'],
+ over:['首を突っ込み過ぎる','深掘りで時間を使い過ぎる'],
+ use:{work:'調査・取材・新しい分野の立ち上げ',people:'相手に質問して話を引き出す',life:'散歩で知らない道を選ぶ'},
+ grow:'人と話す時、質問を3つ用意する'},
+{id:'s-judge',fw:'tsuyomi',v:'chie',ic:'🧭',name:'判断力',one:'多面的に考え、決めつけない',
+ show:['反対の意見も一度は検討する','証拠を見て考えを変えられる'],
+ over:['考え過ぎて決められない','冷たく見える'],
+ use:{work:'分析・審査・意思決定の相談役',people:'もめごとの公平な聞き役',life:'大きな買い物の比較'},
+ grow:'自分と逆の立場で理由を3つ書く'},
+{id:'s-learn',fw:'tsuyomi',v:'chie',ic:'📚',name:'向学心',one:'学ぶこと自体が好き',
+ show:['資格や講座に自分から取り組む','知識を体系的に整理する'],
+ over:['学ぶばかりで使わない'],
+ use:{work:'新しい技術の習得役・教える役',people:'学んだことを分かりやすく伝える',life:'学びの記録を残す'},
+ grow:'学んだことを1つ、人に説明してみる'},
+{id:'s-persp',fw:'tsuyomi',v:'chie',ic:'🏔️',name:'大局観',one:'全体を見て、良い助言ができる',
+ show:['相談を持ちかけられやすい','物事を長い目で見る'],
+ over:['上から目線に聞こえる'],
+ use:{work:'方針づくり・相談役・後輩の指導',people:'迷う人に視点を渡す',life:'人生の節目の判断'},
+ grow:'助言の前に「どうしたい？」と聞く'},
+/* 勇気 */
+{id:'s-brave',fw:'tsuyomi',v:'yuki',ic:'🦁',name:'勇敢さ',one:'怖くても正しいと思うことをする',
+ show:['反対意見をはっきり言う','難しい役目を引き受ける'],
+ over:['無謀な挑戦','空気を壊す'],
+ use:{work:'交渉・改革・難しい話を切り出す役',people:'弱い立場の人を守る',life:'新しい挑戦に踏み出す'},
+ grow:'小さな「怖いこと」を週に1つやる'},
+{id:'s-perse',fw:'tsuyomi',v:'yuki',ic:'🧗',name:'忍耐力',one:'途中でやめず、やり遂げる',
+ show:['長い計画を最後まで続ける','壁があっても粘る'],
+ over:['やめるべき事をやめられない'],
+ use:{work:'長期の仕組みづくり・研究・継続が要る仕事',people:'頼れる最後の担い手',life:'資格・体づくり'},
+ grow:'「やめる条件」も先に決めておく'},
+{id:'s-integ',fw:'tsuyomi',v:'yuki',ic:'🪨',name:'誠実さ',one:'うそをつかず、自分らしく生きる',
+ show:['言うこととやることが同じ','自分の気持ちに正直'],
+ over:['正しさを人に押し付ける'],
+ use:{work:'信頼が鍵の仕事・品質を守る役',people:'本音で話せる相手',life:'自分の価値観で選ぶ'},
+ grow:'大事にしたい価値観を3つ書き出す'},
+{id:'s-zest',fw:'tsuyomi',v:'yuki',ic:'🔥',name:'熱意',one:'元気いっぱいに、全力で取り組む',
+ show:['朝から活動的','周りを巻き込んで盛り上げる'],
+ over:['燃え尽き','温度差で人を疲れさせる'],
+ use:{work:'立ち上げ・士気を上げる役',people:'場を明るくする',life:'運動・趣味を全力で楽しむ'},
+ grow:'睡眠と体の手入れを先に予定に入れる'},
+/* 人間性 */
+{id:'s-love',fw:'tsuyomi',v:'ningen',ic:'💞',name:'愛情',one:'深い関係を大事にする',
+ show:['身近な人を大切にする','愛情を受け取るのも上手'],
+ over:['相手に依存する・される'],
+ use:{work:'長い付き合いの顧客や仲間を持つ仕事',people:'家族・恋人・親友との時間',life:'記念日や手紙を大事にする'},
+ grow:'大切な人に、具体的な感謝を伝える'},
+{id:'s-kind',fw:'tsuyomi',v:'ningen',ic:'🌱',name:'親切',one:'人のために動くのが自然',
+ show:['頼まれる前に手を貸す','困っている人に気づく'],
+ over:['自分を後回しにして疲れる','お節介'],
+ use:{work:'接客・看護・支援・教育',people:'相手の小さな困りごとを助ける',life:'ボランティア・寄付'},
+ grow:'自分にも親切にする時間を取る'},
+{id:'s-social',fw:'tsuyomi',v:'ningen',ic:'👂',name:'社会的知性',one:'人の気持ちや場の空気が読める',
+ show:['相手に合わせて話し方を変える','場に合った振る舞いができる'],
+ over:['気を使い過ぎて消耗する'],
+ use:{work:'営業・調整・面談・チームづくり',people:'すれ違いを早めに解く',life:'新しい集まりにすっと馴染む'},
+ grow:'感じ取ったことを言葉にして確かめる'},
+/* 正義 */
+{id:'s-team',fw:'tsuyomi',v:'seigi',ic:'🧩',name:'チームワーク',one:'仲間の一員として力を尽くす',
+ show:['自分の役目をきちんと果たす','チームの成功を喜ぶ'],
+ over:['集団に流される'],
+ use:{work:'大きな計画の一員・支える役',people:'仲間の和を保つ',life:'地域や部活の活動'},
+ grow:'チームのために、自分の意見も1つ出す'},
+{id:'s-fair',fw:'tsuyomi',v:'seigi',ic:'⚖️',name:'公平さ',one:'誰にも同じように接する',
+ show:['えこひいきしない','すべての人に機会を与える'],
+ over:['事情を考えず杓子定規になる'],
+ use:{work:'評価・審査・ルールづくり',people:'仲裁役',life:'家族の分担を決める'},
+ grow:'「同じ扱い」と「必要に応じた扱い」を分けて考える'},
+{id:'s-lead',fw:'tsuyomi',v:'seigi',ic:'🚩',name:'リーダーシップ',one:'人をまとめ、目標へ導く',
+ show:['自然と段取りを任される','皆が動きやすいようにまとめる'],
+ over:['仕切り過ぎる'],
+ use:{work:'チームの長・計画の取りまとめ',people:'旅行や集まりの幹事',life:'家族の行事を引っ張る'},
+ grow:'任せた仕事に口を出さず、結果を待つ'},
+/* 節度 */
+{id:'s-forg',fw:'tsuyomi',v:'setsudo',ic:'🕊️',name:'寛容さ',one:'人を許し、やり直しを認める',
+ show:['恨みを長く持たない','人の失敗に優しい'],
+ over:['同じ失敗を許し続ける'],
+ use:{work:'育成・失敗の多い挑戦の場',people:'こじれた関係を修復する',life:'自分の過去も許す'},
+ grow:'許すことと、許可することを分ける'},
+{id:'s-humil',fw:'tsuyomi',v:'setsudo',ic:'🌾',name:'謙虚さ',one:'自分の成果を誇らない',
+ show:['手柄を人に譲る','自分を特別扱いしない'],
+ over:['自分の価値を低く見せ過ぎる'],
+ use:{work:'支える立場・学び続ける場',people:'相手を主役にする',life:'学ぶ姿勢を保つ'},
+ grow:'褒められたら「ありがとう」で受け取る'},
+{id:'s-prud',fw:'tsuyomi',v:'setsudo',ic:'🛡️',name:'慎重さ',one:'先を見て、無茶をしない',
+ show:['危険を先に考える','後悔する発言をしない'],
+ over:['好機を逃す'],
+ use:{work:'品質・お金・安全の管理',people:'言葉を選び、人を傷つけない',life:'大きな契約や買い物'},
+ grow:'「最悪でも何が起きるか」を書き出して挑む'},
+{id:'s-self',fw:'tsuyomi',v:'setsudo',ic:'🎛️',name:'自制心',one:'気持ちや欲を上手に抑える',
+ show:['決めた習慣を守れる','怒りに流されない'],
+ over:['我慢し過ぎて楽しめない'],
+ use:{work:'自分で進める仕事・長期の計画',people:'冷静な話し合い',life:'健康・お金の管理'},
+ grow:'ご褒美の日を予定に入れる'},
+/* 超越 */
+{id:'s-beauty',fw:'tsuyomi',v:'chouetsu',ic:'🎨',name:'美と卓越への感謝',one:'美しいもの・見事な技に心が動く',
+ show:['景色や作品に感動する','人の見事な仕事に気づく'],
+ over:['こだわりが強く、妥協できない'],
+ use:{work:'デザイン・品質の目利き',people:'人の良い仕事を具体的に褒める',life:'美術館・自然・音楽'},
+ grow:'心が動いた物を写真や言葉で残す'},
+{id:'s-grat',fw:'tsuyomi',v:'chouetsu',ic:'🙏',name:'感謝',one:'良いことに気づき、感謝する',
+ show:['「ありがとう」が多い','当たり前に感謝できる'],
+ over:['問題があっても我慢する'],
+ use:{work:'チームの雰囲気づくり',people:'関係を長持ちさせる',life:'幸せを感じやすい毎日'},
+ grow:'感謝の手紙を1通書く'},
+{id:'s-hope',fw:'tsuyomi',v:'chouetsu',ic:'🌅',name:'希望',one:'良い未来を信じ、そこへ向かう',
+ show:['失敗しても次を考える','目標を立てるのが好き'],
+ over:['楽観し過ぎて準備が甘い'],
+ use:{work:'構想・立て直し・新規事業',people:'落ち込んだ人を励ます',life:'人生の目標づくり'},
+ grow:'目標と、つまずいた時の別の道をセットで考える'},
+{id:'s-humor',fw:'tsuyomi',v:'chouetsu',ic:'😄',name:'ユーモア',one:'笑いで場を明るくする',
+ show:['冗談で緊張をほぐす','物事の面白い面に気づく'],
+ over:['真剣な場で茶化す'],
+ use:{work:'発表・チームの空気づくり',people:'けんかの後の仲直り',life:'つらい時も笑いに変える'},
+ grow:'笑いを取る前に、相手の気分を一度見る'},
+{id:'s-spirit',fw:'tsuyomi',v:'chouetsu',ic:'✨',name:'信念・意味',one:'人生の意味や大きな目的を感じる',
+ show:['自分の役目を考える','何のためにやるかを大事にする'],
+ over:['意味のない事に耐えられない'],
+ use:{work:'理念を語る役・使命感のある仕事',people:'深い話ができる関係',life:'自分の軸を持つ'},
+ grow:'「なぜそれをやるのか」を一文で書く'},
+
+/* 才能の領域 */
+{id:'c-exec',fw:'chikara',ic:'🛠️',name:'実行する力',one:'決めたことを形にする',
+ show:['やることを並べて片付ける','責任を持って最後まで仕上げる'],
+ over:['走りながら考える人を急かす'],
+ use:{work:'計画の推進・運営・品質管理',people:'頼れる段取り役',life:'家事や手続きをため込まない'},
+ grow:'「なぜやるか」を考える人と組む'},
+{id:'c-infl',fw:'chikara',ic:'📣',name:'影響を与える力',one:'人を動かし、声を届ける',
+ show:['考えを堂々と伝える','人を説得し、巻き込む'],
+ over:['押しが強く聞こえる'],
+ use:{work:'営業・発信・交渉・立ち上げ',people:'良い物を周りに広める',life:'発信や催しを始める'},
+ grow:'伝えた後に、相手の反応を聞く時間を取る'},
+{id:'c-rel',fw:'chikara',ic:'🫶',name:'人間関係を築く力',one:'人をつなぎ、チームを一つにする',
+ show:['一人ひとりの良さに気づく','信頼関係を深く作る'],
+ over:['関係を守るために決断を避ける'],
+ use:{work:'育成・相談・チームのまとめ役',people:'人と人を紹介する',life:'仲間の輪を広げる'},
+ grow:'言いにくいことも、関係のために伝える'},
+{id:'c-think',fw:'chikara',ic:'♟️',name:'戦略的に考える力',one:'情報を集め、先の道を考える',
+ show:['調べて考えるのが好き','いくつもの道筋を描ける'],
+ over:['考えるばかりで動かない'],
+ use:{work:'企画・分析・方針づくり',people:'相談に良い選択肢を出す',life:'将来の計画を立てる'},
+ grow:'考えた案を、実行する人と一緒に動かす'},
+
+/* 知能のかたち */
+{id:'m-lang',fw:'chinou',ic:'✍️',name:'言葉の知能',one:'言葉で考え、伝える',
+ show:['文章や話で分かりやすく伝えられる','言葉遊びや読書が好き'],
+ over:['言葉で押し切る'],
+ use:{work:'執筆・編集・広報・説明役',people:'気持ちを言葉にして伝える',life:'日記・ブログ'},
+ grow:'読んだ物を3行でまとめる'},
+{id:'m-logic',fw:'chinou',ic:'🔢',name:'論理・数の知能',one:'筋道と数で考える',
+ show:['原因と結果を整理できる','数字から傾向を読む'],
+ over:['気持ちの話を理屈で返す'],
+ use:{work:'分析・プログラム・計画',people:'もめごとを整理する',life:'家計や健康を数字で管理'},
+ grow:'数字の結論を、例え話でも言ってみる'},
+{id:'m-space',fw:'chinou',ic:'🗺️',name:'空間の知能',one:'形や位置を頭に描ける',
+ show:['地図や図を使うのが得意','配置や見た目の良し悪しが分かる'],
+ over:['頭の中の絵が人に伝わらない'],
+ use:{work:'設計・デザイン・画面づくり',people:'図を描いて説明する',life:'部屋づくり・写真'},
+ grow:'考えを図にして人に見せる'},
+{id:'m-body',fw:'chinou',ic:'🤸',name:'体の知能',one:'体を使って覚え、表す',
+ show:['手先や体の動きが器用','やって覚える方が早い'],
+ over:['じっと座る学びが苦手'],
+ use:{work:'職人・スポーツ・実演の仕事',people:'一緒に体を動かして仲良くなる',life:'料理・工作・運動'},
+ grow:'学ぶ時に手を動かす（書く・作る）'},
+{id:'m-music',fw:'chinou',ic:'🎵',name:'音の知能',one:'音やリズムに敏感',
+ show:['音の違いに気づく','リズムで覚えられる'],
+ over:['音で集中が切れやすい'],
+ use:{work:'音楽・映像・話し方の指導',people:'声の調子で気持ちを読む',life:'演奏・歌・作業用の音選び'},
+ grow:'覚えたい事をリズムに乗せる'},
+{id:'m-inter',fw:'chinou',ic:'👥',name:'人と関わる知能',one:'人の気持ちと動きを理解する',
+ show:['相手の本音に気づく','人をまとめるのがうまい'],
+ over:['人に合わせて自分を見失う'],
+ use:{work:'教育・営業・チームの長',people:'話をよく聞く',life:'人の集まる場を作る'},
+ grow:'自分の気持ちも同じくらい確かめる'},
+{id:'m-intra',fw:'chinou',ic:'🪞',name:'自分を知る知能',one:'自分の気持ちや動機が分かる',
+ show:['自分に合う物事を選べる','振り返りが得意'],
+ over:['考え込んで内にこもる'],
+ use:{work:'一人で深める仕事・自分で進める仕事',people:'自分の境界をはっきり伝える',life:'振り返り・目標づくり'},
+ grow:'振り返りを、人に話して確かめる'},
+{id:'m-nature',fw:'chinou',ic:'🌿',name:'自然を見分ける知能',one:'生き物や物の違いを見分ける',
+ show:['動植物や物の種類に詳しい','細かい違いで分類できる'],
+ over:['分類にこだわり過ぎる'],
+ use:{work:'研究・品質検査・収集の仕事',people:'共通の趣味でつながる',life:'庭・釣り・山歩き・収集'},
+ grow:'集めた物を、人に見せる形にまとめる'}
+];
+
+const TERMS = [
+ ['資質','その人が持つ、考え方・感じ方・行動のくせ。このツールでは、生まれつきの面と育てられる面の両方を含める。'],
+ ['気質','性格研究で最も裏付けの厚い5つの因子（開放性・誠実性・外向性・協調性・情緒の安定）に、正直さ・謙虚さの因子を足した6つ。高い・低いの度合いで表す。'],
+ ['人柄の強み','前向きな心理学で作られた、6つの徳と24の強みの分類。誰もが全部を持ち、上位の強みを使うほど満足や意欲が上がるという研究が多い。'],
+ ['才能の領域','職場向けの強み診断で使われる4つのまとまり。チームでの役目を考えるのに便利。'],
+ ['知能のかたち','「頭の良さは1つではない」という教育の理論の8分類。学び方の工夫には便利だが、別々の知能だという科学的な根拠は弱いとされる。'],
+ ['役目','仕事で果たしやすい6つの役割（考える・作る・進める・動かす・支える・守る）。☆の資質ごとに1〜2つを割り当てて数えた、このツール独自の目安。'],
+ ['相性','2人の☆を比べ、よく知られる「補い合う」「ぶつかりやすい」組み合わせを出す。占いではなく、話し合いのきっかけ。'],
+ ['裏付け','その枠組みが研究でどれくらい確かめられているかの目安。厚い ＞ 増えている ＞ 実務向け ＞ 弱め の順。']
+];
+// 出典（研究者名・団体名は、出典を示すためにここだけに書く。→ルールEの例外）
+const SOURCES = [
+ ['ビッグファイブ（5因子）と仕事の成果の研究','https://terry.uga.edu/sites/default/files/inline-files/Judge_et_al._2013.pdf'],
+ ['HEXACO（正直さ・謙虚さの因子）','https://en.wikipedia.org/wiki/HEXACO_model_of_personality_structure'],
+ ['VIA 24の強みと6つの徳','https://www.viacharacter.org/character-strengths'],
+ ['VIAの研究のまとめ','https://www.frontiersin.org/articles/10.3389/fpsyg.2015.00460/text'],
+ ['CliftonStrengthsの4つの領域','https://www.gallup.com/cliftonstrengths/en/253736/cliftonstrengths-domains.aspx'],
+ ['ガードナーの多重知能と批判','https://www.simplypsychology.org/multiple-intelligences'],
+];
+
+/* ---------- 部品 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fwOf = id => FW.find(f => f.id === id);
+
+/* ---------- 役目（仕事・進路） ----------
+  資質ごとに、活きやすい役目を1〜2つ付ける。結果の画面で数える。 */
+const ROLES = [
+  {id:'think', name:'考える', ex:'企画・分析・研究・方針づくり'},
+  {id:'make',  name:'作る',   ex:'デザイン・ものづくり・表現'},
+  {id:'run',   name:'進める', ex:'運営・管理・段取り・継続'},
+  {id:'move',  name:'動かす', ex:'営業・発信・交渉・まとめ役'},
+  {id:'care',  name:'支える', ex:'育成・接客・支援・調整'},
+  {id:'guard', name:'守る',   ex:'品質・お金・安全・信頼'}
+];
+const ROLE_OF = {
+  'k-open':['think','make'], 'k-consc':['run','guard'], 'k-extra':['move'], 'k-agree':['care'],
+  'k-stable':['guard','move'], 'k-honest':['guard'],
+  's-creat':['make','think'], 's-curio':['think'], 's-judge':['think','guard'], 's-learn':['think'],
+  's-persp':['think','care'], 's-brave':['move'], 's-perse':['run'], 's-integ':['guard'],
+  's-zest':['move','run'], 's-love':['care'], 's-kind':['care'], 's-social':['care','move'],
+  's-team':['run','care'], 's-fair':['guard'], 's-lead':['move','run'], 's-forg':['care'],
+  's-humil':['care'], 's-prud':['guard'], 's-self':['run'], 's-beauty':['make','guard'],
+  's-grat':['care'], 's-hope':['move','think'], 's-humor':['move'], 's-spirit':['move','think'],
+  'c-exec':['run'], 'c-infl':['move'], 'c-rel':['care'], 'c-think':['think'],
+  'm-lang':['move','make'], 'm-logic':['think'], 'm-space':['make'], 'm-body':['make'],
+  'm-music':['make'], 'm-inter':['care','move'], 'm-intra':['think'], 'm-nature':['think','guard']
+};
+
+/* ---------- 2人の組み合わせ（人間関係） ----------
+  [資質A, 資質B, 説明]。片方がA、もう片方がBを持つときに出す。 */
+const FIT = [
+  ['c-think','c-exec','考える人と形にする人。計画から実行まで2人で回せる'],
+  ['c-infl','c-rel','広げる人と深める人。人の輪を作り、保てる'],
+  ['s-creat','s-prud','思いつきと見直し。アイデアを安全に形にできる'],
+  ['s-curio','s-learn','見つける人と深める人。学びが続く'],
+  ['s-lead','s-team','導く人と支える人。役目が自然に分かれる'],
+  ['m-lang','m-space','言葉と図。誰にでも伝わる説明ができる'],
+  ['s-zest','s-self','勢いと持続。燃え尽きずに続けられる'],
+  ['s-judge','s-hope','冷静な目と前向きさ。現実的な目標が立つ'],
+  ['k-extra','s-social','外へ出る人と場を読む人。集まりがうまくいく'],
+  ['s-kind','s-fair','思いやりと公平さ。家族や仲間の決めごとが整う']
+];
+const CLASH = [
+  ['s-zest','s-prud','勢いと慎重さ。始める前に「どこまで試すか」を決める'],
+  ['s-brave','k-agree','率直さと和。言い方より先に、中身を確かめ合う'],
+  ['s-creat','k-consc','新しさと手順。試す場と決まった場を分ける'],
+  ['s-hope','s-prud','楽観と心配。最善と最悪を両方書き出す'],
+  ['s-humor','s-spirit','軽さと真剣さ。真剣に話す時間を先に決める'],
+  ['s-fair','s-kind','決まりと思いやり。例外を認める条件を話し合う'],
+  ['k-extra','m-intra','人と過ごす元気と一人の時間。週の予定に両方入れる'],
+  ['s-curio','s-perse','広げたい人と続けたい人。広げる日と仕上げる日を分ける'],
+  ['c-think','c-exec','考えたい人と早く動きたい人。考える期限を決める'],
+  ['s-lead','s-lead','2人とも仕切りたい。担当する場面を分ける']
+];
+
+/* ---------- 状態 ----------
+  閲覧型なので保存しない（→ルールA3）。印は画面を閉じると消える。 */
+const WHO = {me:'自分', you:'相手'};
+const S = {fw:'all', show:'all', q:'', open:new Set(), who:'me', picked:{me:new Set(), you:new Set()}};
+const P = () => S.picked[S.who];
+const byId = id => DATA.find(d => d.id === id);
+const nameOf = id => byId(id).name;
+
+/* ---------- 描画：図鑑 ---------- */
+function matches(d){
+  if (S.fw !== 'all' && d.fw !== S.fw) return false;
+  if (S.show === 'picked' && !P().has(d.id)) return false;
+  if (S.q){
+    const u = d.use;
+    const hay = [d.name, d.one, ...d.show, ...d.over, d.low||'', u.work, u.people, u.life, d.grow, d.v ? VIRTUE[d.v] : ''].join(' ');
+    if (!hay.includes(S.q)) return false;
+  }
+  return true;
+}
+
+function cardHTML(d){
+  const f = fwOf(d.fw), c = `var(${f.c})`;
+  const open = S.open.has(d.id), pk = P().has(d.id);
+  const other = S.who === 'me' ? 'you' : 'me';
+  const tags = `<span class="tag" style="--c:${c}">${esc(f.name)}</span>`
+    + (d.v ? `<span class="tag" style="--c:var(--ink-soft)">${esc(VIRTUE[d.v])}</span>` : '')
+    + (S.picked[other].has(d.id) ? `<span class="tag who-${other}">${WHO[other]}も★</span>` : '');
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  return `<article class="card${open?' open':''}${pk?' picked':''} ${S.who}" data-id="${esc(d.id)}">
+    <div class="card-top">
+      <button class="card-head" aria-expanded="${open}" title="開いて詳しく読む">
+        <span class="icon" style="--c:${c}" aria-hidden="true">${d.ic}</span>
+        <span class="head-txt"><span class="name">${esc(d.name)}</span><span class="one">${esc(d.one)}</span><span class="tags">${tags}</span></span>
+        <span class="chev" aria-hidden="true">▼</span>
+      </button>
+      <button class="pick ${S.who}" aria-pressed="${pk}" title="${WHO[S.who]}らしいと思う資質に印を付ける"><b>${pk?'★':'☆'}</b>${WHO[S.who]}らしい</button>
+    </div>
+    <div class="card-body">
+      <div class="sec good"><h3>強みとして出る姿</h3><ul>${li(d.show)}</ul></div>
+      <div class="sec bad"><h3>行き過ぎると</h3><ul>${li(d.over)}</ul></div>
+      ${d.low ? `<div class="sec low"><h3>低めの人の持ち味</h3><p>${esc(d.low)}</p></div>` : ''}
+      <div class="sec take"><h3>活かし方</h3><div class="take-box"><ul>
+        <li><b>仕事：</b>${esc(d.use.work)}</li>
+        <li><b>人づきあい：</b>${esc(d.use.people)}</li>
+        <li><b>暮らし：</b>${esc(d.use.life)}</li>
+      </ul></div></div>
+      <div class="sec grow"><h3>伸ばすヒント</h3><p>${esc(d.grow)}</p></div>
+    </div>
+  </article>`;
+}
+
+function renderCards(){
+  const list = DATA.filter(matches);
+  let html = '';
+  FW.forEach(f => {
+    const items = list.filter(d => d.fw === f.id);
+    if (!items.length) return;
+    const total = DATA.filter(d => d.fw === f.id).length;
+    html += `<div class="group-h"><div class="row"><h2>${esc(f.name)}</h2><span class="cnt">${items.length}／${total}件</span><span class="trust">${esc(f.trust)}</span></div><p>${esc(f.lead)}</p></div>`;
+    html += items.map(cardHTML).join('');
+  });
+  if (!list.length){
+    html = `<div class="empty">${S.show === 'picked' && !P().size ? `まだ${WHO[S.who]}の☆を選んでいません` : '当てはまる資質はありません'}</div>`;
+  }
+  $('#cards').innerHTML = html;
+  return list.length;
+}
+
+/* ---------- 計算：活かし方 ---------- */
+function roleScore(set){
+  return ROLES.map(r => {
+    const ids = [...set].filter(id => (ROLE_OF[id]||[]).includes(r.id));
+    return {...r, n:ids.length, ids};
+  }).sort((a,b) => b.n - a.n);
+}
+function pairsOf(list){
+  const me = S.picked.me, you = S.picked.you, out = [];
+  list.forEach(([a,b,t]) => {
+    if ((me.has(a) && you.has(b)) || (me.has(b) && you.has(a))) out.push({a,b,t});
+  });
+  return out;
+}
+function analysis(){
+  const me = S.picked.me, you = S.picked.you;
+  const both = [...me].filter(id => you.has(id));
+  return {
+    roles: roleScore(me),
+    overs: [...me].map(id => ({name:nameOf(id), x:byId(id).over[0]})),
+    both, meOnly:[...me].filter(id => !you.has(id)), youOnly:[...you].filter(id => !me.has(id)),
+    fit: pairsOf(FIT), clash: pairsOf(CLASH)
+  };
+}
+
+/* ---------- 描画：活かし方 ---------- */
+function chips(ids, who){
+  if (!ids.length) return '<div class="sub">—</div>';
+  return `<div class="chips">${ids.map(id => `<span class="chip" style="--c:var(${who==='you'?'--cat-4':who==='me'?'--accent':'--good'})">${esc(nameOf(id))}</span>`).join('')}</div>`;
+}
+function renderResult(){
+  const A = analysis(), me = S.picked.me, you = S.picked.you;
+  let html = '<div class="res">';
+
+  // 仕事・進路
+  html += `<section class="panel"><h2>仕事・進路</h2><p class="lead">自分の☆から、活きやすい役目を数えました。</p>`;
+  if (!me.size){
+    html += `<div class="empty">自分の☆を選ぶと、ここに出ます</div>`;
+  } else {
+    const max = Math.max(1, ...A.roles.map(r => r.n));
+    html += `<h3>向いている役目</h3><div class="roles">` + A.roles.map(r =>
+      `<div class="role"><span class="rn">${esc(r.name)}</span><span class="bar"><i style="width:${Math.round(r.n/max*100)}%"></i></span><span class="rc">${r.n}つ</span>
+       ${r.n ? `<span class="role-ex">${esc(r.ex)}　（${esc(r.ids.map(nameOf).join('・'))}）</span>` : ''}</div>`).join('') + `</div>`;
+    const top = A.roles.filter(r => r.n && r.n === A.roles[0].n).map(r => r.name);
+    html += `<h3 style="--dot:var(--good)">活きる仕事の例</h3><ul>` +
+      [...me].slice(0,8).map(id => `<li><b>${esc(nameOf(id))}：</b>${esc(byId(id).use.work)}</li>`).join('') + `</ul>`;
+    html += `<h3 style="--dot:var(--bad)">気をつける場面</h3><ul>` +
+      A.overs.slice(0,8).map(o => `<li><b>${esc(o.name)}：</b>${esc(o.x)}</li>`).join('') + `</ul>`;
+    const low = A.roles.filter(r => !r.n).map(r => r.name);
+    html += `<h3 style="--dot:var(--cat-6)">考えるヒント</h3><ul>
+      <li>いちばん多い役目は「${esc(top.join('・'))}」。この役目が多い仕事や係を選ぶと、力を出しやすい。</li>
+      ${low.length ? `<li>「${esc(low.join('・'))}」の役目は、得意な人と組んで任せる手もある。</li>` : ''}
+    </ul>`;
+  }
+  html += `</section>`;
+
+  // 人間関係
+  html += `<section class="panel"><h2>2人の相性</h2><p class="lead">下で「相手」に切り替えて☆を選ぶと、2人を比べます。</p>`;
+  if (!me.size || !you.size){
+    html += `<div class="empty">自分と相手の両方の☆を選ぶと、ここに出ます</div>`;
+  } else {
+    html += `<h3 style="--dot:var(--good)">2人とも持っている（分かり合える）</h3>${chips(A.both,'both')}`;
+    html += `<h3 style="--dot:var(--accent)">自分だけ（相手を助けられる）</h3>${chips(A.meOnly,'me')}`;
+    html += `<h3 style="--dot:var(--cat-4)">相手だけ（助けてもらえる）</h3>${chips(A.youOnly,'you')}`;
+    html += `<h3 style="--dot:var(--good)">噛み合う組み合わせ</h3>` + (A.fit.length
+      ? A.fit.map(p => `<div class="pair" style="--dot:var(--good)"><b>${esc(nameOf(p.a))}×${esc(nameOf(p.b))}</b><div>${esc(p.t)}</div></div>`).join('')
+      : '<div class="sub">決まった組み合わせはありません。上の「自分だけ」「相手だけ」で役割を分けると良い。</div>');
+    html += `<h3 style="--dot:var(--bad)">ぶつかりやすい組み合わせ</h3>` + (A.clash.length
+      ? A.clash.map(p => `<div class="pair" style="--dot:var(--bad)"><b>${esc(nameOf(p.a))}×${esc(nameOf(p.b))}</b><div>${esc(p.t)}</div></div>`).join('')
+      : '<div class="sub">目立つ組み合わせはありません。</div>');
+  }
+  html += `</section></div>`;
+  $('#cards').innerHTML = html;
+}
+
+function render(){
+  let n;
+  if (S.show === 'result'){ renderResult(); }
+  else { n = renderCards(); }
+
+  // 今の条件と件数
+  if (S.show === 'result'){
+    $('#cond').textContent = `活かし方：自分${S.picked.me.size}つ・相手${S.picked.you.size}つ`;
+  } else {
+    const parts = [S.fw === 'all' ? 'すべて' : fwOf(S.fw).name];
+    if (S.show === 'picked') parts.push(`${WHO[S.who]}が選んだもの`);
+    if (S.q) parts.push(`「${S.q}」`);
+    $('#cond').textContent = `${parts.join('・')}：${n}件`;
+  }
+  $('#fw').value = S.fw;
+  $('#fw').disabled = S.show === 'result';
+  $('#q').disabled = S.show === 'result';
+  $('#fw').classList.toggle('on', S.fw !== 'all');
+  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === S.show)));
+  document.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.who === S.who)));
+  renderTray();
+}
+
+function renderTray(){
+  const set = P();
+  $('#trayTxt').innerHTML = set.size
+    ? `<b>${set.size}つ</b>：${esc(DATA.filter(d => set.has(d.id)).map(d => d.name).join('・'))}`
+    : '☆を押すと、ここに並びます';
+  $('#copy').disabled = !S.picked.me.size && !S.picked.you.size;
+  $('#clearPick').disabled = !set.size;
+}
+
+/* ---------- お知らせ ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), TOAST_MS);
+}
+
+/* ---------- コピー ---------- */
+function listText(set){
+  const lines = [];
+  FW.forEach(f => {
+    const xs = DATA.filter(d => d.fw === f.id && set.has(d.id));
+    if (xs.length) lines.push(`【${f.name}】` + xs.map(d => d.name).join('、'));
+  });
+  return lines;
+}
+function copyText(){
+  const A = analysis(), me = S.picked.me, you = S.picked.you, L = [];
+  if (me.size){
+    L.push('■ 自分の資質', ...listText(me));
+    L.push('向いている役目：' + A.roles.filter(r => r.n).map(r => `${r.name}${r.n}`).join('・'));
+  }
+  if (you.size) L.push('', '■ 相手の資質', ...listText(you));
+  if (me.size && you.size){
+    if (A.fit.length) L.push('噛み合う：' + A.fit.map(p => `${nameOf(p.a)}×${nameOf(p.b)}`).join('、'));
+    if (A.clash.length) L.push('ぶつかりやすい：' + A.clash.map(p => `${nameOf(p.a)}×${nameOf(p.b)}`).join('、'));
+  }
+  L.push('', you.size && me.size
+    ? 'この資質をもとに、私の仕事・進路の活かし方と、2人の関係での補い合い方を一緒に考えてください。'
+    : 'この資質をもとに、仕事・進路での活かし方と、行き過ぎに気をつける点を一緒に考えてください。');
+  return L.join('\n');
+}
+async function doCopy(){
+  const txt = copyText();
+  try { await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  toast('コピーしました');
+}
+
+/* ---------- 操作 ---------- */
+function bind(){
+  $('#fw').addEventListener('change', e => { S.fw = e.target.value; render(); });
+  document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => { S.show = b.dataset.show; render(); window.scrollTo({top:0}); }));
+  document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => { S.who = b.dataset.who; render(); toast(`${WHO[S.who]}の☆を選びます`); }));
+  let composing = false;
+  const q = $('#q');
+  q.addEventListener('compositionstart', () => composing = true);
+  q.addEventListener('compositionend', () => { composing = false; S.q = q.value.trim(); render(); });
+  q.addEventListener('input', e => { if (composing || e.isComposing) return; S.q = q.value.trim(); render(); });
+  $('#reset').addEventListener('click', () => { S.fw = 'all'; S.show = 'all'; S.q = ''; q.value = ''; render(); toast('絞り込みを戻しました'); });
+
+  $('#cards').addEventListener('click', e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const id = card.dataset.id, isPick = !!e.target.closest('.pick');
+    if (isPick){
+      P().has(id) ? P().delete(id) : P().add(id);
+    } else if (e.target.closest('.card-head')){
+      S.open.has(id) ? S.open.delete(id) : S.open.add(id);
+    } else return;
+    render();
+    const again = document.querySelector(`.card[data-id="${CSS.escape(id)}"] ${isPick ? '.pick' : '.card-head'}`);
+    if (again) again.focus({preventScroll:true});
+  });
+  $('#copy').addEventListener('click', doCopy);
+  $('#clearPick').addEventListener('click', () => { P().clear(); render(); toast(`${WHO[S.who]}の印を外しました`); });
+  document.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape'){ S.open.clear(); render(); }
+  });
+}
+
+/* ---------- 起動 ---------- */
+function init(){
+  $('#meta').textContent = `${FW.length}つの枠組み・${DATA.length}の資質　出典：画面下の「用語と定義」`;
+  $('#fw').innerHTML = `<option value="all">枠組み：すべて</option>` + FW.map(f => `<option value="${f.id}">枠組み：${esc(f.name)}</option>`).join('');
+  $('#howto').innerHTML = HOWTO.map(h => `<li>${h}</li>`).join(''); // HOWTOは定数で、外からの値を含まない
+  $('#terms').innerHTML = TERMS.map(([t,d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')
+    + `<dt>出典</dt><dd><ul>${SOURCES.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></dd>`;
+  $('#updated').textContent = `データ更新日：${UPDATED}　${VERSION}`;
+  bind(); render();
+}
+init();
+})();
+</script>
+</body>
+</html>
