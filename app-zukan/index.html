@@ -101,6 +101,8 @@ h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;ma
 .take-box{background:var(--accent-soft);border-radius:9px;padding:8px 12px;margin-top:4px}
 .src{margin-top:12px;font-size:11px;color:var(--ink-faint)}
 .src a{color:var(--ink-soft)}
+.more{display:block;margin:0 auto 24px;min-height:40px;padding:0 20px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.more:hover{background:var(--sunk)}
 .empty{grid-column:1/-1;text-align:center;color:var(--ink-faint);padding:40px 0}
 
 
@@ -195,6 +197,7 @@ select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
   <div class="kpi" id="kpi"></div>
   <div class="callout">各カテゴリの人気上位8件。★は画面イメージ付き</div>
   <div class="cards" id="cards"></div>
+  <div id="moreHost"></div>
 
   <section class="defs">
     <h2>用語と定義</h2>
@@ -312,7 +315,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const catOf = id => CATS.find(c => c.id === id);
 const colorOf = id => CAT_COLORS[CATS.findIndex(c => c.id === id) % CAT_COLORS.length];
-const S = {view:'all', cat:'all', q:'', sort:'rank', open:new Set()};
+const INITIAL = 100;   // 一覧の初期件数（付録1）
+const S = {view:'all', cat:'all', q:'', sort:'rank', limit:INITIAL, open:new Set()};
 let printing = false;
 const VIEWS = [{id:'all',label:'すべて'},{id:'feat',label:'★ 注目'}];
 
@@ -373,14 +377,16 @@ function cardHtml(d){
 }
 
 function renderCards(list){
-  if(!list.length){ $('#cards').innerHTML = '<div class="empty">当てはまるアプリがありません</div>'; return; }
+  if(!list.length){ $('#cards').innerHTML = '<div class="empty">当てはまるアプリがありません</div>'; $('#moreHost').innerHTML = ''; return; }
+  const shown = list.slice(0, S.limit);
   let html = '';
   CATS.forEach(c => {
-    const g = list.filter(d => d.cat === c.id);
+    const g = shown.filter(d => d.cat === c.id);
     if(!g.length) return;
-    html += `<div class="group-h"><h2>${c.icon} ${esc(c.label)}</h2><span>${g.length}件</span></div>` + g.map(cardHtml).join('');
+    html += `<div class="group-h"><h2>${c.icon} ${esc(c.label)}</h2><span>${list.filter(d => d.cat === c.id).length}件</span></div>` + g.map(cardHtml).join('');
   });
   $('#cards').innerHTML = html;
+  $('#moreHost').innerHTML = list.length > S.limit ? `<button class="more" id="more">もっと見る（${S.limit}件表示中／全${list.length}件）</button>` : '';
 }
 
 /* ---------- 全体の描き直し ---------- */
@@ -424,7 +430,8 @@ function readUrl(){
 }
 
 /* ---------- 操作 ---------- */
-$('#sort').addEventListener('change', e => { S.sort = e.target.value; render(); });
+$('#sort').addEventListener('change', e => { S.sort = e.target.value; S.limit = INITIAL; render(); });
+$('#moreHost').addEventListener('click', e => { if(e.target.closest('#more')){ S.limit += INITIAL; render(); } });
 $('#rand').addEventListener('click', () => {
   const list = filtered(false); if(!list.length) return;
   const d = list[Math.floor(Math.random() * list.length)];
@@ -433,13 +440,13 @@ $('#rand').addEventListener('click', () => {
 });
 $('#seg').addEventListener('click', e => {
   const b = e.target.closest('.seg-btn'); if(!b) return;
-  S.view = b.dataset.id; render();
+  S.view = b.dataset.id; S.limit = INITIAL; render();
 });
-$('#cat').addEventListener('change', e => { S.cat = e.target.value; render(); window.scrollTo({top:0}); });
+$('#cat').addEventListener('change', e => { S.cat = e.target.value; S.limit = INITIAL; render(); window.scrollTo({top:0}); });
 let composing = false;
 $('#q').addEventListener('compositionstart', () => composing = true);
-$('#q').addEventListener('compositionend', e => { composing = false; S.q = e.target.value; render(); });
-$('#q').addEventListener('input', e => { if(composing) return; S.q = e.target.value; render(); });
+$('#q').addEventListener('compositionend', e => { composing = false; S.q = e.target.value; S.limit = INITIAL; render(); });
+$('#q').addEventListener('input', e => { if(composing) return; S.q = e.target.value; S.limit = INITIAL; render(); });
 $('#q').addEventListener('keydown', e => {
   if(e.isComposing || composing) return;
   if(e.key === 'Escape'){ e.target.value = ''; S.q = ''; render(); }
@@ -462,8 +469,8 @@ $('#foldAll').addEventListener('click', () => {
   list.forEach(d => allOpen ? S.open.delete(d.id) : S.open.add(d.id));
   render();
 });
-window.addEventListener('beforeprint', () => { printing = true; filtered(false).forEach(d => S.open.add(d.id)); render(); });
-window.addEventListener('afterprint', () => { printing = false; syncUrl(); });
+window.addEventListener('beforeprint', () => { printing = true; S.limit = ROWS.length; filtered(false).forEach(d => S.open.add(d.id)); render(); });
+window.addEventListener('afterprint', () => { printing = false; S.limit = INITIAL; render(); });
 
 /* ---------- 起動 ---------- */
 $('#meta').textContent = `期間：${DATA.period}　出典：${DATA.source}`;
