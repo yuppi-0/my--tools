@@ -11,163 +11,123 @@
 <style>
 /* ---------- 色 ---------- */
 :root{
-  --bg:#f6f5f1; --surface:#ffffff; --sunk:#efede7;
-  --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
-  --line:#e2dfd6; --line-strong:#cdc9bd;
-  --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
-  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#d65a8a; --cat-5:#c9a227; --cat-6:#2f9fb0; --cat-7:#7b6fd6; --cat-8:#b5734a;
-  --note-bg:#fbf4df; --note-ink:#6b5317;
-  --good:#2e8b57; --bad:#c94a3f;
+  --bg:#f7f6f2; --surface:#ffffff; --sunk:#eeece6;
+  --ink:#1f1e1b; --ink-soft:#57544c; --ink-faint:#8b877d;
+  --line:#dedbd2; --line-strong:#bdb9ad;
+  --accent:#1f5fa8; --accent-soft:color-mix(in srgb,var(--accent) 10%,var(--surface));
+  --cat-1:#1f5fa8; --cat-2:#1f5fa8; --cat-3:#1f5fa8; --cat-4:#1f5fa8; --cat-5:#1f5fa8; --cat-6:#1f5fa8; --cat-7:#1f5fa8; --cat-8:#1f5fa8;
+  --note-bg:#f1efe8; --note-ink:#4a473f;
+  --good:#2e7d50; --bad:#b4472f;
   --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
   /* 画面イメージの暗い画面用。ダークモードでも暗いまま */
-  --night:#1e1d24; --on-night:#f2f0ea; --moon:#f6ecc4;
+  --night:#1e1d24; --on-night:#f2f0ea; --moon:#f6ecc4; --on:#fff;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#17171a; --surface:#212125; --sunk:#2a2a2f;
-    --ink:#ecebe6; --ink-soft:#b7b4ac; --ink-faint:#7e7b74;
-    --line:#34343a; --line-strong:#47474e;
-    --accent:#6aaef0;
-    --cat-1:#f0995f; --cat-2:#5cc08d; --cat-3:#ad86ec; --cat-4:#ee86ad; --cat-5:#e0c34f; --cat-6:#5cc3d3; --cat-7:#a49cf0; --cat-8:#d69a74;
-    --note-bg:#33301f; --note-ink:#e6d49a;
-    --good:#5cc08d; --bad:#ee7a6f;
+    --bg:#161614; --surface:#1d1d1a; --sunk:#262622;
+    --ink:#ecebe5; --ink-soft:#b3b0a6; --ink-faint:#7c7970;
+    --line:#32312c; --line-strong:#4a4943;
+    --accent:#7fb0ec;
+    --note-bg:#24231f; --note-ink:#cfcbbd;
+    --good:#6cc08d; --bad:#ee8a72;
     --shadow:0 6px 20px color-mix(in srgb,var(--bg) 60%,transparent);
   }
 }
-
 /* ---------- 土台 ---------- */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:14px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font:14px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;font-weight:700}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
 .nw{white-space:nowrap}
-
-/* ---------- ヘッダー ---------- */
+/* ---------- ヘッダー（上に固定する部分は、タイトルと絞り込みの2段だけ） ---------- */
 .doc-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.doc-header .wrap{padding-top:14px;padding-bottom:10px}
-.doc-header h1{font-size:28px;line-height:1.3;white-space:nowrap}
-.meta{font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
+.doc-header .wrap{padding-top:8px;padding-bottom:8px}
+.titlebar{display:flex;align-items:baseline;gap:12px;min-width:0}
+.doc-header h1{font-size:18px;line-height:1.4;white-space:nowrap;flex:none}
+.meta{flex:1;min-width:0;font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---------- 絞り込み ---------- */
-.filters{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.filters{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}
 .seg-btn{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;
-  padding:0 12px;min-height:36px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.seg-btn:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 12%,transparent)}
-.search{flex:1;min-width:140px;min-height:40px;border:1px solid var(--line);border-radius:9px;
-  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 12px}
+  padding:0 12px;min-height:30px;cursor:pointer;white-space:nowrap}
+.seg-btn+.seg-btn{border-left:1px solid var(--line-strong)}
+.seg-btn:hover{background:var(--sunk)}
+.seg-btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:700}
+.search{flex:1;min-width:140px;min-height:30px;border:1px solid var(--line-strong);border-radius:6px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 10px}
 .search:focus{outline:none;border-color:var(--accent)}
-.status{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--ink-soft);white-space:nowrap}
-.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;min-height:36px;white-space:nowrap}
-
-/* ---------- KPI ---------- */
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.kpi div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.kpi b{display:block;font-size:18px}
-.kpi span{font-size:12px;color:var(--ink-soft);white-space:nowrap}
-
-/* ---------- 使い方の囲み ---------- */
-.callout{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:16px}
-
-/* ---------- カード ---------- */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card-head{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:inherit;
-  font:inherit;text-align:left;padding:14px;cursor:pointer;min-height:44px}
-.card-head:hover{background:var(--sunk)}
-.icon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
-  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
-.head-txt{flex:1;min-width:0}
-.name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.one{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tags{display:flex;gap:6px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
-.tag{font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
-  color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
-.tag.plain{--c:var(--ink-soft)}
-.chev{flex:none;color:var(--ink-faint);font-size:12px;transition:transform .2s}
-.card.open .chev{transform:rotate(180deg)}
-.card-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+select.qsel{min-height:30px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);
+  font:inherit;font-size:13px;padding:0 8px;max-width:100%}
+select.qsel.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.status{display:flex;align-items:center;gap:12px;margin:10px 0 4px;font-size:12px;color:var(--ink-soft);white-space:nowrap;flex-wrap:wrap}
+.status .grow{flex:1}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;min-height:30px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+/* ---------- 一覧 ---------- */
+.cards{margin-bottom:24px}
+.group-h{display:flex;align-items:baseline;gap:8px;margin:20px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.group-h h2{font-size:18px}
+.group-h span{font-size:12px;color:var(--ink-faint)}
+.card{border-bottom:1px solid var(--line)}
+.card-head{display:block;position:relative;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:10px 28px 10px 0;cursor:pointer;min-height:44px}
+.card-head:hover .name{text-decoration:underline;text-underline-offset:3px}
+.head-txt{display:block;min-width:0}
+.name{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one{display:block;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:block;font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.tags span+span::before{content:"・";margin:0 4px}
+.tags .new{color:var(--accent);font-weight:700}
+.chev{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:12px}
+.card.open .chev{transform:translateY(-50%) rotate(180deg)}
+.card-body{display:none;padding:0 0 14px;max-width:62ch}
 .card.open .card-body{display:block}
-.sec{margin-top:12px}
-.sec h3{font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
-.sec h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot)}
-.sec.good{--dot:var(--good)} .sec.bad{--dot:var(--bad)} .sec.take{--dot:var(--accent)}
-.sec ul{margin:4px 0 0;padding-left:1.2em}
-.sec li{margin:2px 0}
-.take-box{background:var(--accent-soft);border-radius:9px;padding:8px 12px;margin-top:4px}
-.src{margin-top:12px;font-size:11px;color:var(--ink-faint)}
-.src a{color:var(--ink-soft)}
-.empty{grid-column:1/-1;text-align:center;color:var(--ink-faint);padding:40px 0}
-
-
-/* ---------- カテゴリの見出し ---------- */
-.group-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:14px 0 2px;white-space:nowrap}
-.group-h h2{font-size:20px}
-.group-h span{font-size:12px;color:var(--ink-soft)}
-.tag.feat{--c:var(--accent)}
-.store{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}
-.dev{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-select.qsel{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);
-  font:inherit;font-size:13px;padding:0 10px;max-width:100%}
-select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
-
+.sec{margin-top:10px}
+.sec h3{font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-faint);letter-spacing:.04em;white-space:nowrap}
+.sec p{margin:2px 0 0}
+.sec ul{margin:2px 0 0;padding-left:1.2em}
+.sec li{margin:1px 0}
+.sec.take p{border-left:3px solid var(--accent);padding-left:10px}
+.empty{text-align:center;color:var(--ink-faint);padding:40px 0}
+.more{display:block;margin:0 auto 24px;min-height:36px;padding:0 20px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.more:hover{background:var(--sunk)}
 /* ---------- 画面下 ---------- */
 .defs{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12px;color:var(--ink-soft)}
-.defs h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.defs h2{font-size:16px;color:var(--ink);margin-bottom:6px}
 .defs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
 .defs dt{font-weight:700;white-space:nowrap}
 .defs dd{margin:0}
+.defs p{margin:8px 0 0}
 .foot{margin-top:16px;font-size:11px;color:var(--ink-faint)}
-
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
 /* ---------- 画面の幅 ---------- */
-@media (max-width:900px){ .cards{grid-template-columns:1fr} }
-@media (max-width:700px){ .group-h h2{font-size:18px} }
 @media (max-width:700px){
-  .wrap{padding:0 10px}
+  .wrap{padding:0 12px}
   .doc-header{position:static}
-  .doc-header h1{font-size:20px}
-  .kpi{gap:6px;margin:12px 0}
-  .kpi div{padding:8px}
+  .doc-header h1{font-size:18px}
   .filters .seg{flex:none}
-  .filters select.qsel{flex:1;min-width:0}
+  .filters select.qsel{flex:1 1 40%;min-width:0}
   .search{flex-basis:100%}
+  .seg-btn,.search,select.qsel{min-height:40px}
 }
-@media (max-width:360px){ .seg-btn{font-size:12px} }
-
 /* ---------- 動き・印刷 ---------- */
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 @media print{
   .doc-header{position:static}
-  .filters,.linkbtn,.chev,.callout{display:none}
+  .filters,.linkbtn,.chev,.more{display:none}
   .card-body{display:block!important}
   .card{break-inside:avoid}
   .print-cond{display:block!important}
 }
 .print-cond{display:none;font-size:12px;color:var(--ink-soft)}
 
-/* ---------- この型だけの部品 ---------- */
-.card.is-new .card-head{box-shadow:inset 3px 0 0 var(--accent)}
-.tag.new{--c:var(--accent);font-weight:700}
-.lead-p{margin:0;font-size:13px;color:var(--ink-soft)}
-.more{display:block;margin:0 auto 24px;min-height:40px;padding:0 20px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-.more:hover{background:var(--sunk)}
-.filters select.qsel{flex:1 1 140px;min-width:0}
-.sec p{margin:4px 0 0}
-.sec.how{--dot:var(--ink-faint)}
-.defs p{margin:8px 0 0}
 </style>
 </head>
 <body>
 <header class="doc-header">
   <div class="wrap">
-    <h1>終わったサービス図鑑</h1>
-    <div class="meta" id="meta"></div>
+    <div class="titlebar"><h1>終わったサービス図鑑</h1><div class="meta" id="meta"></div></div>
     <div class="filters">
       <div class="seg" id="seg" role="group" aria-label="表示"></div>
       <select class="qsel" id="cat" aria-label="分野"></select>
@@ -175,14 +135,13 @@ select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
       <select class="qsel" id="tag" aria-label="つまずき"></select>
       <input class="search" id="q" type="search" placeholder="名前や中身で探す（例：競争、時代）" aria-label="名前や中身で探す">
     </div>
-    <div class="status"><span id="cond"></span><button class="linkbtn" id="reset" title="絞り込みをすべて外します">リセット</button><button class="linkbtn" id="foldAll" aria-expanded="false" title="表示中のカードをすべて開閉します">すべて開く</button></div>
     <div class="print-cond" id="printCond"></div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="kpi" id="kpi"></div>
-  <div class="callout">終わったサービスや製品から、なぜ続かなかったのかを読む。理由には諸説ある</div>
+  <div class="status"><span id="cond"></span><span id="kpi"></span><span class="grow"></span><button class="linkbtn" id="reset" title="絞り込みをすべて外します">リセット</button><button class="linkbtn" id="foldAll" aria-expanded="false" title="表示中の項目をすべて開閉します">すべて開く</button></div>
+  <p class="lead-p">終わったサービスや製品から、なぜ続かなかったのかを読む。理由には諸説ある</p>
   <div class="cards" id="cards"></div>
   <div id="moreHost"></div>
 
@@ -256,30 +215,27 @@ function renderFilters(){
 
 /* ---------- KPI ---------- */
 function renderKpi(list){
-  const cats = new Set(list.map(d => d.cat)).size;
-  const items = [['表示中', list.length+'件'], [LABELS.cat, cats+'個'], ['新着', list.filter(isNew).length+'件'], ['全体', ITEMS.length+'件']];
-  $('#kpi').innerHTML = items.map(([k,v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+  $('#kpi').textContent = `新着 ${list.filter(isNew).length}件　全体 ${ITEMS.length}件`;
 }
 
 /* ---------- カード ---------- */
 function li(arr){ return arr.length ? '<ul>'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>' : '<div>—</div>'; }
 function cardHtml(d){
   const c = catOf(d.cat), open = S.open.has(d.name);
-  return `<article id="a-${ITEMS.indexOf(d)}" class="card${open?' open':''}${isNew(d)?' is-new':''}" style="--c:var(${colorOf(d.cat)})">
+  return `<article id="a-${ITEMS.indexOf(d)}" class="card${open?' open':''}${isNew(d)?' is-new':''}">
     <button class="card-head" data-id="${esc(d.name)}" aria-expanded="${open}">
-      <span class="icon" aria-hidden="true">${d.ic}</span>
       <span class="head-txt">
-        <span class="name" style="display:block">${esc(d.name)}</span>
-        <span class="one" style="display:block">${esc(d.one)}</span>
-        <span class="tags"><span class="tag">${esc(c.name)}</span><span class="tag plain">${esc(KINDS[d.kind])}</span><span class="tag plain">${esc(d.money)}</span>${isNew(d)?'<span class="tag new">新着</span>':''}</span>
+        <span class="name">${esc(d.name)}</span>
+        <span class="one">${esc(d.one)}</span>
+        <span class="tags"><span>${esc(c.name)}</span><span>${esc(KINDS[d.kind])}</span><span>${esc(d.money)}</span>${isNew(d)?'<span class="new">新着</span>':''}</span>
       </span>
       <span class="chev" aria-hidden="true">▼</span>
     </button>
     <div class="card-body">
-      <div class="sec how"><h3>どんなサービスだったか</h3><p>${esc(d.how)}</p></div>
-      <div class="sec good"><h3>良かった点</h3>${li(d.tricks)}</div>
-      <div class="sec bad"><h3>終わった理由</h3>${li(d.bad)}</div>
-      <div class="sec take"><h3>学び</h3><div class="take-box">${esc(d.take)}</div></div>
+      <div class="sec"><h3>どんなサービスだったか</h3><p>${esc(d.how)}</p></div>
+      <div class="sec"><h3>良かった点</h3>${li(d.tricks)}</div>
+      <div class="sec"><h3>終わった理由</h3>${li(d.bad)}</div>
+      <div class="sec take"><h3>学び</h3><p>${esc(d.take)}</p></div>
     </div>
   </article>`;
 }
