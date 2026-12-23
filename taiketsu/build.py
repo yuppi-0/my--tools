@@ -27,7 +27,7 @@ assert len(cats) <= 8, '分野は8つまで'
 t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 js = lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 html = (HERE / 'template.html').read_text(encoding='utf-8')
-for mark, val in (('/*ITEMS*/[]', js(items)), ('/*CATS*/[]', js(cats)), ('/*COUNT*/', f'{len(items)}件'),
+for mark, val in (('/*ITEMS*/[]', js(items)), ('/*CATS*/[]', js(cats)),
                   ('/*UPDATED*/', f'{t.year}年{t.month}月{t.day}日')):
     assert mark in html, mark
     html = html.replace(mark, val)

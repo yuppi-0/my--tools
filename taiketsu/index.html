@@ -2,121 +2,367 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>サービス対決 ver1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>サービス対決 ver2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#222;--sub:#667;--line:#e3e6ea;--accent:#2a8bd8;--sel:rgba(42,139,216,.16);--on:#fff;--good:#2e9d5b;--bad:#d9822b;--tip:#7b5cd6}
+/* ---------- 色 ---------- */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --sunk:#efede7;
+  --ink:#24231f; --ink-soft:#5d5a52; --ink-faint:#96928a;
+  --line:#e2dfd6; --line-strong:#cdc9bd;
+  --accent:#2f7fd0; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --cat-1:#e07a3f; --cat-2:#3c9a6b; --cat-3:#8a5cd0; --cat-4:#d65a8a; --cat-5:#c9a227; --cat-6:#2f9fb0; --cat-7:#7b6fd6; --cat-8:#b5734a;
+  --note-bg:#fbf4df; --note-ink:#6b5317;
+  --good:#2e8b57; --bad:#c94a3f;
+  --shadow:0 6px 20px color-mix(in srgb,var(--ink) 14%,transparent);
+  /* 画面イメージの暗い画面用。ダークモードでも暗いまま */
+  --night:#1e1d24; --on-night:#f2f0ea; --moon:#f6ecc4;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17171a; --surface:#212125; --sunk:#2a2a2f;
+    --ink:#ecebe6; --ink-soft:#b7b4ac; --ink-faint:#7e7b74;
+    --line:#34343a; --line-strong:#47474e;
+    --accent:#6aaef0;
+    --cat-1:#f0995f; --cat-2:#5cc08d; --cat-3:#ad86ec; --cat-4:#ee86ad; --cat-5:#e0c34f; --cat-6:#5cc3d3; --cat-7:#a49cf0; --cat-8:#d69a74;
+    --note-bg:#33301f; --note-ink:#e6d49a;
+    --good:#5cc08d; --bad:#ee7a6f;
+    --shadow:0 6px 20px color-mix(in srgb,var(--bg) 60%,transparent);
+  }
+}
+
+/* ---------- 土台 ---------- */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
-h1{font-size:20px;margin:0 0 4px}
-.lead{font-size:12px;color:var(--sub);margin:0 0 12px}
-.q{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:8px}
-.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;align-items:center}
-.row b{flex:none;font-size:11px;color:var(--sub);width:3.2em}
-.row button{flex:none;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:4px 10px;cursor:pointer;color:var(--ink);white-space:nowrap}
-.row button.on{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:600}
-.count{font-size:12px;color:var(--sub);margin:6px 0}
-.list{display:grid;gap:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px;cursor:pointer}
-.head .e{font-size:24px;flex:none}
-.head .t{flex:1;min-width:0}
-.head .n{font-size:15px;font-weight:700;display:block}
-.head .o{font-size:12px;color:var(--sub);display:block}
-.head .c{flex:none;color:var(--sub);transition:transform .15s}
-.card.open .head .c{transform:rotate(90deg)}
-.tags{display:flex;gap:4px;padding:0 12px 10px 46px;flex-wrap:wrap}
-.tag.new{background:var(--accent);color:var(--on);font-weight:700}
-.tag{font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;white-space:nowrap}
-.body{display:none;padding:0 12px 12px;border-top:1px solid var(--line)}
-.card.open .body{display:block}
-.body h3{font-size:12px;margin:12px 0 4px;display:flex;align-items:center;gap:6px}
-.body h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--accent))}
-.body p,.body ul{margin:0;font-size:13px}
-.body ul{padding-left:18px}
-.none{text-align:center;color:var(--sub);padding:24px 0;font-size:13px}
-.foot{margin-top:24px;font-size:12px;color:var(--sub)}
-.foot h2{font-size:13px;color:var(--ink);margin:0 0 6px}
-.foot dt{font-weight:700;color:var(--ink)}
-.foot dd{margin:0 0 6px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media print{.q,.row{display:none}.body{display:block}body{background:#fff}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.nw{white-space:nowrap}
+
+/* ---------- ヘッダー ---------- */
+.doc-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.doc-header .wrap{padding-top:14px;padding-bottom:10px}
+.doc-header h1{font-size:28px;line-height:1.3;white-space:nowrap}
+.meta{font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 絞り込み ---------- */
+.filters{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;
+  padding:0 12px;min-height:36px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg-btn:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 12%,transparent)}
+.search{flex:1;min-width:140px;min-height:40px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 12px}
+.search:focus{outline:none;border-color:var(--accent)}
+.status{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;min-height:36px;white-space:nowrap}
+
+/* ---------- KPI ---------- */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpi div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:18px}
+.kpi span{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+
+/* ---------- 使い方の囲み ---------- */
+.callout{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+
+/* ---------- カード ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card-head{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:inherit;
+  font:inherit;text-align:left;padding:14px;cursor:pointer;min-height:44px}
+.card-head:hover{background:var(--sunk)}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.head-txt{flex:1;min-width:0}
+.name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:6px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap;
+  color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.tag.plain{--c:var(--ink-soft)}
+.chev{flex:none;color:var(--ink-faint);font-size:12px;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.card-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.card.open .card-body{display:block}
+.sec{margin-top:12px}
+.sec h3{font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sec h3::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--dot)}
+.sec.good{--dot:var(--good)} .sec.bad{--dot:var(--bad)} .sec.take{--dot:var(--accent)}
+.sec ul{margin:4px 0 0;padding-left:1.2em}
+.sec li{margin:2px 0}
+.take-box{background:var(--accent-soft);border-radius:9px;padding:8px 12px;margin-top:4px}
+.src{margin-top:12px;font-size:11px;color:var(--ink-faint)}
+.src a{color:var(--ink-soft)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-faint);padding:40px 0}
+
+
+/* ---------- カテゴリの見出し ---------- */
+.group-h{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:14px 0 2px;white-space:nowrap}
+.group-h h2{font-size:20px}
+.group-h span{font-size:12px;color:var(--ink-soft)}
+.tag.feat{--c:var(--accent)}
+.store{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.dev{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.qsel{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);
+  font:inherit;font-size:13px;padding:0 10px;max-width:100%}
+select.qsel.on{background:var(--accent-soft);border-color:var(--accent)}
+
+/* ---------- 画面下 ---------- */
+.defs{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12px;color:var(--ink-soft)}
+.defs h2{font-size:18px;color:var(--ink);margin-bottom:6px}
+.defs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.defs dt{font-weight:700;white-space:nowrap}
+.defs dd{margin:0}
+.foot{margin-top:16px;font-size:11px;color:var(--ink-faint)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 画面の幅 ---------- */
+@media (max-width:900px){ .cards{grid-template-columns:1fr} }
+@media (max-width:700px){ .group-h h2{font-size:18px} }
+@media (max-width:700px){
+  .wrap{padding:0 10px}
+  .doc-header{position:static}
+  .doc-header h1{font-size:20px}
+  .kpi{gap:6px;margin:12px 0}
+  .kpi div{padding:8px}
+  .filters .seg{flex:none}
+  .filters select.qsel{flex:1;min-width:0}
+  .search{flex-basis:100%}
+}
+@media (max-width:360px){ .seg-btn{font-size:12px} }
+
+/* ---------- 動き・印刷 ---------- */
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+@media print{
+  .doc-header{position:static}
+  .filters,.linkbtn,.chev,.callout{display:none}
+  .card-body{display:block!important}
+  .card{break-inside:avoid}
+  .print-cond{display:block!important}
+}
+.print-cond{display:none;font-size:12px;color:var(--ink-soft)}
+
+/* ---------- この型だけの部品 ---------- */
+.card.is-new .card-head{box-shadow:inset 3px 0 0 var(--accent)}
+.tag.new{--c:var(--accent);font-weight:700}
+.lead-p{margin:0;font-size:13px;color:var(--ink-soft)}
+.more{display:block;margin:0 auto 24px;min-height:40px;padding:0 20px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.more:hover{background:var(--sunk)}
+.filters select.qsel{flex:1 1 140px;min-width:0}
+.sec p{margin:4px 0 0}
+.sec.how{--dot:var(--ink-faint)}
+.defs p{margin:8px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>サービス対決</h1>
-<p class="lead">似た2つのサービスを並べて、違いと選び方を読む。優劣はつけない。<span id="count"></span></p>
-<input class="q" id="q" type="search" placeholder="さがす（例：音楽、決済、コーヒー）" aria-label="検索">
-<div class="row" id="fc"></div>
-<div class="row" id="fk"></div>
-<div class="row" id="fm"></div>
-<div class="count" id="info"></div>
-<div class="list" id="list"></div>
-<div class="foot">
-<h2>用語と定義</h2>
-<dl><dt>分かれ目</dt><dd>2つの違いが一番出る点（使い心地、経済圏、売り方など）。</dd><dt>向く人</dt><dd>どちらかが良い悪いではなく、使い方による向き不向き。</dd></dl>
-<p>内容は、広く知られている情報をもとにまとめた読み物。優劣はつけない。数字や時期は載せない。</p>
-<p>データ更新日：2026年12月23日</p>
-</div>
-</div>
+<header class="doc-header">
+  <div class="wrap">
+    <h1>サービス対決</h1>
+    <div class="meta" id="meta"></div>
+    <div class="filters">
+      <div class="seg" id="seg" role="group" aria-label="表示"></div>
+      <select class="qsel" id="cat" aria-label="分野"></select>
+      <select class="qsel" id="kind" aria-label="種類"></select>
+      <select class="qsel" id="tag" aria-label="分かれ目"></select>
+      <input class="search" id="q" type="search" placeholder="名前や中身で探す（例：音楽、決済）" aria-label="名前や中身で探す">
+    </div>
+    <div class="status"><span id="cond"></span><button class="linkbtn" id="reset" title="絞り込みをすべて外します">リセット</button><button class="linkbtn" id="foldAll" aria-expanded="false" title="表示中のカードをすべて開閉します">すべて開く</button></div>
+    <div class="print-cond" id="printCond"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpi" id="kpi"></div>
+  <div class="callout">似た2つのサービスを並べて、違いと選び方を読む。優劣はつけない</div>
+  <div class="cards" id="cards"></div>
+  <div id="moreHost"></div>
+
+  <section class="defs">
+    <h2>用語と定義</h2>
+    <dl>
+      <dt>分かれ目</dt><dd>2つの違いが一番出る点（使い心地、経済圏、売り方など）。</dd>
+      <dt>向く人</dt><dd>どちらかが良い悪いではなく、使い方による向き不向き。</dd>
+      <dt>新着</dt><dd>追加してから7日以内のもの。</dd>
+    </dl>
+    <p>内容は、広く知られている情報をもとにまとめた読み物。優劣はつけない。数字や時期は載せない。</p>
+    <div class="foot">データ更新日：<span id="upd"></span>　｜　ver2</div>
+  </section>
+</main>
+<script id="appData" type="application/json">[{"ic": "🎵", "name": "Spotify vs Apple Music", "kind": "a", "money": "使い心地", "one": "どちらも定番の音楽配信", "how": "おすすめや共有に力を入れる流れと、自社の端末との一体感を生かす流れ", "tricks": ["Spotify：無料版があり、おすすめや共有が強いと言われる", "Apple Music：Apple製品との連携が自然"], "bad": ["Spotify：無料から試して、おすすめを広げたい人", "Apple Music：Apple製品を中心に使う人"], "take": "入り口を広く開ける形と、自社の仲間をつなぐ形の違い", "cat": "media", "added": ""}, {"ic": "🎬", "name": "Netflix vs Amazonプライム", "kind": "w", "money": "束ね方", "one": "どちらも動画を見られる会員制", "how": "動画を中心に据える形と、会員特典の1つとして束ねる形", "tricks": ["Netflix：作品の企画と出し方に力を入れる", "Amazonプライム：配送や音楽などと一緒に使える"], "bad": ["Netflix：動画をたくさん見る人", "Amazonプライム：買い物もよくする人"], "take": "1つに絞って磨くか、まとめて価値を足すか", "cat": "media", "added": ""}, {"ic": "🧢", "name": "メルカリ vs ヤフオク", "kind": "a", "money": "売り方", "one": "どちらも個人間で売り買いできる", "how": "気軽に出品して買う形と、値段を競り合う形も使える形", "tricks": ["メルカリ：写真と数回の操作で出せると言われる", "ヤフオク：競り合いで値段が上がることがある"], "bad": ["メルカリ：手軽に売りたい人", "ヤフオク：珍しい物を売買したい人"], "take": "売り方の仕組みで、集まる人と品が変わる", "cat": "money", "added": ""}, {"ic": "📱", "name": "PayPay vs 楽天ペイ", "kind": "a", "money": "経済圏", "one": "どちらもスマホで払える決済", "how": "それぞれの会社のサービスとつながっている", "tricks": ["PayPay：QRで手軽に払える", "楽天ペイ：楽天のサービスとポイントがつながる"], "bad": ["PayPay：幅広い店で手軽に使いたい人", "楽天ペイ：楽天のサービスをよく使う人"], "take": "決済は、ほかのサービスとのつながりで選ばれる", "cat": "money", "added": ""}, {"ic": "👕", "name": "ユニクロ vs しまむら", "kind": "s", "money": "売り方", "one": "どちらも身近な衣料品の店", "how": "自社で企画した定番を磨く形と、幅広い品を安く並べる形", "tricks": ["ユニクロ：同じ品を磨き続ける", "しまむら：幅広い品ぞろえで、探す楽しみがある"], "bad": ["ユニクロ：定番の服を買う人", "しまむら：掘り出し物を探す人"], "take": "定番を深く磨くか、幅広く並べるか", "cat": "life", "added": ""}, {"ic": "☕", "name": "スターバックス vs ドトール", "kind": "s", "money": "過ごし方", "one": "どちらもコーヒーの店", "how": "ゆっくり過ごす場所を売る形と、手軽さと値段を大事にする形", "tricks": ["スターバックス：居心地や接客が強みと言われる", "ドトール：手軽に入りやすい"], "bad": ["スターバックス：腰を落ち着けたい人", "ドトール：さっと立ち寄りたい人"], "take": "商品だけでなく、使う時間の長さでも店が変わる", "cat": "life", "added": ""}, {"ic": "🐧", "name": "ドン・キホーテ vs 無印良品", "kind": "s", "money": "買い方", "one": "どちらも幅広い品がある店", "how": "探す楽しみが強い店と、世界観で選べる店", "tricks": ["ドン・キホーテ：高く積まれた商品を探す楽しみ", "無印良品：飾りを抑えた統一感"], "bad": ["ドン・キホーテ：宝探しをしたい人", "無印良品：迷わず選びたい人"], "take": "情報を増やす見せ方と、減らす見せ方", "cat": "life", "added": ""}, {"ic": "🛵", "name": "Uber Eats vs 出前館", "kind": "a", "money": "配達の仕組み", "one": "どちらもスマホで頼める料理の宅配", "how": "配達パートナーに運んでもらう形と、お店や提携の配達網で運ぶ形", "tricks": ["Uber Eats：世界に広がる配達網で、使える店の幅が広いと言われる", "出前館：日本で長く続き、お店自身の配達とも組み合わせている"], "bad": ["Uber Eats：いろいろな店から選んで頼みたい人", "出前館：なじみの店の出前をそのまま頼みたい人"], "take": "同じ「宅配」でも、誰がどう運ぶかの仕組みが違う", "added": "2026-12-23", "cat": "life"}, {"ic": "🧱", "name": "Notion vs Googleドキュメント", "kind": "w", "money": "組み方", "one": "どちらも文書をつくる道具", "how": "自由に部品を組む形と、文書を書くことに絞る形", "tricks": ["Notion：文書と表を同じ場所で組める", "Googleドキュメント：みんなで書くのが簡単"], "bad": ["Notion：自分に合わせて組みたい人", "Googleドキュメント：すぐ共同で書きたい人"], "take": "自由さを取るか、迷わなさを取るか", "cat": "tool", "added": ""}]</script>
 <script>
-(function(){'use strict';
-/* ---------- データ ---------- */
-const ITEMS=[{"ic": "🎵", "name": "Spotify vs Apple Music", "kind": "a", "money": "使い心地", "one": "どちらも定番の音楽配信", "how": "おすすめや共有に力を入れる流れと、自社の端末との一体感を生かす流れ", "tricks": ["Spotify：無料版があり、おすすめや共有が強いと言われる", "Apple Music：Apple製品との連携が自然"], "bad": ["Spotify：無料から試して、おすすめを広げたい人", "Apple Music：Apple製品を中心に使う人"], "take": "入り口を広く開ける形と、自社の仲間をつなぐ形の違い", "cat": "media", "added": ""}, {"ic": "🎬", "name": "Netflix vs Amazonプライム", "kind": "w", "money": "束ね方", "one": "どちらも動画を見られる会員制", "how": "動画を中心に据える形と、会員特典の1つとして束ねる形", "tricks": ["Netflix：作品の企画と出し方に力を入れる", "Amazonプライム：配送や音楽などと一緒に使える"], "bad": ["Netflix：動画をたくさん見る人", "Amazonプライム：買い物もよくする人"], "take": "1つに絞って磨くか、まとめて価値を足すか", "cat": "media", "added": ""}, {"ic": "🧢", "name": "メルカリ vs ヤフオク", "kind": "a", "money": "売り方", "one": "どちらも個人間で売り買いできる", "how": "気軽に出品して買う形と、値段を競り合う形も使える形", "tricks": ["メルカリ：写真と数回の操作で出せると言われる", "ヤフオク：競り合いで値段が上がることがある"], "bad": ["メルカリ：手軽に売りたい人", "ヤフオク：珍しい物を売買したい人"], "take": "売り方の仕組みで、集まる人と品が変わる", "cat": "money", "added": ""}, {"ic": "📱", "name": "PayPay vs 楽天ペイ", "kind": "a", "money": "経済圏", "one": "どちらもスマホで払える決済", "how": "それぞれの会社のサービスとつながっている", "tricks": ["PayPay：QRで手軽に払える", "楽天ペイ：楽天のサービスとポイントがつながる"], "bad": ["PayPay：幅広い店で手軽に使いたい人", "楽天ペイ：楽天のサービスをよく使う人"], "take": "決済は、ほかのサービスとのつながりで選ばれる", "cat": "money", "added": ""}, {"ic": "👕", "name": "ユニクロ vs しまむら", "kind": "s", "money": "売り方", "one": "どちらも身近な衣料品の店", "how": "自社で企画した定番を磨く形と、幅広い品を安く並べる形", "tricks": ["ユニクロ：同じ品を磨き続ける", "しまむら：幅広い品ぞろえで、探す楽しみがある"], "bad": ["ユニクロ：定番の服を買う人", "しまむら：掘り出し物を探す人"], "take": "定番を深く磨くか、幅広く並べるか", "cat": "life", "added": ""}, {"ic": "☕", "name": "スターバックス vs ドトール", "kind": "s", "money": "過ごし方", "one": "どちらもコーヒーの店", "how": "ゆっくり過ごす場所を売る形と、手軽さと値段を大事にする形", "tricks": ["スターバックス：居心地や接客が強みと言われる", "ドトール：手軽に入りやすい"], "bad": ["スターバックス：腰を落ち着けたい人", "ドトール：さっと立ち寄りたい人"], "take": "商品だけでなく、使う時間の長さでも店が変わる", "cat": "life", "added": ""}, {"ic": "🐧", "name": "ドン・キホーテ vs 無印良品", "kind": "s", "money": "買い方", "one": "どちらも幅広い品がある店", "how": "探す楽しみが強い店と、世界観で選べる店", "tricks": ["ドン・キホーテ：高く積まれた商品を探す楽しみ", "無印良品：飾りを抑えた統一感"], "bad": ["ドン・キホーテ：宝探しをしたい人", "無印良品：迷わず選びたい人"], "take": "情報を増やす見せ方と、減らす見せ方", "cat": "life", "added": ""}, {"ic": "🛵", "name": "Uber Eats vs 出前館", "kind": "a", "money": "配達の仕組み", "one": "どちらもスマホで頼める料理の宅配", "how": "配達パートナーに運んでもらう形と、お店や提携の配達網で運ぶ形", "tricks": ["Uber Eats：世界に広がる配達網で、使える店の幅が広いと言われる", "出前館：日本で長く続き、お店自身の配達とも組み合わせている"], "bad": ["Uber Eats：いろいろな店から選んで頼みたい人", "出前館：なじみの店の出前をそのまま頼みたい人"], "take": "同じ「宅配」でも、誰がどう運ぶかの仕組みが違う", "added": "2026-12-23", "cat": "life"}, {"ic": "🧱", "name": "Notion vs Googleドキュメント", "kind": "w", "money": "組み方", "one": "どちらも文書をつくる道具", "how": "自由に部品を組む形と、文書を書くことに絞る形", "tricks": ["Notion：文書と表を同じ場所で組める", "Googleドキュメント：みんなで書くのが簡単"], "bad": ["Notion：自分に合わせて組みたい人", "Googleドキュメント：すぐ共同で書きたい人"], "take": "自由さを取るか、迷わなさを取るか", "cat": "tool", "added": ""}];
-const CATS=[{"id": "media", "name": "音楽・動画"}, {"id": "money", "name": "お金・買い物"}, {"id": "life", "name": "暮らし・店"}, {"id": "tool", "name": "道具・仕事"}];
-const KINDS={a:'アプリ',w:'Webサービス',s:'実店舗・ビジネス',b:'その他'};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MONEYS=[...new Set(ITEMS.map(d=>d.money))];
-const catName=Object.fromEntries(CATS.map(c=>[c.id,c.name]));
-const F={q:'',cat:'',kind:'',money:'',open:'',new:false};
-const isNew=d=>d.added&&(Date.now()-new Date(d.added).getTime())<8*864e5;
-$('#count').textContent='9件';
+(function(){ 'use strict';
+/* ---------- データ ----------
+   サービス名・製品名は固有名詞だが、公開されている名前で伏せる理由がない。
+   ルールE（固有名詞は書かない）は社外秘を守るための決まりなので、ここでは外している（app-zukan と同じ扱い）。
+   中身は build.py が流し込む。このファイルは手で直さない（common/make_tools.py が作る）。 */
+const ITEMS = JSON.parse(document.getElementById('appData').textContent);
+const CATS = [{"id": "media", "name": "音楽・動画"}, {"id": "money", "name": "お金・買い物"}, {"id": "life", "name": "暮らし・店"}, {"id": "tool", "name": "道具・仕事"}];
+const KINDS = {a:'アプリ',w:'Webサービス',s:'実店舗・ビジネス',b:'その他'};
+const UPDATED = '2026年12月23日';
+const LABELS = {cat:'分野', kind:'種類', tag:'分かれ目'};
+const INITIAL = 100;          // 一覧の初期件数（付録1）
+const NEW_DAYS = 7;           // 「新着」の日数
+const CAT_COLORS = ['--cat-1','--cat-2','--cat-3','--cat-4','--cat-5','--cat-6','--cat-7','--cat-8'];
+
+/* ---------- 共通 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf = id => CATS.find(c => c.id === id);
+const colorOf = id => CAT_COLORS[CATS.findIndex(c => c.id === id) % CAT_COLORS.length];
+const isNew = d => d.added && (Date.now() - new Date(d.added).getTime()) < (NEW_DAYS + 1) * 864e5;
+const S = {view:'all', cat:'all', kind:'all', tag:'all', q:'', limit:INITIAL, open:new Set()};
+const VIEWS = [{id:'all',label:'すべて'},{id:'new',label:'新着'}];
+const TAGS = [...new Set(ITEMS.map(d => d.money))];
+let printing = false;
+
 /* ---------- 絞り込み ---------- */
-function chips(id,label,key,opts){
-  $(id).innerHTML=`<b>${label}</b>`+[['','すべて'],...opts].map(o=>`<button data-k="${key}" data-v="${esc(o[0])}" class="${F[key]===o[0]?'on':''}">${esc(o[1])}</button>`).join('');
+function matchQ(d, q){
+  return !q || [d.name,d.one,d.how,d.money,d.take,catOf(d.cat).name,...d.tricks,...d.bad].join(' ').toLowerCase().includes(q);
 }
-function filters(){
-  chips('#fc','分野','cat',CATS.map(c=>[c.id,c.name]));
-  $('#fc').insertAdjacentHTML('beforeend',`<button data-k="new" data-v="1" class="${F.new?'on':''}">新着のみ</button>`);
-  chips('#fk','種類','kind',Object.keys(KINDS).filter(k=>ITEMS.some(d=>d.kind===k)).map(k=>[k,KINDS[k]]));
-  chips('#fm','分かれ目','money',MONEYS.map(m=>[m,m]));
+function filtered(skip){
+  const q = S.q.trim().toLowerCase();
+  const r = ITEMS.filter(d => (S.view === 'all' || isNew(d))
+    && (skip === 'cat' || S.cat === 'all' || d.cat === S.cat)
+    && (skip === 'kind' || S.kind === 'all' || d.kind === S.kind)
+    && (skip === 'tag' || S.tag === 'all' || d.money === S.tag)
+    && matchQ(d, q));
+  // 新しい順（同じ追加日は、もとの並びのまま）
+  return r.map((d, i) => [d, i]).sort((a, b) => (b[0].added || '').localeCompare(a[0].added || '') || a[1] - b[1]).map(x => x[0]);
 }
-function hit(d){
-  if(F.cat&&d.cat!==F.cat)return false;
-  if(F.kind&&d.kind!==F.kind)return false;
-  if(F.money&&d.money!==F.money)return false;
-  if(F.new&&!isNew(d))return false;
-  if(!F.q)return true;
-  return [d.name,d.one,d.how,d.money,...d.tricks,...d.bad,d.take].join(' ').includes(F.q);
+function fillSelect(id, label, opts, skip, key){
+  const base = filtered(skip);
+  $(id).innerHTML = `<option value="all">${esc(label)}：すべて</option>` +
+    opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}（${base.filter(d => d[key] === v).length}）</option>`).join('');
+  $(id).value = S[id.slice(1)];
+  $(id).classList.toggle('on', S[id.slice(1)] !== 'all');
 }
-/* ---------- 一覧 ---------- */
+function renderFilters(){
+  $('#seg').innerHTML = VIEWS.map(v =>
+    `<button class="seg-btn" data-id="${v.id}" aria-pressed="${S.view===v.id}">${esc(v.label)}</button>`).join('');
+  fillSelect('#cat', LABELS.cat, CATS.map(c => [c.id, c.name]), 'cat', 'cat');
+  fillSelect('#kind', LABELS.kind, Object.keys(KINDS).filter(k => ITEMS.some(d => d.kind === k)).map(k => [k, KINDS[k]]), 'kind', 'kind');
+  fillSelect('#tag', LABELS.tag, TAGS.map(t => [t, t]), 'tag', 'money');
+}
+
+/* ---------- KPI ---------- */
+function renderKpi(list){
+  const cats = new Set(list.map(d => d.cat)).size;
+  const items = [['表示中', list.length+'件'], [LABELS.cat, cats+'個'], ['新着', list.filter(isNew).length+'件'], ['全体', ITEMS.length+'件']];
+  $('#kpi').innerHTML = items.map(([k,v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+}
+
+/* ---------- カード ---------- */
+function li(arr){ return arr.length ? '<ul>'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>' : '<div>—</div>'; }
+function cardHtml(d){
+  const c = catOf(d.cat), open = S.open.has(d.name);
+  return `<article id="a-${ITEMS.indexOf(d)}" class="card${open?' open':''}${isNew(d)?' is-new':''}" style="--c:var(${colorOf(d.cat)})">
+    <button class="card-head" data-id="${esc(d.name)}" aria-expanded="${open}">
+      <span class="icon" aria-hidden="true">${d.ic}</span>
+      <span class="head-txt">
+        <span class="name" style="display:block">${esc(d.name)}</span>
+        <span class="one" style="display:block">${esc(d.one)}</span>
+        <span class="tags"><span class="tag">${esc(c.name)}</span><span class="tag plain">${esc(KINDS[d.kind])}</span><span class="tag plain">${esc(d.money)}</span>${isNew(d)?'<span class="tag new">新着</span>':''}</span>
+      </span>
+      <span class="chev" aria-hidden="true">▼</span>
+    </button>
+    <div class="card-body">
+      <div class="sec how"><h3>一番の違い</h3><p>${esc(d.how)}</p></div>
+      <div class="sec good"><h3>それぞれの持ち味</h3>${li(d.tricks)}</div>
+      <div class="sec bad"><h3>向く人</h3>${li(d.bad)}</div>
+      <div class="sec take"><h3>比べて学べること</h3><div class="take-box">${esc(d.take)}</div></div>
+    </div>
+  </article>`;
+}
+function renderCards(list){
+  if(!list.length){ $('#cards').innerHTML = '<div class="empty">当てはまるものがありません</div>'; $('#moreHost').innerHTML = ''; return; }
+  const shown = list.slice(0, S.limit);
+  let html = '';
+  CATS.forEach(c => {
+    const g = shown.filter(d => d.cat === c.id);
+    if(!g.length) return;
+    html += `<div class="group-h"><h2>${esc(c.name)}</h2><span>${list.filter(d => d.cat === c.id).length}件</span></div>` + g.map(cardHtml).join('');
+  });
+  $('#cards').innerHTML = html;
+  $('#moreHost').innerHTML = list.length > S.limit
+    ? `<button class="more" id="more">もっと見る（${S.limit}件表示中／全${list.length}件）</button>` : '';
+}
+
+/* ---------- 全体の描き直し ---------- */
 function render(){
-  const rows=ITEMS.filter(hit);
-  $('#info').textContent=`${ITEMS.length}件中 ${rows.length}件`;
-  $('#list').innerHTML=rows.length?rows.map(d=>{
-    const open=F.open===d.name;
-    return `<div class="card${open?' open':''}" id="c-${ITEMS.indexOf(d)}">
-<button class="head" data-n="${esc(d.name)}" aria-expanded="${open}"><span class="e">${d.ic}</span><span class="t"><span class="n">${esc(d.name)}</span><span class="o">${esc(d.one)}</span></span><span class="c">›</span></button>
-<div class="tags"><span class="tag">${esc(catName[d.cat])}</span><span class="tag">${KINDS[d.kind]}</span><span class="tag">${esc(d.money)}</span>${isNew(d)?'<span class="tag new">新着</span>':''}</div>
-<div class="body"><h3>一番の違い</h3><p>${esc(d.how)}</p>
-<h3 style="--dot:var(--good)">それぞれの持ち味</h3><ul>${d.tricks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h3 style="--dot:var(--bad)">向く人</h3><ul>${d.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h3 style="--dot:var(--tip)">比べて学べること</h3><p>${esc(d.take)}</p></div></div>`}).join(''):'<div class="none">見つかりませんでした</div>';
+  const list = filtered();
+  renderFilters(); renderKpi(list); renderCards(list);
+  const parts = [];
+  if(S.view === 'new') parts.push('新着');
+  if(S.cat !== 'all') parts.push(catOf(S.cat).name);
+  if(S.kind !== 'all') parts.push(KINDS[S.kind]);
+  if(S.tag !== 'all') parts.push(S.tag);
+  if(S.q.trim()) parts.push(`「${S.q.trim()}」`);
+  if(!parts.length) parts.push('すべて');
+  $('#cond').textContent = `${parts.join('・')}：${list.length}件`;
+  $('#printCond').textContent = `条件：${parts.join('・')}`;
+  $('#reset').hidden = parts[0] === 'すべて';
+  const allOpen = list.length && list.every(d => S.open.has(d.name));
+  $('#foldAll').textContent = allOpen ? 'すべて閉じる' : 'すべて開く';
+  $('#foldAll').setAttribute('aria-expanded', String(!!allOpen));
+  syncUrl();
 }
+function syncUrl(){
+  if(printing) return;
+  const names = [...S.open];
+  history.replaceState(null, '', names.length === 1 ? '#' + encodeURIComponent(names[0]) : location.pathname + location.search);
+}
+
 /* ---------- 操作 ---------- */
-let comp=false;
-$('#q').addEventListener('compositionstart',()=>comp=true);
-$('#q').addEventListener('compositionend',()=>{comp=false;F.q=$('#q').value.trim();render()});
-$('#q').addEventListener('input',()=>{if(comp)return;F.q=$('#q').value.trim();render()});
-['#fc','#fk','#fm'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='new')F.new=!F.new;else F[b.dataset.k]=b.dataset.v;filters();render()});
-$('#list').onclick=e=>{const b=e.target.closest('.head');if(!b)return;const n=b.dataset.n;F.open=F.open===n?'':n;history.replaceState(null,'',F.open?'#'+encodeURIComponent(n):location.pathname+location.search);render()};
-const h0=decodeURIComponent(location.hash.slice(1));if(ITEMS.some(d=>d.name===h0))F.open=h0;
-filters();render();
-if(F.open){const i=ITEMS.findIndex(d=>d.name===F.open);const c=$('#c-'+i);if(c)c.scrollIntoView({block:'start'})}
+$('#seg').addEventListener('click', e => {
+  const b = e.target.closest('.seg-btn'); if(!b) return;
+  S.view = b.dataset.id; S.limit = INITIAL; render();
+});
+['cat','kind','tag'].forEach(k => $('#'+k).addEventListener('change', e => { S[k] = e.target.value; S.limit = INITIAL; render(); window.scrollTo({top:0}); }));
+let composing = false;
+$('#q').addEventListener('compositionstart', () => composing = true);
+$('#q').addEventListener('compositionend', e => { composing = false; S.q = e.target.value; S.limit = INITIAL; render(); });
+$('#q').addEventListener('input', e => { if(composing) return; S.q = e.target.value; S.limit = INITIAL; render(); });
+$('#q').addEventListener('keydown', e => {
+  if(e.isComposing || composing) return;
+  if(e.key === 'Escape'){ e.target.value = ''; S.q = ''; render(); }
+});
+$('#reset').addEventListener('click', () => { Object.assign(S, {view:'all', cat:'all', kind:'all', tag:'all', q:'', limit:INITIAL}); $('#q').value = ''; render(); });
+$('#cards').addEventListener('click', e => {
+  const h = e.target.closest('.card-head'); if(!h) return;
+  const id = h.dataset.id;
+  S.open.has(id) ? S.open.delete(id) : S.open.add(id);
+  h.parentElement.classList.toggle('open', S.open.has(id));
+  h.setAttribute('aria-expanded', String(S.open.has(id)));
+  const list = filtered(), allOpen = list.length && list.every(d => S.open.has(d.name));
+  $('#foldAll').textContent = allOpen ? 'すべて閉じる' : 'すべて開く';
+  syncUrl();
+});
+$('#moreHost').addEventListener('click', e => { if(e.target.closest('#more')){ S.limit += INITIAL; render(); } });
+$('#foldAll').addEventListener('click', () => {
+  const list = filtered();
+  const allOpen = list.every(d => S.open.has(d.name));
+  list.forEach(d => allOpen ? S.open.delete(d.name) : S.open.add(d.name));
+  render();
+});
+window.addEventListener('beforeprint', () => { printing = true; S.limit = ITEMS.length; filtered().forEach(d => S.open.add(d.name)); render(); });
+window.addEventListener('afterprint', () => { printing = false; S.limit = INITIAL; render(); });
+
+/* ---------- 起動 ---------- */
+$('#meta').textContent = `期間：${UPDATED}時点　出典：広く知られた情報をもとにClaudeがまとめたもの`;
+$('#upd').textContent = UPDATED;
+const h0 = decodeURIComponent(location.hash.slice(1));
+if(ITEMS.some(d => d.name === h0)) S.open.add(h0);
+render();
+if(S.open.size){ const d = ITEMS.find(x => S.open.has(x.name)); const el = document.getElementById('a-' + ITEMS.indexOf(d)); if(el) el.scrollIntoView({block:'start'}); }
 })();
 </script>
 </body>
