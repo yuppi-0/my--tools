@@ -37,7 +37,7 @@ def main(ranking_path):
                  'dev': f['tags'][-1], 'good': f['good'], 'bad': f['bad'], 'link': ''}
             rows.append(r)
         r.update({'feat': True, 'take': f['take'], 'src': f['src'], 'mock': f['id']})
-    cats = [{'id': k, 'label': v, 'icon': CAT_ICON[k]} for k, v in rk['cats'].items()]
+    cats = [{'id': k, 'label': v, 'icon': ''} for k, v in rk['cats'].items()]
     order = {c['id']: i for i, c in enumerate(cats)}
     rows.sort(key=lambda r: (order[r['cat']], r['rank'] or 99))
     data = {'updated': rk['fetched'], 'period': rk['fetched'][:4] + '年12月時点',
