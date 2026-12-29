@@ -1,0 +1,192 @@
+[
+ {
+  "store": "マクドナルド",
+  "parser": "mcdonalds",
+  "file": "mcdonalds-0.html",
+  "url": "https://www.mcdonalds.co.jp/quality/allergy_Nutrition/nutrient/",
+  "title": "公式 栄養成分一覧表",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": "1食当たり。ドリンクの氷・ミルクなどの扱いは公式の備考を確認してください。"
+ },
+ {
+  "store": "ほっともっと",
+  "parser": "plenus",
+  "file": "plenus-1.html",
+  "url": "https://www.hottomotto.com/menu_list/info/1",
+  "title": "公式 アレルギー・栄養成分情報",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": "弁当は「ごはん並盛」の値です。ほかの量は公式ページで確認してください。"
+ },
+ {
+  "store": "やよい軒",
+  "parser": "plenus",
+  "file": "plenus-2.html",
+  "url": "https://www.yayoiken.com/menu_list/info/13",
+  "title": "公式 アレルギー・栄養成分情報(東京都)",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": "定食・朝食は白米の値です。漬物・卓上調味料は含みません（東京都版）。"
+ },
+ {
+  "store": "はなまるうどん",
+  "parser": "hanamaru",
+  "file": "hanamaru-3.pdf",
+  "url": "https://www.hanamaruudon.com/assets/pdf/allergy.pdf",
+  "title": "公式PDF メニューカロリー・アレルギー情報",
+  "date": "2026-12-25 改定",
+  "checked": "2026-12-29",
+  "note": "小・中・大は料理名に付けています。"
+ },
+ {
+  "store": "フレッシュネスバーガー",
+  "parser": "freshness",
+  "file": "freshness-4.pdf",
+  "url": "https://www.freshnessburger.co.jp/pdf/seibun.pdf",
+  "title": "公式PDF 栄養成分表",
+  "date": "2026-12-02 更新",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "鎌倉パスタ",
+  "parser": "kamakura",
+  "file": "kamakura-5.pdf",
+  "url": "https://www.saint-marc-hd.jp/allergy_check/files/co/allergen/alle_kamakura.pdf",
+  "title": "公式PDF カロリー・栄養成分・アレルゲン一覧表",
+  "date": "2026-12-25 更新",
+  "checked": "2026-12-29",
+  "note": "公式PDFの全メニュー（店舗限定を含む）です。"
+ },
+ {
+  "store": "CoCo壱番屋",
+  "parser": "coco",
+  "file": "coco-6.pdf",
+  "url": "https://www.ichibanya.co.jp/menu/pdf/nutrition.pdf",
+  "title": "公式PDF 栄養成分情報",
+  "date": "2026-12-24 現在",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "デニーズ",
+  "parser": "dennys",
+  "file": "dennys-7.pdf",
+  "url": "https://www.dennys.jp/safety/pdf/nutritive_value_A.pdf?261002",
+  "title": "公式PDF 栄養成分一覧表(店内メニュー)",
+  "date": "2026-12-09 更新",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "リンガーハット",
+  "parser": "ringerhut",
+  "file": "ringerhut-8.html",
+  "url": "https://www.ringerhut.jp/quality/allergy-nutrition_value/",
+  "title": "公式 アレルギー・栄養価情報",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "びっくりドンキー",
+  "parser": "donkey",
+  "file": "donkey-9.pdf",
+  "url": "https://www.bikkuri-donkey.com/control-panel/uploads/2026/08/2026_0826_nutrition.pdf",
+  "title": "公式PDF 栄養成分データ集",
+  "date": "2026-08-26 版",
+  "checked": "2026-12-29",
+  "note": "公式PDFの版が2026年8月のため、季節商品は現在と違う場合があります。"
+ },
+ {
+  "store": "ロイヤルホスト",
+  "parser": "royalhost",
+  "file": "royalhost-10.pdf",
+  "url": "https://www.royalhost.jp/safety/images/defaultl_allergen_list_261209.pdf",
+  "title": "公式PDF 栄養成分表示・アレルギー物質一覧表",
+  "date": "2026-12-09 版",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "日高屋",
+  "parser": "hidakaya",
+  "file": "hidakaya-11.html",
+  "url": "https://hidakaya.hiday.co.jp/hits/ja/menu/energy.html",
+  "title": "公式 主要商品エネルギー表",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": "公開されているのはエネルギーと食塩相当量だけです（日高屋・来来軒・焼鳥日高）。"
+ },
+ {
+  "store": "大戸屋",
+  "parser": "ootoya",
+  "file": "ootoya-12.html",
+  "url": "https://www.ootoya.com/menu_list/info/nutrition/27186",
+  "title": "公式 栄養成分情報(池袋東口店)",
+  "date": "",
+  "checked": "2026-12-29",
+  "note": "池袋東口店の掲載分です。炭水化物は 糖質＋食物繊維 で出しています。"
+ },
+ {
+  "store": "吉野家",
+  "parser": "yoshinoya",
+  "file": "yoshinoya-13.pdf",
+  "url": "https://www.yoshinoya.com/pdf/allergy/",
+  "title": "公式PDF メニュー別・栄養成分・アレルギー物質一覧",
+  "date": "267号 2026-12-25 現在",
+  "checked": "2026-12-29",
+  "note": "公式PDF267号の日本語版（吉野家・C&C・地域限定）から読み取っています。"
+ },
+ {
+  "store": "すき家",
+  "parser": "sukiya",
+  "file": "sukiya-14.pdf",
+  "url": "https://images.zensho.co.jp/materials/sukiya/allergen/nutrition.pdf",
+  "title": "公式PDF すき家メニュー 栄養成分一覧表",
+  "date": "2026-12-22 更新",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "とんかつ濵かつ",
+  "parser": "hamakatsu",
+  "file": "hamakatsu-16.pdf",
+  "url": "https://www.hamakatsu.jp/quality/allergy/pdf/allergy-nutrition_value_13_1.pdf?2514",
+  "title": "公式PDF 栄養成分＆アレルギー情報",
+  "date": "2026-09-09 現在",
+  "checked": "2026-12-29",
+  "note": ""
+ },
+ {
+  "store": "モスバーガー",
+  "parser": "mos",
+  "file": "mos.pdf",
+  "url": "https://www.mos.jp/menu/pdf/nutrition.pdf",
+  "title": "公式PDF 栄養成分表",
+  "date": "2026-12-28 版",
+  "checked": "2026-12-29",
+  "note": "アイスドリンクは氷を抜いた値です。"
+ },
+ {
+  "store": "松屋",
+  "parser": "matsuya",
+  "file": "matsuya.pdf",
+  "url": "https://www.matsuyafoods.co.jp/matsuya/pdf/261229_nutritional_matsuya.pdf",
+  "title": "公式PDF 栄養成分・アレルゲン一覧",
+  "date": "2026-12-29 版",
+  "checked": "2026-12-29",
+  "note": "定食などの値には、付属の調味料とみそ汁を含みます（卓上の調味料は除く）。"
+ },
+ {
+  "store": "なか卯",
+  "parser": "nakau",
+  "file": "nakau.pdf",
+  "url": "https://images.zensho.co.jp/materials/nakau/allergen/nutrition.pdf",
+  "title": "公式PDF 栄養成分一覧表",
+  "date": "2026-12-23 版",
+  "checked": "2026-12-29",
+  "note": ""
+ }
+]

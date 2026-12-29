@@ -13,6 +13,7 @@
 | [taiketsu](taiketsu/) | サービス対決。似た2つを並べて違いを読む。毎朝1件増える。 |
 | [fan-matome](fan-matome/) | ピクミンとハンタのファンまとめ。 |
 | [furikaeri](furikaeri/) | 1年の振り返りシート。書き込んで、ファイルに保存して使う編集型。 |
+| [chain-menu](chain-menu/) | 外食チェーン 栄養ダッシュボード。メニューを横断して探し、食塩などを合計する。 [開く](https://yuppi-0.github.io/my--tools/chain-menu/) |
 | [shishitsu](shishitsu/) | 人間の資質図鑑。資質の読み物と、2人の相性。 |
 | [shumi-hakkutsu](shumi-hakkutsu/) | 趣味発掘メーカー。8つの質問から趣味を4つ出す。`build.py` で作る。 |
 
