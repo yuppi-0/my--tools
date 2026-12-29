@@ -47,7 +47,9 @@ nav button[aria-pressed=true]{background:var(--surface);color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .btn:disabled{opacity:.4;cursor:default}
 
-.filters{padding:12px 0 0}
+.lead{margin:10px 0 0;font-size:13px}
+.lead .note{display:block}
+.filters{padding:10px 0 0}
 .bar1{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(130px,1fr)) auto auto;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;min-height:28px;white-space:nowrap}
@@ -185,6 +187,7 @@ a{color:var(--accent)}
 </div></header>
 
 <main class="wrap">
+  <p class="lead">外食チェーンのメニューを、食塩やカロリーで探せます。料理の「＋」を押すと、食事の合計が出ます。<span class="note">個人が作った非公式のまとめです。各社とは関係ありません。注文の前や治療中の食事は、公式の情報で確かめてください。</span></p>
   <section id="tab-list">
     <div class="filters">
       <div class="bar1">
