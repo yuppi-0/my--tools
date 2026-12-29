@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>外食チェーン 栄養ダッシュボード</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+/* 店名は、このツールのデータそのものなので載せる（共通ルールE「固有名詞は書かない」の例外） */
+:root{
+  --bg:#f4f5f8; --surface:#fff; --sunk:#eceef4; --ink:#1b2033; --ink-soft:#50586e; --ink-faint:#7b8297;
+  --line:#e0e3ec; --line-strong:#c5cadb; --accent:#3550d6; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --good:#157a4b; --mid:#99600a; --bad:#bd3636; --note-bg:#fff8dc; --note-ink:#6b5200;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#11141d; --surface:#1a1e2a; --sunk:#242938; --ink:#e7e9f2; --ink-soft:#b5bacb; --ink-faint:#8d93a8;
+  --line:#2c3142; --line-strong:#454c63; --accent:#8c9eff; --good:#4cc98a; --mid:#e0a94a; --bad:#f07b7b; --note-bg:#2e2a18; --note-ink:#e8d48a;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+body{padding-bottom:64px}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
+
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:10px;padding-bottom:10px}
+header h1{font-size:20px;white-space:nowrap}
+header .meta{font-size:12px;color:var(--ink-faint)}
+nav{margin-left:auto;display:flex;gap:2px;background:var(--sunk);border-radius:9px;padding:3px}
+nav button{border:0;background:none;padding:4px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--ink-soft);min-height:28px;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--surface);color:var(--ink)}
+
+.inp,.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;height:36px;font-size:13px;min-width:0}
+.inp{padding:0 10px;width:100%}
+.btn{padding:0 12px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn[aria-pressed=true],.btn[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+
+.filters{padding:12px 0 0}
+.bar1{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(130px,1fr)) auto auto;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;min-height:28px;white-space:nowrap}
+.chip:hover{background:var(--sunk)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.chip.on{background:var(--accent-soft);border-color:transparent}
+.adv{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 24px}
+.rg div{display:grid;grid-template-columns:100px 1fr auto 1fr;gap:6px;align-items:center;font-size:12px}
+.note{font-size:11px;color:var(--ink-faint)}
+
+/* 絞り込みの複数選択 */
+.ms{position:relative;min-width:0}
+.ms>button{width:100%;display:flex;gap:8px;align-items:center;text-align:left;font-weight:400}
+.ms>button b{font-size:11px;color:var(--ink-faint)}
+.ms>button span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.panel{position:absolute;left:0;top:calc(100% + 4px);width:280px;max-width:90vw;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:8px;z-index:800;box-shadow:0 12px 32px color-mix(in srgb,var(--ink) 18%,transparent)}
+.ms:nth-last-child(-n+4) .panel{left:auto;right:0}
+.panel .list{max-height:320px;overflow:auto;margin-top:6px}
+.panel label{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;min-height:30px;cursor:pointer}
+.panel label:hover{background:var(--sunk)}
+.panel label span{flex:1;min-width:0}
+.panel label small{color:var(--ink-faint)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.kpi small{display:block;font-size:11px;color:var(--ink-faint)}
+.kpi b{font-size:18px}
+.tools{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:8px}
+.tools .count{margin-right:auto;font-weight:700}
+.tools select{width:auto}
+.storenote{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:8px}
+
+.tw{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:80vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
+th{position:sticky;top:0;background:var(--sunk);text-align:left;padding:4px 8px;white-space:nowrap;color:var(--ink-soft);z-index:2}
+th button{border:0;background:none;padding:4px 0;font-weight:700;min-height:28px}
+th.r,td.r{text-align:right}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--sunk)}
+tbody tr.sel{background:var(--accent-soft)}
+td.nm{min-width:220px}
+td.nm button{border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:13px}
+td.nm small{display:block;color:var(--ink-faint);font-size:11px}
+.salt{font-weight:700}
+.g{color:var(--good)} .m{color:var(--mid)} .h{color:var(--bad)}
+.na{color:var(--ink-faint)}
+.flag{color:var(--mid);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}
+.add{width:30px;height:30px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700}
+.add:hover{background:var(--accent-soft);border-color:var(--accent)}
+.more{display:flex;justify-content:center;padding:12px}
+.empty{padding:32px;text-align:center;color:var(--ink-faint)}
+
+/* 詳細・食事トレイ */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line-strong);z-index:900;overflow:auto;padding:16px 16px 40px;box-shadow:-12px 0 32px color-mix(in srgb,var(--ink) 14%,transparent)}
+.drawer h2{font-size:18px}
+.drawer h3{font-size:15px;margin:18px 0 6px}
+.drawer .top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
+.facts div{background:var(--sunk);border-radius:9px;padding:6px 10px}
+.facts small{display:block;font-size:11px;color:var(--ink-faint)}
+.facts b{font-size:18px}
+.meter{margin:6px 0;font-size:12px}
+.meter p{display:flex;justify-content:space-between;margin:0}
+.meter i{display:block;height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.meter i u{display:block;height:100%;background:var(--accent)}
+.meter.over i u{background:var(--bad)} .meter.over p span+span{color:var(--bad);font-weight:700}
+.pfc{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px}
+.pfc i{display:block}
+.list-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.list-row .t{flex:1;min-width:0}
+.list-row .t button{border:0;background:none;padding:0;text-align:left}
+.list-row small{display:block;font-size:11px;color:var(--ink-faint)}
+.qty{display:flex;align-items:center;gap:4px}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.targets label{font-size:11px;color:var(--ink-faint)}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:850;background:var(--ink);color:var(--surface);border:0;border-radius:999px;padding:10px 20px;font-weight:700;white-space:nowrap;max-width:calc(100% - 20px)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:var(--ink);color:var(--surface);padding:6px 14px;border-radius:9px;z-index:1000;font-size:13px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.card h3{font-size:15px}
+.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card a.btn,a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-top:12px}
+.cmp .row{display:grid;grid-template-columns:180px 1fr 150px;gap:10px;align-items:center;padding:4px 0;border:0;background:none;width:100%;text-align:left;min-height:32px}
+.cmp .row:hover{background:var(--sunk)}
+.cmp i{display:block;height:12px;background:var(--accent);border-radius:0 4px 4px 0}
+.cmp .row span:last-child{text-align:right;font-size:12px}
+footer{font-size:12px;color:var(--ink-faint);margin-top:32px}
+footer h2{font-size:15px;color:var(--ink)}
+a{color:var(--accent)}
+
+@media (max-width:900px){
+  .bar1{grid-template-columns:repeat(2,1fr)} .bar1 .q{grid-column:1/-1}
+  .bar1{grid-template-columns:repeat(6,1fr)} .bar1 .ms{grid-column:span 2} #advBtn,#reset{grid-column:span 3}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .wrap{padding:0 10px}
+  header h1{font-size:18px}
+  nav{margin-left:0;width:100%} nav button{flex:1;min-height:40px;padding:0 4px}
+  .inp,.btn,.chip{min-height:40px}
+  .add{width:40px;height:40px}
+  .bar1{position:relative} .ms{position:static} .ms .panel{top:auto;left:0;right:0;width:auto;max-width:none}
+  .tools{flex-wrap:wrap} .tools .count{width:100%}
+  .tw{max-height:none;border:0;background:none;overflow:visible}
+  table,tbody{display:block} thead{display:none}
+  tbody tr{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  td{display:block;border:0;padding:0;min-width:0}
+  td.nm{grid-column:1/5;grid-row:1;min-width:0}
+  td.ad{grid-column:5;grid-row:1;justify-self:end}
+  td.r{text-align:left;font-size:13px;grid-row:2}
+  td.r::before{content:attr(data-l);display:block;font-size:11px;color:var(--ink-faint)}
+  td.x{display:none}
+  .cmp .row{grid-template-columns:1fr auto;gap:0 8px} .cmp .row span:nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  nav,.bar1,.tools button,.tools select,.add,td.ad,.fab,.drawer,.more,.adv,.toast,.presets{display:none!important}
+  body{padding:0} .tw{max-height:none;overflow:visible;border:0} th{position:static}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>外食チェーン 栄養ダッシュボード</h1>
+  <div class="meta" id="meta"></div>
+  <nav aria-label="画面の切り替え">
+    <button data-tab="list">メニュー検索</button>
+    <button data-tab="compare">店舗比較</button>
+    <button data-tab="stores">店舗と出典</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="tab-list">
+    <div class="filters">
+      <div class="bar1">
+        <input id="q" class="inp q" type="search" placeholder="料理名・店名で検索（例：牛丼、すき家 サラダ）" aria-label="料理名・店名で検索" autocomplete="off">
+        <div class="ms" id="msStore"></div>
+        <div class="ms" id="msType"></div>
+        <div class="ms" id="msCat"></div>
+        <button class="btn" id="advBtn" aria-expanded="false">成分で絞込</button>
+        <button class="btn" id="reset">リセット</button>
+      </div>
+      <div class="chips presets" id="presets"></div>
+      <div class="adv" id="adv" hidden>
+        <div class="rg" id="rg"></div>
+        <div class="note">空欄は指定なし。数値で絞り込むと、値がない「—」の行は外れます。</div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tools">
+      <span class="count" id="count"></span>
+      <select id="sort" class="inp" aria-label="並び替え"></select>
+      <button class="btn" id="link" title="今の絞り込みと食事の内容を含むURLをコピーします">リンクをコピー</button>
+      <button class="btn" id="csv">CSV</button>
+    </div>
+    <div class="storenote" id="storenote" hidden></div>
+    <div class="tw">
+      <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+      <div class="empty" id="empty" hidden>条件に合うメニューがありません。条件をゆるめてください。</div>
+    </div>
+    <div class="more"><button class="btn" id="moreBtn" hidden></button></div>
+  </section>
+
+  <section id="tab-compare" hidden>
+    <div class="tools" style="margin-top:12px">
+      <span class="count">店ごとの中央値（少ない順）</span>
+      <select id="cmpType" class="inp" aria-label="種類"></select>
+      <select id="cmpNut" class="inp" aria-label="成分"></select>
+    </div>
+    <div class="note">行を押すと、その店と種類の一覧を開きます。公式資料の行だけで比べます（ブログ抜粋は塩分控えめの品に偏るため除外）。3件未満の店は出ません。店ごとに収録範囲が違うため、目安としてご覧ください。</div>
+    <div class="cmp" id="cmp"></div>
+  </section>
+
+  <section id="tab-stores" hidden>
+    <div class="tools" style="margin-top:12px">
+      <input id="qStore" class="inp" type="search" placeholder="店名で探す" aria-label="店名で探す">
+      <select id="kind" class="inp" aria-label="データの有無"><option value="">すべて</option><option value="has">数値あり</option><option value="none">数値なし</option></select>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <footer>
+    <h2>用語と定義</h2>
+    <p>食塩の色（1品あたりの目安）：<span class="g">2.0g以下</span>／<span class="m">3.5g以下</span>／<span class="h">3.5gより多い</span>。「—」は出典に値がない項目で、0とは別です。<br>
+    「種類」は料理名と店の分類から自動で分けています。「食事向け」は、ドリンク・アルコール・調味料とトッピングを除いた行です。<br>
+    「要確認」は、エネルギーが たんぱく質×4＋脂質×9＋炭水化物×4 と大きく合わない行です。出典を確かめてください。<br>
+    1日の目安の初期値：食塩は日本人の食事摂取基準（2025年版）の成人男性 7.5g未満・女性 6.5g未満、高血圧・慢性腎臓病の重症化予防は 6g未満。ほかの値は自分に合わせて変えてください。治療中の方は主治医の指示を優先してください。</p>
+    <h2>データについて</h2>
+    <p>数値は、各社の公式ページ・公式PDFと、公式が取れない一部の店はブログ「手間ひまかけず減塩生活。」(yuu-lifestyle.com)の記事の抜粋です。行ごとの出典は詳細画面にあります。注文の前には、各店の公式情報を確かめてください。<br>
+    「公開している項目」は、腎臓病食ブログの外食43店の調査（数年前）に基づくため、現在と違う場合があります。</p>
+    <h2>データ更新日</h2>
+    <p id="updated"></p>
+  </footer>
+</main>
+
+<button class="fab" id="fab" hidden></button>
+<aside class="drawer" id="drawer" hidden aria-label="詳細"></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+'use strict';
+const DB = JSON.parse(document.getElementById('data').textContent);
+const {stores:STORES, cats:CATS, rows:ROWS, src:SRC, chains:CHAINS, types:TYPES} = DB;
+const $ = id => document.getElementById(id);
+const norm = s => String(s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chainOf = name => CHAINS.find(c=>c.n===name);
+
+/* row: [0 店,1 分類,2 料理名,3 kcal,4 P,5 F,6 C,7 食塩,8 出典,9 糖質,10 食物繊維,11 種類,12 要確認] */
+const NUT = {kcal:{i:3,l:'エネルギー',u:'kcal',d:0}, p:{i:4,l:'たんぱく質',u:'g',d:1}, f:{i:5,l:'脂質',u:'g',d:1}, c:{i:6,l:'炭水化物',u:'g',d:1},
+  salt:{i:7,l:'食塩',u:'g',d:1}, sugar:{i:9,l:'糖質',u:'g',d:1}, fiber:{i:10,l:'食物繊維',u:'g',d:1}};
+const NK = Object.keys(NUT);
+const SORTS = [['','並び：店舗順'],['salt:asc','食塩が少ない順'],['salt:desc','食塩が多い順'],['kcal:asc','エネルギーが少ない順'],['kcal:desc','エネルギーが多い順'],
+  ['p:desc','たんぱく質が多い順'],['pr:desc','たんぱく質の割合が高い順'],['f:asc','脂質が少ない順'],['c:asc','炭水化物が少ない順'],['fiber:desc','食物繊維が多い順'],['name:asc','料理名順']];
+const PRESETS = [['meal','食事向け'],['salt2','食塩2g以下'],['k500','500kcal以下'],['p20','たんぱく質20g以上'],['f10','脂質10g以下']];
+const PRE = {salt2:['salt',1,2], k500:['kcal',1,500], p20:['p',0,20], f10:['f',1,10]};
+const TARGET0 = {kcal:2200, p:65, f:60, c:300, salt:7.5};
+
+const S = {q:'', stores:new Set(), types:new Set(), cats:new Set(), meal:true, range:{}, sort:'', shown:100, tab:'list',
+  tray:new Map(), target:{...TARGET0}, sel:null, drawer:''};
+const clearRange = ()=>NK.forEach(k=>S.range[k]=[null,null]);
+clearRange();
+
+/* 行のidは 店+分類+料理名。データを作り直しても、共有したリンクが別の料理を指さないようにする */
+const hash = s => { let h=5381; for(const ch of s) h=((h*33)^ch.codePointAt(0))>>>0; return h.toString(36); };
+const ID = ROWS.map(r=>hash(STORES[r[0]]+'|'+CATS[r[1]]+'|'+r[2]));
+const BYID = new Map(ID.map((id,i)=>[id,i]));
+const TEXT = ROWS.map(r=>norm(r[2]+' '+STORES[r[0]]+' '+CATS[r[1]]));
+
+/* よみがな・言い換え。入力語に当たれば、どちらの表記でも探す */
+const SYN = [['牛丼','ぎゅうどん'],['豚丼','ぶたどん'],['唐揚げ','から揚げ','からあげ'],['鮭','さけ','しゃけ'],['鯖','さば'],['定食','ていしょく'],['弁当','べんとう'],['味噌','みそ'],['醤油','しょうゆ'],['うどん','饂飩'],['そば','蕎麦'],['卵','玉子','たまご'],['鶏','とり','ちきん'],['生姜焼','しょうが焼','しょうがやき'],['天丼','てんどん'],['親子丼','おやこどん'],['餃子','ぎょうざ'],['炒飯','ちゃーはん'],['珈琲','こーひー'],['麦飯','麦ご飯','麦ごはん','むぎごはん']].map(g=>g.map(norm));
+const words = q => norm(q).split(/\s+/).filter(Boolean).map(t=>SYN.find(g=>g.includes(t))||[t]);
+
+/* ---------- URLに状態を残す（ブラウザには保存しない） ---------- */
+function toHash(){
+  const p = new URLSearchParams();
+  if(S.tab!=='list') p.set('tab',S.tab);
+  if(S.q) p.set('q',S.q);
+  S.stores.forEach(v=>p.append('s',v)); S.types.forEach(v=>p.append('t',v)); S.cats.forEach(v=>p.append('cat',v));
+  if(!S.meal) p.set('all','1');
+  NK.forEach(k=>{ const [a,b]=S.range[k]; if(a!=null||b!=null) p.set('r_'+k,(a??'')+'_'+(b??'')); });
+  if(S.sort) p.set('sort',S.sort);
+  if(S.tray.size) p.set('meal',[...S.tray].map(([i,n])=>ID[i]+'.'+n).join(','));
+  if(NK.some(k=>k in TARGET0 && S.target[k]!==TARGET0[k])) p.set('goal',Object.keys(TARGET0).map(k=>S.target[k]).join('_'));
+  return p.toString();
+}
+function fromHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  S.tab = ['compare','stores'].includes(p.get('tab'))?p.get('tab'):'list';
+  S.q = p.get('q')||'';
+  S.stores = new Set(p.getAll('s').filter(v=>STORES.includes(v)));
+  S.types = new Set(p.getAll('t').filter(v=>TYPES.includes(v)));
+  S.cats = new Set(p.getAll('cat').filter(v=>CATS.includes(v)));
+  S.meal = !p.has('all');
+  clearRange();
+  NK.forEach(k=>{ const v=p.get('r_'+k); if(v) S.range[k]=v.split('_').map(x=>x===''||isNaN(x)?null:+x); });
+  S.sort = SORTS.some(s=>s[0]===p.get('sort'))?p.get('sort'):'';
+  S.tray = new Map((p.get('meal')||'').split(',').map(x=>x.split('.')).filter(([id,n])=>BYID.has(id)&&+n>0).map(([id,n])=>[BYID.get(id),Math.min(+n,20)]));
+  const g=(p.get('goal')||'').split('_').map(Number);
+  S.target = {...TARGET0}; Object.keys(TARGET0).forEach((k,i)=>{ if(g[i]>0) S.target[k]=g[i]; });
+}
+const saveHash = ()=>{ const h=toHash(); try{ history.replaceState(null,'',h?'#'+h:location.pathname+location.search); }catch(e){} };
+
+/* ---------- 絞り込み ---------- */
+const isMeal = r => r[11]<8;
+function match(r,i,skip){
+  if(skip!=='store' && S.stores.size && !S.stores.has(STORES[r[0]])) return false;
+  if(skip!=='type'){
+    if(S.types.size){ if(!S.types.has(TYPES[r[11]])) return false; }
+    else if(S.meal && !isMeal(r)) return false;
+  }
+  if(skip!=='cat' && S.cats.size && !S.cats.has(CATS[r[1]])) return false;
+  for(const w of words(S.q)) if(!w.some(t=>TEXT[i].includes(t))) return false;
+  for(const k of NK){
+    const [lo,hi]=S.range[k]; if(lo==null&&hi==null) continue;
+    const v=r[NUT[k].i]; if(v==null || (lo!=null&&v<lo) || (hi!=null&&v>hi)) return false;
+  }
+  return true;
+}
+let view=[];
+const sortVal = (r,k) => k==='name'?r[2] : k==='pr'?(r[4]!=null&&r[3]>=50?r[4]*4/r[3]:null) : r[NUT[k].i];
+function compute(){
+  view=[]; ROWS.forEach((r,i)=>{ if(match(r,i)) view.push(i); });
+  if(!S.sort) return;
+  const [k,d]=S.sort.split(':'), dir=d==='desc'?-1:1;
+  view.sort((a,b)=>{
+    const x=sortVal(ROWS[a],k), y=sortVal(ROWS[b],k);
+    if(x==null||y==null) return (x==null)-(y==null);
+    return (typeof x==='string'?x.localeCompare(y,'ja'):x-y)*dir;
+  });
+}
+
+/* ---------- 表示の部品 ---------- */
+const fmt = (v,k) => v==null?'<span class="na">—</span>' : Number(v).toLocaleString('ja-JP',{minimumFractionDigits:NUT[k].d,maximumFractionDigits:k==='salt'&&v<1?2:NUT[k].d});
+const saltCls = v => v<=2?'g':v<=3.5?'m':'h';
+const salt = v => v==null?fmt(v,'salt'):`<span class="salt ${saltCls(v)}">${fmt(v,'salt')}</span>`;
+const median = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+const vals = (ids,k) => ids.map(i=>ROWS[i][NUT[k].i]).filter(v=>v!=null);
+const srcKind = s => s.t.startsWith('ブログ')?'ブログ':'公式';
+let toastTimer;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true,3000); }
+
+/* ---------- 複数選択 ---------- */
+function MultiSelect(root,label,key,field){
+  root.innerHTML = `<button type="button" class="btn" aria-expanded="false"><b>${label}</b><span></span>▾</button><div class="panel" hidden><input class="inp" type="search" placeholder="候補を探す" aria-label="${label}の候補を探す"><div class="list"></div></div>`;
+  const [btn,panel]=root.children, q=panel.children[0], list=panel.children[1];
+  const set = ()=>S[field];
+  function options(){
+    const n=new Map();
+    ROWS.forEach((r,i)=>{ if(!match(r,i,key)) return; const v=key==='store'?STORES[r[0]]:key==='type'?TYPES[r[11]]:CATS[r[1]]; n.set(v,(n.get(v)||0)+1); });
+    set().forEach(v=>{ if(!n.has(v)) n.set(v,0); });
+    const order = key==='store'?STORES:key==='type'?TYPES:[...n.keys()].sort((a,b)=>n.get(b)-n.get(a));
+    return order.filter(v=>n.has(v)).map(v=>[v,n.get(v)]);
+  }
+  function paint(){
+    const kw=norm(q.value);
+    list.innerHTML = options().filter(([v])=>!kw||norm(v).includes(kw)).map(([v,n])=>`<label><input type="checkbox" value="${esc(v)}" ${set().has(v)?'checked':''}><span>${esc(v)}</span><small class="num">${n}</small></label>`).join('')||'<div class="empty">該当なし</div>';
+  }
+  const open = on=>{ panel.hidden=!on; btn.setAttribute('aria-expanded',on); if(on){ q.value=''; paint(); if(matchMedia('(hover:hover)').matches) q.focus(); } };
+  btn.onclick=()=>{ const on=panel.hidden; closePanels(); open(on); };
+  q.oninput=paint;
+  list.onchange=e=>{ e.target.checked?set().add(e.target.value):set().delete(e.target.value); update(); };
+  return {close:()=>open(false), sync(){ const a=[...set()]; btn.children[1].textContent = !a.length?'すべて':a.length===1?a[0]:a[0]+' ほか'+(a.length-1); }};
+}
+const MS=[MultiSelect($('msStore'),'店','store','stores'), MultiSelect($('msType'),'種類','type','types'), MultiSelect($('msCat'),'分類','cat','cats')];
+const closePanels = ()=>MS.forEach(m=>m.close());
+document.addEventListener('click',e=>{ if(!e.target.closest('.ms')) closePanels(); });
+
+/* ---------- 一覧 ---------- */
+const HEAD=[['name','料理名・店',''],['kcal','エネルギー kcal','r'],['p','たんぱく質 g','r'],['f','脂質 g','r'],['c','炭水化物 g','r'],['salt','食塩 g','r'],['sugar','糖質 g','r x'],['fiber','食物繊維 g','r x']];
+function renderHead(){
+  const [k,d]=S.sort.split(':');
+  $('thead').innerHTML = HEAD.map(([h,t,c])=>`<th class="${c}" aria-sort="${k===h?(d==='asc'?'ascending':'descending'):'none'}"><button data-k="${h}">${t}${k===h?(d==='asc'?' ▲':' ▼'):''}</button></th>`).join('')+'<th><span class="note">食事</span></th>';
+}
+function rowHtml(i){
+  const r=ROWS[i];
+  return `<tr data-i="${i}" class="${S.sel===i?'sel':''}">
+<td class="nm"><button data-open="${i}">${esc(r[2])}</button>${r[12]?'<span class="flag">要確認</span>':''}<small>${esc(STORES[r[0]])}・${esc(CATS[r[1]])}・${srcKind(SRC[r[8]])}${SRC[r[8]].v?'':'（未再確認）'}</small></td>
+<td class="r num" data-l="kcal">${fmt(r[3],'kcal')}</td><td class="r num" data-l="たんぱく質">${fmt(r[4],'p')}</td><td class="r num" data-l="脂質">${fmt(r[5],'f')}</td><td class="r num" data-l="炭水化物">${fmt(r[6],'c')}</td>
+<td class="r num" data-l="食塩">${salt(r[7])}</td><td class="r num x">${fmt(r[9],'sugar')}</td><td class="r num x">${fmt(r[10],'fiber')}</td>
+<td class="ad"><button class="add" data-add="${i}" aria-label="${esc(r[2])}を食事に追加" title="食事に追加">＋</button></td></tr>`;
+}
+function renderRows(){
+  $('tbody').innerHTML = view.slice(0,S.shown).map(rowHtml).join('');
+  $('empty').hidden = view.length>0;
+  const n=view.length-S.shown;
+  $('moreBtn').hidden = n<=0; $('moreBtn').textContent=`もっと見る（残り ${n.toLocaleString()} 件）`;
+}
+function renderKpis(){
+  const sv=vals(view,'salt'), kv=vals(view,'kcal'), pv=vals(view,'p');
+  const k=[['エネルギーの中央値',fmt(median(kv),'kcal'),'kcal'],['食塩の中央値',fmt(median(sv),'salt'),'g'],['たんぱく質の中央値',fmt(median(pv),'p'),'g'],
+    ['食塩2g以下の割合',sv.length?Math.round(sv.filter(v=>v<=2).length/sv.length*100):'—','%']];
+  $('kpis').innerHTML=k.map(([l,v,u])=>`<div class="kpi"><small>${l}</small><b class="num">${v}</b> ${u}</div>`).join('');
+}
+function rangeText(k){ const {l,u}=NUT[k], [a,b]=S.range[k]; return a!=null&&b!=null?`${l} ${a}〜${b}${u}`:a!=null?`${l} ${a}${u}以上`:`${l} ${b}${u}以下`; }
+function renderChips(){
+  $('presets').innerHTML=PRESETS.map(([id,l])=>`<button class="chip" data-pre="${id}" aria-pressed="${presetOn(id)}">${l}</button>`).join('');
+  const c=[];
+  S.stores.forEach(v=>c.push(['stores',v,v])); S.types.forEach(v=>c.push(['types',v,v])); S.cats.forEach(v=>c.push(['cats',v,v]));
+  if(S.q) c.push(['q','','「'+S.q+'」']);
+  NK.forEach(k=>{ const [a,b]=S.range[k]; if(a!=null||b!=null) c.push(['range',k,rangeText(k)]); });
+  $('chips').innerHTML=c.map(([t,v,l])=>`<button class="chip on" data-t="${t}" data-v="${esc(v)}" title="この条件を外す">${esc(l)} ×</button>`).join('');
+  $('chips').hidden=!c.length;
+}
+function presetOn(id){ if(id==='meal') return S.meal; const [k,side,v]=PRE[id]; return S.range[k][side]===v; }
+function renderNote(){
+  const n=[...S.stores].map(s=>{ const c=chainOf(s); return c&&c.note?`<div><b>${esc(s)}</b>：${esc(c.note)}</div>`:''; }).join('');
+  $('storenote').hidden=!n; $('storenote').innerHTML=n;
+}
+function syncInputs(){
+  if(document.activeElement!==$('q')) $('q').value=S.q;
+  $('rg').querySelectorAll('input').forEach(i=>{ if(document.activeElement!==i) i.value=S.range[i.dataset.k][i.dataset.b]??''; });
+  $('sort').value=S.sort;
+}
+function update(keepPage){
+  if(keepPage!==true) S.shown=100;
+  compute(); renderHead(); renderRows(); renderKpis(); renderChips(); renderNote(); syncInputs(); MS.forEach(m=>m.sync());
+  $('count').textContent=`${view.length.toLocaleString()} 件`;
+  saveHash();
+}
+
+/* ---------- 詳細と食事 ---------- */
+function meter(label,v,t,u,d){
+  const pct=t?v/t*100:0;
+  return `<div class="meter ${pct>100?'over':''}"><p><span>${label}</span><span class="num">${v.toFixed(d)} / ${t}${u}（${Math.round(pct)}%）</span></p><i><u style="width:${Math.min(100,pct)}%"></u></i></div>`;
+}
+const METERS=[['kcal','エネルギー'],['p','たんぱく質'],['f','脂質'],['c','炭水化物'],['salt','食塩']];
+function detailHtml(i){
+  const r=ROWS[i], s=SRC[r[8]], c=chainOf(STORES[r[0]]);
+  const pfc=r[4]!=null&&r[5]!=null&&r[6]!=null?[r[4]*4,r[5]*9,r[6]*4]:null, sum=pfc?pfc[0]+pfc[1]+pfc[2]:0;
+  const alt=r[7]==null?[]:ROWS.map((x,j)=>j).filter(j=>{ const x=ROWS[j]; return j!==i&&x[0]===r[0]&&x[11]===r[11]&&x[7]!=null&&x[7]<r[7]&&(r[3]==null||x[3]>=r[3]*.6); })
+    .sort((a,b)=>Math.abs(ROWS[a][3]-r[3])-Math.abs(ROWS[b][3]-r[3])||ROWS[a][7]-ROWS[b][7]).slice(0,5);
+  return `<div class="top"><div><div class="note">${esc(STORES[r[0]])}・${esc(CATS[r[1]])}</div><h2>${esc(r[2])}</h2></div><button class="btn" data-close>閉じる</button></div>
+<div class="facts">${NK.map(k=>`<div><small>${NUT[k].l}（${NUT[k].u}）</small><b class="num">${k==='salt'?salt(r[7]):fmt(r[NUT[k].i],k)}</b></div>`).join('')}</div>
+${sum?`<div class="pfc" role="img" aria-label="エネルギーの内訳"><i style="width:${pfc[0]/sum*100}%;background:var(--accent)"></i><i style="width:${pfc[1]/sum*100}%;background:var(--mid)"></i><i style="width:${pfc[2]/sum*100}%;background:var(--good)"></i></div>
+<div class="note">内訳：<span style="color:var(--accent)">■</span>たんぱく質 ${Math.round(pfc[0]/sum*100)}%　<span class="m">■</span>脂質 ${Math.round(pfc[1]/sum*100)}%　<span class="g">■</span>炭水化物 ${Math.round(pfc[2]/sum*100)}%</div>`:''}
+${r[12]?'<div class="storenote">要確認：エネルギーと成分の値が大きく合いません。出典を確かめてください。</div>':''}
+<p><button class="btn primary" data-add="${i}">食事に追加</button></p>
+<h3>1日の目安に対して</h3>${METERS.filter(([k])=>r[NUT[k].i]!=null).map(([k,l])=>meter(l,r[NUT[k].i],S.target[k],NUT[k].u,NUT[k].d)).join('')}
+<h3>出典</h3><div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><div class="note">${s.d?'出典の日付：'+esc(s.d):'出典に日付の記載なし'}${s.v?'／確認日：'+esc(s.v):'／今回は再確認できていません'}</div>${c&&c.note?`<div class="note">${esc(c.note)}</div>`:''}</div>
+${alt.length?`<h3>同じ店で食塩がより少ないもの</h3>${alt.map(j=>listRow(j,`${fmt(ROWS[j][3],'kcal')} kcal・食塩 ${salt(ROWS[j][7])} g`)).join('')}`:''}`;
+}
+const listRow=(i,sub,extra='')=>`<div class="list-row"><div class="t"><button data-open="${i}">${esc(ROWS[i][2])}</button><small>${sub}</small></div>${extra}</div>`;
+function totals(){
+  const t={}, miss={};
+  METERS.forEach(([k])=>{ t[k]=0; miss[k]=0; S.tray.forEach((n,i)=>{ const v=ROWS[i][NUT[k].i]; if(v==null) miss[k]+=n; else t[k]+=v*n; }); });
+  return {t,miss};
+}
+function trayHtml(){
+  const {t,miss}=totals();
+  const items=[...S.tray].map(([i,n])=>listRow(i,`${esc(STORES[ROWS[i][0]])}・${fmt(ROWS[i][3],'kcal')} kcal・食塩 ${salt(ROWS[i][7])} g`,
+    `<span class="qty"><button class="add" data-qty="${i}" data-d="-1" aria-label="減らす">−</button><span class="num">${n}</span><button class="add" data-qty="${i}" data-d="1" aria-label="増やす">＋</button></span>`)).join('');
+  const lack=METERS.filter(([k])=>miss[k]).map(([k,l])=>`${l}${miss[k]}品`);
+  return `<div class="top"><h2>食事の合計</h2><button class="btn" data-close>閉じる</button></div>
+${items||'<p class="empty">一覧の「＋」で料理を足すと、合計が出ます。</p>'}
+${S.tray.size?METERS.map(([k,l])=>meter(l,t[k],S.target[k],NUT[k].u,NUT[k].d)).join('')+(lack.length?`<div class="note">値がないため合計に入っていないもの：${lack.join('、')}</div>`:'')+'<p><button class="btn" data-clear>すべて外す</button></p>':''}
+<h3>1日の目安</h3>
+<div class="chips" style="margin:0 0 8px">${[['男性',7.5],['女性',6.5],['血圧・腎臓の配慮',6]].map(([l,v])=>`<button class="chip" data-salt="${v}" aria-pressed="${S.target.salt===v}">食塩 ${v}g（${l}）</button>`).join('')}</div>
+<div class="targets">${METERS.map(([k,l])=>`<label>${l}（${NUT[k].u}）<input class="inp num" type="number" min="1" step="any" data-goal="${k}" value="${S.target[k]}"></label>`).join('')}</div>
+<p class="note">内容はURLに入ります。残すときは、このページをブックマークするか「リンクをコピー」を押してください。</p>
+<button class="btn" data-link>リンクをコピー</button>`;
+}
+let lastFocus=null;
+function renderDrawer(){
+  const d=$('drawer');
+  d.hidden=!S.drawer;
+  if(S.drawer) d.innerHTML = S.drawer==='tray'?trayHtml():detailHtml(S.sel);
+  const n=[...S.tray.values()].reduce((a,b)=>a+b,0), {t}=totals();
+  $('fab').hidden=!n||!!S.drawer;
+  $('fab').textContent=`食事 ${n}品・${Math.round(t.kcal).toLocaleString()}kcal・食塩 ${t.salt.toFixed(1)}g`;
+}
+function openDrawer(kind,i){
+  if(!S.drawer) lastFocus=document.activeElement;
+  S.drawer=kind; if(i!=null) S.sel=i; renderDrawer(); $('drawer').scrollTop=0; $('drawer').querySelector('[data-close]').focus({preventScroll:true}); renderRows();
+}
+function closeDrawer(){ S.drawer=''; S.sel=null; renderDrawer(); renderRows(); if(lastFocus&&lastFocus.isConnected) lastFocus.focus({preventScroll:true}); }
+function setQty(i,n){ n<=0?S.tray.delete(i):S.tray.set(i,Math.min(n,20)); saveHash(); renderDrawer(); }
+function copyLink(){
+  saveHash();
+  const ok=()=>toast('リンクをコピーしました'), ng=()=>toast('コピーできませんでした。アドレス欄からコピーしてください');
+  navigator.clipboard?navigator.clipboard.writeText(location.href).then(ok,ng):ng();
+}
+
+/* ---------- 店舗比較 ---------- */
+function renderCompare(){
+  const type=$('cmpType').value, k=$('cmpNut').value;
+  const g=STORES.map((s,si)=>{ const v=[]; ROWS.forEach(r=>{ if(r[0]===si && (type===''?isMeal(r):r[11]===+type) && srcKind(SRC[r[8]])==='公式' && r[NUT[k].i]!=null) v.push(r[NUT[k].i]); }); return {s,n:v.length,m:median(v)}; })
+    .filter(x=>x.n>=3).sort((a,b)=>a.m-b.m);
+  const max=Math.max(1,...g.map(x=>x.m));
+  $('cmp').innerHTML=g.map(x=>`<button class="row" data-s="${esc(x.s)}"><span>${esc(x.s)}</span><span><i style="width:${x.m/max*100}%"></i></span><span class="num"><b>${fmt(x.m,k)}</b> ${NUT[k].u}・${x.n}件</span></button>`).join('')||'<div class="empty">比べられる店がありません。</div>';
+}
+
+/* ---------- 店舗と出典 ---------- */
+function renderStores(){
+  const kw=norm($('qStore').value), kind=$('kind').value;
+  const list=CHAINS.filter(c=>(!kw||norm(c.n).includes(kw)) && (!kind||(kind==='has')===(c.c>0)));
+  $('cards').innerHTML=list.map(c=>{
+    const si=STORES.indexOf(c.n), ids=new Set(ROWS.filter(r=>r[0]===si).map(r=>r[8]));
+    return `<div class="card"><h3>${esc(c.n)}</h3>
+<div>${c.c?`<b class="num">${c.c.toLocaleString()}</b> 件・${esc(c.k)}データ`:'<span class="na">メニュー数値なし</span>'}</div>
+${[...ids].map(j=>{ const s=SRC[j]; return `<div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><div class="note">${s.d?'出典の日付：'+esc(s.d):'日付の記載なし'}${s.v?'／確認日：'+esc(s.v):'／今回は再確認できていません'}</div></div>`; }).join('')}
+${c.d?`<div class="note">公式サイトで公開している項目（調査時点）：${esc(c.d)}</div>`:''}
+${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+<div class="acts">${c.c?`<button class="btn" data-s="${esc(c.n)}">一覧で見る</button>`:''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(c.n+' 栄養成分 公式')}" target="_blank" rel="noopener">公式を検索 ↗</a></div></div>`;
+  }).join('')||'<div class="empty">該当する店がありません。</div>';
+}
+
+/* ---------- 画面の切り替えと操作 ---------- */
+function showTab(t){
+  S.tab=t;
+  ['list','compare','stores'].forEach(x=>$('tab-'+x).hidden=x!==t);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  if(t==='compare') renderCompare(); if(t==='stores') renderStores();
+  saveHash();
+}
+function openStore(s,type){
+  S.stores=new Set([s]); S.types=new Set(type!=null&&type!==''?[TYPES[+type]]:[]); S.cats.clear(); S.q=''; clearRange(); S.meal=true;
+  showTab('list'); update(); window.scrollTo(0,0);
+}
+document.querySelector('nav').onclick=e=>{ const b=e.target.closest('button'); if(b){ showTab(b.dataset.tab); window.scrollTo(0,0); } };
+$('sort').innerHTML=SORTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+$('sort').onchange=e=>{ S.sort=e.target.value; update(); };
+$('rg').innerHTML=NK.map(k=>{ const {l,u}=NUT[k]; return `<div><span>${l}（${u}）</span><input class="inp" type="number" inputmode="decimal" min="0" step="any" data-k="${k}" data-b="0" aria-label="${l}の下限" placeholder="下限">〜<input class="inp" type="number" inputmode="decimal" min="0" step="any" data-k="${k}" data-b="1" aria-label="${l}の上限" placeholder="上限"></div>`; }).join('');
+$('rg').oninput=e=>{ const v=parseFloat(e.target.value); S.range[e.target.dataset.k][+e.target.dataset.b]=isNaN(v)?null:v; update(); };
+$('advBtn').onclick=()=>{ const on=$('adv').hidden; $('adv').hidden=!on; $('advBtn').setAttribute('aria-expanded',on); };
+let qTimer, composing=false;
+const onQ=()=>{ clearTimeout(qTimer); qTimer=setTimeout(()=>{ S.q=$('q').value.trim(); update(); },150); };
+$('q').addEventListener('compositionstart',()=>composing=true);
+$('q').addEventListener('compositionend',()=>{ composing=false; onQ(); });
+$('q').addEventListener('input',()=>{ if(!composing) onQ(); });
+$('presets').onclick=e=>{
+  const id=e.target.dataset.pre; if(!id) return;
+  if(id==='meal') S.meal=!S.meal;
+  else { const [k,side,v]=PRE[id]; S.range[k][side]=presetOn(id)?null:v; }
+  update();
+};
+$('chips').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; const {t,v}=b.dataset;
+  if(t==='q') S.q=''; else if(t==='range') S.range[v]=[null,null]; else S[t].delete(v);
+  update();
+};
+$('reset').onclick=()=>{ clearTimeout(qTimer); S.q=''; $('q').value=''; S.stores.clear(); S.types.clear(); S.cats.clear(); S.meal=true; S.sort=''; clearRange(); update(); };
+$('thead').onclick=e=>{
+  const k=e.target.closest('button')?.dataset.k; if(!k) return;
+  const [ck,cd]=S.sort.split(':'), first=(k==='p'||k==='fiber')?'desc':'asc';
+  S.sort=k+':'+(ck===k?(cd==='asc'?'desc':'asc'):first);
+  if(!SORTS.some(s=>s[0]===S.sort)) SORTS.push([S.sort,NUT[k]?NUT[k].l+(S.sort.endsWith('asc')?'が少ない順':'が多い順'):'料理名の逆順']), $('sort').add(new Option(SORTS.at(-1)[1],S.sort));
+  update();
+};
+$('moreBtn').onclick=()=>{ S.shown+=100; renderRows(); };
+$('link').onclick=copyLink;
+$('csv').onclick=()=>{
+  const head=['店','分類','種類','料理名','エネルギー(kcal)','たんぱく質(g)','脂質(g)','炭水化物(g)','糖質(g)','食物繊維(g)','食塩相当量(g)','出典URL','出典の日付','要確認'];
+  const q=v=>{ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  const lines=[head,...view.map(i=>{ const r=ROWS[i], s=SRC[r[8]]; return [STORES[r[0]],CATS[r[1]],TYPES[r[11]],r[2],r[3],r[4],r[5],r[6],r[9],r[10],r[7],s.u,s.d,r[12]?'要確認':'']; })].map(l=>l.map(q).join(','));
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='chain-menu-nutrition.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-add],[data-open],[data-close],[data-qty],[data-clear],[data-link],[data-salt]');
+  if(t){
+    const d=t.dataset;
+    if('add' in d){ setQty(+d.add,(S.tray.get(+d.add)||0)+1); toast('食事に追加しました'); }
+    else if('open' in d) openDrawer('detail',+d.open);
+    else if('qty' in d) setQty(+d.qty,(S.tray.get(+d.qty)||0)+ +d.d);
+    else if('clear' in d){ S.tray.clear(); saveHash(); renderDrawer(); }
+    else if('link' in d) copyLink();
+    else if('salt' in d){ S.target.salt=+d.salt; saveHash(); renderDrawer(); }
+    else closeDrawer();
+    return;
+  }
+  const tr=e.target.closest('tbody tr'); if(tr) openDrawer('detail',+tr.dataset.i);
+});
+$('fab').onclick=()=>openDrawer('tray');
+$('drawer').addEventListener('change',e=>{ const k=e.target.dataset.goal; if(k){ const v=+e.target.value; S.target[k]=v>0?v:TARGET0[k]; saveHash(); renderDrawer(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!e.isComposing){ if(S.drawer) closeDrawer(); else closePanels(); } });
+$('cmpType').innerHTML='<option value="">食事向けすべて</option>'+TYPES.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+$('cmpNut').innerHTML=['salt','kcal','p','f','c'].map(k=>`<option value="${k}">${NUT[k].l}</option>`).join('');
+$('cmpType').onchange=$('cmpNut').onchange=renderCompare;
+$('cmp').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b) openStore(b.dataset.s,$('cmpType').value); };
+$('qStore').oninput=renderStores; $('kind').onchange=renderStores;
+$('cards').onclick=e=>{ const b=e.target.closest('button[data-s]'); if(b) openStore(b.dataset.s); };
+
+function start(){ fromHash(); S.drawer=''; S.sel=null; update(); showTab(S.tab); renderDrawer(); }
+window.addEventListener('hashchange',start);
+const withData=new Set(ROWS.map(r=>r[0])).size;
+$('meta').textContent=`${ROWS.length.toLocaleString()}件・${withData}店の数値を収録（調査した店 ${CHAINS.length}）`;
+$('updated').textContent=DB.updated||'出典ごとの日付は「店舗と出典」に載せています。';
+start();
+})();
+</script>
+</body>
+</html>
