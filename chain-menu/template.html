@@ -226,7 +226,7 @@ a{color:var(--accent)}
       <select id="cmpType" class="inp" aria-label="種類"></select>
       <select id="cmpNut" class="inp" aria-label="成分"></select>
     </div>
-    <div class="note">行を押すと、その店と種類の一覧を開きます。公式資料の行だけで比べます（ブログ抜粋は塩分控えめの品に偏るため除外）。3件未満の店は出ません。店ごとに収録範囲が違うため、目安としてご覧ください。</div>
+    <div class="note">行を押すと、その店と種類の一覧を開きます。3件未満の店は出ません。店ごとに収録範囲が違うため、目安としてご覧ください。</div>
     <div class="cmp" id="cmp"></div>
   </section>
 
@@ -245,7 +245,7 @@ a{color:var(--accent)}
     「要確認」は、エネルギーが たんぱく質×4＋脂質×9＋炭水化物×4 と大きく合わない行です。出典を確かめてください。<br>
     1日の目安の初期値：食塩は日本人の食事摂取基準（2025年版）の成人男性 7.5g未満・女性 6.5g未満、高血圧・慢性腎臓病の重症化予防は 6g未満。ほかの値は自分に合わせて変えてください。治療中の方は主治医の指示を優先してください。</p>
     <h2>データについて</h2>
-    <p>数値は、各社の公式ページ・公式PDFと、公式が取れない一部の店はブログ「手間ひまかけず減塩生活。」(yuu-lifestyle.com)の記事の抜粋です。行ごとの出典は詳細画面にあります。注文の前には、各店の公式情報を確かめてください。<br>
+    <p>数値は、各社の公式ページ・公式PDFのものです。行ごとの出典は詳細画面にあります。注文の前には、各店の公式情報を確かめてください。<br>
     「公開している項目」は、腎臓病食ブログの外食43店の調査（数年前）に基づくため、現在と違う場合があります。</p>
     <h2>データ更新日</h2>
     <p id="updated"></p>
@@ -357,7 +357,6 @@ const saltCls = v => v<=2?'g':v<=3.5?'m':'h';
 const salt = v => v==null?fmt(v,'salt'):`<span class="salt ${saltCls(v)}">${fmt(v,'salt')}</span>`;
 const median = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
 const vals = (ids,k) => ids.map(i=>ROWS[i][NUT[k].i]).filter(v=>v!=null);
-const srcKind = s => s.t.startsWith('ブログ')?'ブログ':'公式';
 let toastTimer;
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true,3000); }
 
@@ -396,7 +395,7 @@ function renderHead(){
 function rowHtml(i){
   const r=ROWS[i];
   return `<tr data-i="${i}" class="${S.sel===i?'sel':''}">
-<td class="nm"><button data-open="${i}">${esc(r[2])}</button>${r[12]?'<span class="flag">要確認</span>':''}<small>${esc(STORES[r[0]])}・${esc(CATS[r[1]])}・${srcKind(SRC[r[8]])}${SRC[r[8]].v?'':'（未再確認）'}</small></td>
+<td class="nm"><button data-open="${i}">${esc(r[2])}</button>${r[12]?'<span class="flag">要確認</span>':''}<small>${esc(STORES[r[0]])}・${esc(CATS[r[1]])}${SRC[r[8]].v?'':'・未再確認'}</small></td>
 <td class="r num" data-l="kcal">${fmt(r[3],'kcal')}</td><td class="r num" data-l="たんぱく質">${fmt(r[4],'p')}</td><td class="r num" data-l="脂質">${fmt(r[5],'f')}</td><td class="r num" data-l="炭水化物">${fmt(r[6],'c')}</td>
 <td class="r num" data-l="食塩">${salt(r[7])}</td><td class="r num x">${fmt(r[9],'sugar')}</td><td class="r num x">${fmt(r[10],'fiber')}</td>
 <td class="ad"><button class="add" data-add="${i}" aria-label="${esc(r[2])}を食事に追加" title="食事に追加">＋</button></td></tr>`;
@@ -505,7 +504,7 @@ function copyLink(){
 /* ---------- 店舗比較 ---------- */
 function renderCompare(){
   const type=$('cmpType').value, k=$('cmpNut').value;
-  const g=STORES.map((s,si)=>{ const v=[]; ROWS.forEach(r=>{ if(r[0]===si && (type===''?isMeal(r):r[11]===+type) && srcKind(SRC[r[8]])==='公式' && r[NUT[k].i]!=null) v.push(r[NUT[k].i]); }); return {s,n:v.length,m:median(v)}; })
+  const g=STORES.map((s,si)=>{ const v=[]; ROWS.forEach(r=>{ if(r[0]===si && (type===''?isMeal(r):r[11]===+type) && r[NUT[k].i]!=null) v.push(r[NUT[k].i]); }); return {s,n:v.length,m:median(v)}; })
     .filter(x=>x.n>=3).sort((a,b)=>a.m-b.m);
   const max=Math.max(1,...g.map(x=>x.m));
   $('cmp').innerHTML=g.map(x=>`<button class="row" data-s="${esc(x.s)}"><span>${esc(x.s)}</span><span><i style="width:${x.m/max*100}%"></i></span><span class="num"><b>${fmt(x.m,k)}</b> ${NUT[k].u}・${x.n}件</span></button>`).join('')||'<div class="empty">比べられる店がありません。</div>';
@@ -520,6 +519,7 @@ function renderStores(){
     return `<div class="card"><h3>${esc(c.n)}</h3>
 <div>${c.c?`<b class="num">${c.c.toLocaleString()}</b> 件・${esc(c.k)}データ`:'<span class="na">メニュー数値なし</span>'}</div>
 ${[...ids].map(j=>{ const s=SRC[j]; return `<div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><div class="note">${s.d?'出典の日付：'+esc(s.d):'日付の記載なし'}${s.v?'／確認日：'+esc(s.v):'／今回は再確認できていません'}</div></div>`; }).join('')}
+${(c.ref||[]).map(u=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">参考記事（減塩ブログ）↗</a></div>`).join('')}
 ${c.d?`<div class="note">公式サイトで公開している項目（調査時点）：${esc(c.d)}</div>`:''}
 ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
 <div class="acts">${c.c?`<button class="btn" data-s="${esc(c.n)}">一覧で見る</button>`:''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(c.n+' 栄養成分 公式')}" target="_blank" rel="noopener">公式を検索 ↗</a></div></div>`;
