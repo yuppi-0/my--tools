@@ -74,13 +74,15 @@ nav button[aria-pressed=true]{background:var(--surface);color:var(--ink)}
 .panel label span{flex:1;min-width:0}
 .panel label small{color:var(--ink-faint)}
 
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
-.kpi small{display:block;font-size:11px;color:var(--ink-faint)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.kpi{padding:6px 14px;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi small{display:block;font-size:11px;color:var(--ink-faint);white-space:nowrap}
 .kpi b{font-size:18px}
 .tools{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:8px}
 .tools .count{margin-right:auto;font-weight:700}
 .tools select{width:auto}
+#hidden{margin-bottom:8px;white-space:normal;text-align:left}
 .storenote{background:var(--note-bg);color:var(--note-ink);border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:8px}
 
 .tw{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:80vh}
@@ -101,7 +103,7 @@ td.nm small{display:block;color:var(--ink-faint);font-size:11px}
 .flag{color:var(--mid);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}
 .add{width:30px;height:30px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700}
 .add:hover{background:var(--accent-soft);border-color:var(--accent)}
-.more{display:flex;justify-content:center;padding:12px}
+.more{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
 .empty{padding:32px;text-align:center;color:var(--ink-faint)}
 
 /* 詳細・食事トレイ */
@@ -147,7 +149,6 @@ a{color:var(--accent)}
 @media (max-width:900px){
   .bar1{grid-template-columns:repeat(2,1fr)} .bar1 .q{grid-column:1/-1}
   .bar1{grid-template-columns:repeat(6,1fr)} .bar1 .ms{grid-column:span 2} #advBtn,#reset{grid-column:span 3}
-  .kpis{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:700px){
   .wrap{padding:0 10px}
@@ -156,7 +157,14 @@ a{color:var(--accent)}
   .inp,.btn,.chip{min-height:40px}
   .add{width:40px;height:40px}
   .bar1{position:relative} .ms{position:static} .ms .panel{top:auto;left:0;right:0;width:auto;max-width:none}
-  .tools{flex-wrap:wrap} .tools .count{width:100%}
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-10px;padding-right:10px} .presets .chip{flex:none}
+  .bar1 .ms{grid-column:span 2} .ms>button b{display:none}
+  .ms>button{padding:0 8px;gap:4px}
+  #advBtn,#reset{grid-column:span 3}
+  .lead{font-size:12px}
+  .kpi{padding:4px 6px} .kpi b{font-size:15px}
+  .tools .count{margin-right:auto} .tools select{max-width:65%}
+  body.lock{overflow:hidden}
   .tw{max-height:none;border:0;background:none;overflow:visible}
   table,tbody{display:block} thead{display:none}
   tbody tr{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
@@ -187,7 +195,7 @@ a{color:var(--accent)}
 </div></header>
 
 <main class="wrap">
-  <p class="lead">外食チェーンのメニューを、食塩やカロリーで探せます。料理の「＋」を押すと、食事の合計が出ます。<span class="note">個人が作った非公式のまとめです。各社とは関係ありません。注文の前や治療中の食事は、公式の情報で確かめてください。</span></p>
+  <p class="lead">食塩やカロリーで料理を探せます。「＋」で食事の合計が出ます。<span class="note">非公式のまとめです。注文の前や治療中の食事は、公式の情報で確かめてください。</span></p>
   <section id="tab-list">
     <div class="filters">
       <div class="bar1">
@@ -209,15 +217,14 @@ a{color:var(--accent)}
     <div class="tools">
       <span class="count" id="count"></span>
       <select id="sort" class="inp" aria-label="並び替え"></select>
-      <button class="btn" id="link" title="今の絞り込みと食事の内容を含むURLをコピーします">リンクをコピー</button>
-      <button class="btn" id="csv">CSV</button>
     </div>
     <div class="storenote" id="storenote" hidden></div>
+    <button class="chip" id="hidden" hidden></button>
     <div class="tw">
       <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
       <div class="empty" id="empty" hidden>条件に合うメニューがありません。条件をゆるめてください。</div>
     </div>
-    <div class="more"><button class="btn" id="moreBtn" hidden></button></div>
+    <div class="more"><button class="btn primary" id="moreBtn" hidden></button><button class="btn" id="link" title="今の絞り込みと食事の内容を含むURLをコピーします">リンクをコピー</button><button class="btn" id="csv">CSVで保存</button></div>
   </section>
 
   <section id="tab-compare" hidden>
@@ -245,8 +252,7 @@ a{color:var(--accent)}
     「要確認」は、エネルギーが たんぱく質×4＋脂質×9＋炭水化物×4 と大きく合わない行です。出典を確かめてください。<br>
     1日の目安の初期値：食塩は日本人の食事摂取基準（2025年版）の成人男性 7.5g未満・女性 6.5g未満、高血圧・慢性腎臓病の重症化予防は 6g未満。ほかの値は自分に合わせて変えてください。治療中の方は主治医の指示を優先してください。</p>
     <h2>データについて</h2>
-    <p>数値は、各社の公式ページ・公式PDFのものです。行ごとの出典は詳細画面にあります。注文の前には、各店の公式情報を確かめてください。<br>
-    「公開している項目」は、腎臓病食ブログの外食43店の調査（数年前）に基づくため、現在と違う場合があります。</p>
+    <p>数値は、各社の公式ページ・公式PDFのものです。行ごとの出典は詳細画面にあります。注文の前には、各店の公式情報を確かめてください。</p>
     <h2>データ更新日</h2>
     <p id="updated"></p>
   </footer>
@@ -380,7 +386,7 @@ function MultiSelect(root,label,key,field){
   btn.onclick=()=>{ const on=panel.hidden; closePanels(); open(on); };
   q.oninput=paint;
   list.onchange=e=>{ e.target.checked?set().add(e.target.value):set().delete(e.target.value); update(); };
-  return {close:()=>open(false), sync(){ const a=[...set()]; btn.children[1].textContent = !a.length?'すべて':a.length===1?a[0]:a[0]+' ほか'+(a.length-1); }};
+  return {close:()=>open(false), sync(){ const a=[...set()]; btn.children[1].textContent = !a.length?(matchMedia('(max-width:700px)').matches?label:'すべて'):a.length===1?a[0]:a[0]+' ほか'+(a.length-1); }};
 }
 const MS=[MultiSelect($('msStore'),'店','store','stores'), MultiSelect($('msType'),'種類','type','types'), MultiSelect($('msCat'),'分類','cat','cats')];
 const closePanels = ()=>MS.forEach(m=>m.close());
@@ -408,8 +414,8 @@ function renderRows(){
 }
 function renderKpis(){
   const sv=vals(view,'salt'), kv=vals(view,'kcal'), pv=vals(view,'p');
-  const k=[['エネルギーの中央値',fmt(median(kv),'kcal'),'kcal'],['食塩の中央値',fmt(median(sv),'salt'),'g'],['たんぱく質の中央値',fmt(median(pv),'p'),'g'],
-    ['食塩2g以下の割合',sv.length?Math.round(sv.filter(v=>v<=2).length/sv.length*100):'—','%']];
+  const k=[['熱量（中央値）',fmt(median(kv),'kcal'),'kcal'],['食塩（中央値）',fmt(median(sv),'salt'),'g'],['たんぱく質',fmt(median(pv),'p'),'g'],
+    ['食塩2g以下',sv.length?Math.round(sv.filter(v=>v<=2).length/sv.length*100):'—','%']];
   $('kpis').innerHTML=k.map(([l,v,u])=>`<div class="kpi"><small>${l}</small><b class="num">${v}</b> ${u}</div>`).join('');
 }
 function rangeText(k){ const {l,u}=NUT[k], [a,b]=S.range[k]; return a!=null&&b!=null?`${l} ${a}〜${b}${u}`:a!=null?`${l} ${a}${u}以上`:`${l} ${b}${u}以下`; }
@@ -436,6 +442,9 @@ function update(keepPage){
   if(keepPage!==true) S.shown=100;
   compute(); renderHead(); renderRows(); renderKpis(); renderChips(); renderNote(); syncInputs(); MS.forEach(m=>m.sync());
   $('count').textContent=`${view.length.toLocaleString()} 件`;
+  // 言葉で探しているのに「食事向け」で隠れている分があれば、出せるようにする
+  let n=0; if(S.q&&S.meal&&!S.types.size){ ROWS.forEach((r,i)=>{ if(!isMeal(r)&&match(r,i,'type')) n++; }); }
+  $('hidden').hidden=!n; $('hidden').textContent=`ドリンク・調味料などに ${n.toLocaleString()} 件あります。表示する`;
   saveHash();
 }
 
@@ -451,7 +460,7 @@ function detailHtml(i){
   const alt=r[7]==null?[]:ROWS.map((x,j)=>j).filter(j=>{ const x=ROWS[j]; return j!==i&&x[0]===r[0]&&x[11]===r[11]&&x[7]!=null&&x[7]<r[7]&&(r[3]==null||x[3]>=r[3]*.6); })
     .sort((a,b)=>Math.abs(ROWS[a][3]-r[3])-Math.abs(ROWS[b][3]-r[3])||ROWS[a][7]-ROWS[b][7]).slice(0,5);
   return `<div class="top"><div><div class="note">${esc(STORES[r[0]])}・${esc(CATS[r[1]])}</div><h2>${esc(r[2])}</h2></div><button class="btn" data-close>閉じる</button></div>
-<div class="facts">${NK.map(k=>`<div><small>${NUT[k].l}（${NUT[k].u}）</small><b class="num">${k==='salt'?salt(r[7]):fmt(r[NUT[k].i],k)}</b></div>`).join('')}</div>
+<div class="facts">${NK.filter(k=>r[NUT[k].i]!=null).map(k=>`<div><small>${NUT[k].l}（${NUT[k].u}）</small><b class="num">${k==='salt'?salt(r[7]):fmt(r[NUT[k].i],k)}</b></div>`).join('')}</div>
 ${sum?`<div class="pfc" role="img" aria-label="エネルギーの内訳"><i style="width:${pfc[0]/sum*100}%;background:var(--accent)"></i><i style="width:${pfc[1]/sum*100}%;background:var(--mid)"></i><i style="width:${pfc[2]/sum*100}%;background:var(--good)"></i></div>
 <div class="note">内訳：<span style="color:var(--accent)">■</span>たんぱく質 ${Math.round(pfc[0]/sum*100)}%　<span class="m">■</span>脂質 ${Math.round(pfc[1]/sum*100)}%　<span class="g">■</span>炭水化物 ${Math.round(pfc[2]/sum*100)}%</div>`:''}
 ${r[12]?'<div class="storenote">要確認：エネルギーと成分の値が大きく合いません。出典を確かめてください。</div>':''}
@@ -484,6 +493,7 @@ let lastFocus=null;
 function renderDrawer(){
   const d=$('drawer');
   d.hidden=!S.drawer;
+  document.body.classList.toggle('lock',!!S.drawer);
   if(S.drawer) d.innerHTML = S.drawer==='tray'?trayHtml():detailHtml(S.sel);
   const n=[...S.tray.values()].reduce((a,b)=>a+b,0), {t}=totals();
   $('fab').hidden=!n||!!S.drawer;
@@ -513,14 +523,13 @@ function renderCompare(){
 /* ---------- 店舗と出典 ---------- */
 function renderStores(){
   const kw=norm($('qStore').value), kind=$('kind').value;
-  const list=CHAINS.filter(c=>(!kw||norm(c.n).includes(kw)) && (!kind||(kind==='has')===(c.c>0)));
+  const list=CHAINS.filter(c=>(!kw||norm(c.n).includes(kw)) && (!kind||(kind==='has')===(c.c>0))).sort((a,b)=>(b.c>0)-(a.c>0)||(a.c?0:!!b.ref-!!a.ref));
   $('cards').innerHTML=list.map(c=>{
     const si=STORES.indexOf(c.n), ids=new Set(ROWS.filter(r=>r[0]===si).map(r=>r[8]));
     return `<div class="card"><h3>${esc(c.n)}</h3>
-<div>${c.c?`<b class="num">${c.c.toLocaleString()}</b> 件・${esc(c.k)}データ`:'<span class="na">メニュー数値なし</span>'}</div>
-${[...ids].map(j=>{ const s=SRC[j]; return `<div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><div class="note">${s.d?'出典の日付：'+esc(s.d):'日付の記載なし'}${s.v?'／確認日：'+esc(s.v):'／今回は再確認できていません'}</div></div>`; }).join('')}
+<div>${c.c?`<b class="num">${c.c.toLocaleString()}</b> 件・${esc(c.k)}資料`:'<span class="na">メニュー数値なし</span>'}</div>
+${[...ids].map(j=>{ const s=SRC[j]; return `<div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><div class="note">${/^\d/.test(s.d)?'資料：'+esc(s.d)+'／':''}${s.v?'確認日：'+esc(s.v):'今回は再確認できていません'}</div></div>`; }).join('')}
 ${(c.ref||[]).map(u=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">参考記事（減塩ブログ）↗</a></div>`).join('')}
-${c.d?`<div class="note">公式サイトで公開している項目（調査時点）：${esc(c.d)}</div>`:''}
 ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
 <div class="acts">${c.c?`<button class="btn" data-s="${esc(c.n)}">一覧で見る</button>`:''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(c.n+' 栄養成分 公式')}" target="_blank" rel="noopener">公式を検索 ↗</a></div></div>`;
   }).join('')||'<div class="empty">該当する店がありません。</div>';
@@ -570,6 +579,7 @@ $('thead').onclick=e=>{
 };
 $('moreBtn').onclick=()=>{ S.shown+=100; renderRows(); };
 $('link').onclick=copyLink;
+$('hidden').onclick=()=>{ S.meal=false; update(); };
 $('csv').onclick=()=>{
   const head=['店','分類','種類','料理名','エネルギー(kcal)','たんぱく質(g)','脂質(g)','炭水化物(g)','糖質(g)','食物繊維(g)','食塩相当量(g)','出典URL','出典の日付','要確認'];
   const q=v=>{ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
@@ -605,7 +615,7 @@ $('cards').onclick=e=>{ const b=e.target.closest('button[data-s]'); if(b) openSt
 function start(){ fromHash(); S.drawer=''; S.sel=null; update(); showTab(S.tab); renderDrawer(); }
 window.addEventListener('hashchange',start);
 const withData=new Set(ROWS.map(r=>r[0])).size;
-$('meta').textContent=`${ROWS.length.toLocaleString()}件・${withData}店の数値を収録（調査した店 ${CHAINS.length}）`;
+$('meta').textContent=`${ROWS.length.toLocaleString()}件・${withData}店`;
 $('updated').textContent=DB.updated||'出典ごとの日付は「店舗と出典」に載せています。';
 start();
 })();
